@@ -306,6 +306,7 @@ async function openProject(project){
           menu.querySelectorAll("[data-filter-value]").forEach(option=>option.addEventListener("click",()=>{
             filterState[key]=option.dataset.filterValue;label.textContent=option.textContent.trim();
             menu.querySelectorAll("[data-filter-value]").forEach(item=>item.setAttribute("aria-selected",String(item===option)));
+            if(optionSearch){optionSearch.value="";menu.querySelectorAll("[data-filter-value]").forEach(item=>{item.hidden=false;});}
             menu.hidden=true;trigger.setAttribute("aria-expanded","false");currentVersionPage=1;
             versionList.querySelectorAll(".version-entry").forEach(entry=>{entry.querySelector(".version-entry-details").hidden=true;entry.querySelector(".version-entry-toggle").setAttribute("aria-expanded","false");});
             refreshVersionRows();
@@ -395,12 +396,13 @@ Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>button.ad
 const menuToggle=$("#menu-toggle"),drawer=$("#category-drawer"),drawerBackdrop=$("#drawer-backdrop"),drawerClose=$("#drawer-close");
 function setDrawer(open){
   if(!drawer||!menuToggle)return;
+  const wasOpen=drawer.classList.contains("open");
   drawer.classList.toggle("open",open);
   drawer.setAttribute("aria-hidden",String(!open));
   menuToggle.setAttribute("aria-expanded",String(open));
   document.body.classList.toggle("drawer-open",open);
   if(typeof syncBackToTop==="function")syncBackToTop();
-  if(open)drawerClose&&drawerClose.focus();else menuToggle.focus();
+  if(open){if(drawerClose)drawerClose.focus();}else if(wasOpen)menuToggle.focus();
 }
 function closeDrawer(){setDrawer(false);}
 if(menuToggle)menuToggle.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
