@@ -236,7 +236,7 @@ async function openProject(project){
           '<div class="version-toolbar">'+
           filterDropdown("game","Minecraft version",[{value:"all",label:"All versions"}].concat(gameVersionList.map(v=>({value:v,label:v}))))+
           filterDropdown("loader","Mod loader",[{value:"all",label:"All loaders"}].concat(loaderList.map(v=>({value:v,label:v}))))+
-          filterDropdown("type","Release channel",[{value:"all",label:"All channels"},{value:"release",label:"Release"},{value:"beta",label:"Beta"},{value:"alpha",label:"Alpha"}]))+
+          filterDropdown("type","Release channel",[{value:"all",label:"All channels"},{value:"release",label:"Release"},{value:"beta",label:"Beta"},{value:"alpha",label:"Alpha"}])+
           '<label class="version-search"><span aria-hidden="true">⌕</span><input type="search" id="version-search-input" placeholder="Search versions or files…" autocomplete="off" aria-label="Search versions or files"></label>'+
           '<button type="button" class="version-sort" id="version-sort" data-order="newest"><span>Newest first</span><span aria-hidden="true">↕</span></button></div>';
         const versionCards=fetchedVersions.map((v,index)=>{
