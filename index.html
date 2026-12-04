@@ -31,91 +31,55 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
-<header class="site-header">
-  <a class="brand" href="/" aria-label="GAMEMASTER4X home">
-    <img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="36" height="36" decoding="async">
-    <span>GAMEMASTER<span class="accent">4X</span></span>
-  </a>
-  <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="#projects">Projects</a><a href="#about">About</a><a href="#links">Find me</a>
-  </nav>
-  <a class="profile-link" href="/about/" aria-label="Open creator personal page" title="Personal page"><img id="header-avatar" src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"></a>
-  <a class="nav-cta" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/032016" alt="" width="14" height="14"> Modrinth <span aria-hidden="true">↗</span></a>
+<header class="site-header compact-header">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+  <a class="brand centered-brand" href="/" aria-label="GAMEMASTER4X Home"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="" width="34" height="34"><span>GAMEMASTER<span class="accent">4X</span></span></a>
+  <span class="header-spacer" aria-hidden="true"></span>
 </header>
-<main id="main">
-  <section class="hero wrap" id="home">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse"></span> INDEPENDENT MINECRAFT CREATOR</p>
-      <h1>Making Minecraft<br><span class="gradient">feel different.</span></h1>
-      <p class="intro" id="profile-bio">Loading creator profile from Modrinth…</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
-        <a class="button ghost" href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="creator-row">
-        <a class="creator-avatar-link" href="/about/" aria-label="Open creator personal page"><img id="hero-avatar" alt="Creator avatar" width="54" height="54"></a>
-        <div class="creator-meta"><strong id="profile-name">GAMEMASTER4X</strong><span id="profile-handle">@2as4YvSu · Modrinth creator</span><a href="/about/">VIEW PERSONAL PAGE ↗</a></div>
-        <span class="creator-status"><i></i> Creating</span>
-      </div>
-    </div>
-    <div class="hero-visual" aria-label="Creator profile artwork">
-      <div class="visual-grid" aria-hidden="true"></div><div class="visual-halo" aria-hidden="true"></div>
-      <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div>
-      <a class="hero-logo-link" href="/about/" aria-label="Open the GAMEMASTER4X creator profile"><div class="avatar-shell logo-shell"><img src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="224" height="224" decoding="async"></div></a>
-      <div class="float-card float-top"><span class="float-icon">✦</span><span><b>Visual craft</b><small>Every pixel matters</small></span></div>
-      <div class="float-card float-bottom"><span class="float-icon">◈</span><span><b>Minecraft focused</b><small>Built with intention</small></span></div>
-      <span class="visual-index">G4X / 2026</span>
-    </div>
-  </section>
-  <section class="quick-stats wrap" aria-label="Creator highlights">
-    <div><strong id="stat-projects">—</strong><span>Published projects</span></div>
-    <div><strong id="stat-downloads">—</strong><span>Total downloads</span></div>
-    <div><strong id="stat-followers">—</strong><span>Modrinth followers</span></div>
-    <div><strong id="stat-since">—</strong><span>Creator since</span></div>
-  </section>
+<div class="menu-backdrop" id="menu-backdrop" hidden></div>
+<aside class="site-menu" id="site-menu" aria-hidden="true" aria-label="Website navigation">
+  <div class="menu-head"><div><span class="menu-kicker">GAMEMASTER4X</span><h2>Explore</h2></div><button class="menu-close" id="menu-close" type="button" aria-label="Close menu">×</button></div>
+  <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Search my projects…" autocomplete="off" aria-label="Search my projects"></label>
+  <p class="menu-label">PROJECT CATEGORIES</p>
+  <div class="menu-categories">
+    <button type="button" data-menu-filter="all" class="active"><span>✦</span><b>All projects</b><small>Everything published</small></button>
+    <button type="button" data-menu-filter="resourcepack"><span>▧</span><b>Resource Packs</b><small>Textures & visual styles</small></button>
+    <button type="button" data-menu-filter="shader"><span>◉</span><b>Shaders</b><small>Visual experiences</small></button>
+    <button type="button" data-menu-filter="mod"><span>⌘</span><b>Mods</b><small>Gameplay & features</small></button>
+    <button type="button" data-menu-filter="modpack"><span>▦</span><b>Modpacks</b><small>Curated collections</small></button>
+    <button type="button" data-menu-filter="datapack"><span>⌁</span><b>Data Packs</b><small>World customisation</small></button>
+    <button type="button" data-menu-filter="plugin"><span>◇</span><b>Plugins</b><small>Server-side projects</small></button>
+    <button type="button" data-menu-filter="font"><span>Ａ</span><b>Fonts & Glyphs</b><small>Typography projects</small></button>
+  </div>
+  <div class="menu-note"><span class="menu-note-icon">✧</span><div><b>More worlds are being built.</b><p>Some categories may be empty right now. I’ll add new projects here as they’re published on Modrinth.</p></div></div>
+  <div class="menu-bottom"><a href="/about/">Personal Page <span>↗</span></a><a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Modrinth Profile <span>↗</span></a></div>
+</aside>
+<main id="main" class="catalog-main">
   <section class="projects wrap" id="projects">
-    <div class="section-heading">
-      <div><p class="eyebrow">THE WORK / 01</p><h2>Selected projects<span class="accent">.</span></h2><p class="section-subtitle">A collection of things I've been building for Minecraft.</p></div>
-      <a class="all-projects" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Browse on Modrinth <span>↗</span></a>
+    <div class="section-heading compact-section-heading">
+      <div><p class="eyebrow">THE WORK / LIVE FROM MODRINTH</p><h1>My Projects<span class="accent">.</span></h1><p class="section-subtitle">Minecraft creations, collected in one place.</p></div>
+      <a class="all-projects" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Modrinth <span>↗</span></a>
     </div>
-    <div class="project-toolbar">
+    <div class="project-toolbar compact-toolbar">
       <label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off" aria-label="Search projects"><kbd>/</kbd></label>
-      <div class="toolbar-controls">
-        <div class="filter-group" role="group" aria-label="Filter projects">
-          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-chip" type="button" data-filter="resource" aria-pressed="false">Resource packs</button>
-          <button class="filter-chip" type="button" data-filter="font" aria-pressed="false">Fonts</button>
-        </div>
-        <label class="sort-wrap"><span class="sr-only">Sort projects</span><select id="project-sort"><option value="featured">Featured</option><option value="downloads">Most downloaded</option><option value="newest">Recently updated</option><option value="alphabetical">A–Z</option></select></label>
-      </div>
+      <label class="sort-wrap"><span class="sr-only">Sort projects</span><select id="project-sort"><option value="featured">Featured</option><option value="downloads">Most downloaded</option><option value="newest">Recently updated</option><option value="alphabetical">A–Z</option></select></label>
     </div>
-    <p class="status" id="project-status" role="status" aria-live="polite">Loading live Modrinth projects…</p>
+    <div class="active-category-line"><span id="active-category">All projects</span><span id="project-count"></span></div>
+    <p class="status" id="project-status" role="status" aria-live="polite">Loading published projects from Modrinth…</p>
     <div class="project-grid" id="project-grid" aria-live="polite">
       <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
       <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-      <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
     </div>
-    <p class="empty-state" id="empty-state" hidden>No projects match that search. Try another keyword or filter.</p>
-  </section>
-  <section class="about wrap" id="about">
-    <div class="about-index"><span>02</span><span>ABOUT THE CREATOR</span></div>
-    <div class="about-content"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Curiosity in the process.<br><span class="gradient">Intention in every detail.</span></h2>
-      <p>I create Minecraft projects that bring together visual identity, usability, and performance. From resource-pack textures to interface concepts, the goal is simple: make every detail feel intentional.</p>
-      <div class="skill-tags"><span>Resource packs</span><span>UI / UX</span><span>Visual design</span><span>Minecraft</span><span>Experiments</span></div>
-    </div>
-    <div class="about-mark" aria-hidden="true">G<span>4</span>X</div>
-  </section>
-  <section class="connect wrap" id="links">
-    <div><p class="eyebrow">ELSEWHERE / 03</p><h2>Let's connect<span class="accent">.</span></h2><p>Follow the projects, explore the source, or see what's next.</p></div>
-    <div class="social-links">
-      <a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img class="social-logo" src="https://cdn.simpleicons.org/modrinth/34D399" alt="" width="22" height="22" loading="lazy"><span><b>Modrinth</b><small>Projects & releases</small></span><i>↗</i></a>
-      <a href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer"><img class="social-logo" src="https://cdn.simpleicons.org/github/EFFAF3" alt="" width="22" height="22" loading="lazy"><span><b>GitHub</b><small>Code & experiments</small></span><i>↗</i></a>
-    </div>
+    <div class="empty-state category-empty" id="empty-state" hidden><span>✧</span><h2>This category is still in the workshop.</h2><p>No public projects here just yet. New creations will appear automatically when they’re published on Modrinth.</p><button type="button" id="show-all-projects">Explore all available projects</button></div>
   </section>
 </main>
-<footer class="footer wrap">
-  <a class="brand" href="/"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="36" height="36" decoding="async"><span>GAMEMASTER<span class="accent">4X</span></span></a>
-  <p id="footer-profile-line">Independent Minecraft creator.</p><span><a href="/privacy/">Privacy Policy</a> · © <span id="year">2026</span> GAMEMASTER4X</span>
+<footer class="site-footer">
+  <div class="footer-inner wrap">
+    <a class="footer-brand" href="/"><img src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"><span>GAMEMASTER<span class="accent">4X</span></span></a>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Modrinth ↗</a></nav>
+    <p class="official-note"><strong>Official website of GAMEMASTER4X.</strong><br>Independent Minecraft creator website. Not affiliated with or endorsed by Mojang or Microsoft. Minecraft is a trademark of Mojang AB.</p>
+    <p class="footer-copy">© <span id="year">2026</span> GAMEMASTER4X. All rights reserved.</p>
+  </div>
 </footer>
 <section class="showcase" id="showcase" aria-hidden="true" aria-label="Project details">
   <button class="backdrop" type="button" data-close aria-label="Close project details"></button>
