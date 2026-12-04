@@ -488,3 +488,26 @@ button:active:not(:disabled){transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){
  .version-page-number,.version-page-arrow,.showcase-actions .download-button,.version-file-actions .download-button,button,.footer-links a,.footer-brand{transition:none!important}
 }
+
+
+/* Correct CurseForge identity: orange mark on a dark, branded button */
+.showcase-actions .curseforge-download,.version-file-actions .curseforge-download{
+  background:linear-gradient(135deg,#24130e,#32180f)!important;
+  border:1px solid #F16436!important;
+  color:#ffb18f!important;
+}
+.curseforge-download img{filter:none!important;opacity:1}
+
+/* Live Modrinth creator identities */
+.creator-list{display:flex;flex-wrap:wrap;gap:9px}
+.creator-card{display:flex;align-items:center;gap:10px;min-width:min(100%,210px);max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#10251a,#0a170f);color:var(--text)!important;text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
+.creator-card:hover{border-color:#34d39970;background:#102d1d;transform:translateY(-1px)}
+.creator-avatar,.creator-avatar-fallback{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:1px solid #34d39955;background:#102b1d}
+.creator-avatar-fallback{display:grid;place-items:center;color:var(--mint);font-size:14px;font-weight:800}
+.creator-avatar-fallback[hidden]{display:none}
+.creator-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.creator-copy strong{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.creator-copy small{color:var(--muted);font-size:9px}
+.creator-external{margin-left:auto;color:var(--mint);font-size:12px}
+@media(max-width:480px){.creator-card{min-width:100%}}
+@media(prefers-reduced-motion:reduce){.creator-card{transition:none!important}}
