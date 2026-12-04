@@ -188,15 +188,6 @@ function fetchJSON(url){
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},timeout);
  return fetch(url,{headers:{Accept:"application/json"},cache:"default",signal:controller.signal}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).finally(function(){clearTimeout(timer);});
 }
-function projectType(p){var t=String(p.project_type||"").toLowerCase();return ({resourcepack:"Resource Pack",mod:"Mod",modpack:"Modpack",shader:"Shader",datapack:"Data Pack",plugin:"Plugin"}[t]||"Minecraft Project");}
-function resolution(p){
- var tags=(p.categories||[]).concat(p.additional_categories||[]);
- var found=tags.find(function(t){return /^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(t);});
- if(found)return found.toUpperCase();
- var text=String(p.body||"")+" "+String(p.description||"");
- var m=text.match(/(?:texture\s+)?resolution\s*[:：-]\s*(8|16|32|48|64|128|256|512|1024)\s*x\b/i);
- return m?m[1]+"x":"Not specified on Modrinth";
-}
 function renderCard(p){
  var icon=safeURL(p.icon_url),cover=safeURL(p.featured_gallery)||(Array.isArray(p.gallery)&&p.gallery.length?safeURL((p.gallery.find(function(item){return item.featured;})||p.gallery[0]).url):"");
  var categories=(p.categories||[]).concat(p.additional_categories||[]).filter(function(t){return !/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(t);});
@@ -224,12 +215,14 @@ grid.addEventListener("keydown",function(event){
 });
 function load(){
  grid.innerHTML='<div class="loading">Syncing published projects from Modrinth…</div>';
- Promise.all(ACCOUNTS.map(function(account){
+ Promise.allSettled(ACCOUNTS.map(function(account){
   return fetchJSON(API+"/user/"+encodeURIComponent(account.id)+"/projects").then(function(list){
    if(!Array.isArray(list))throw new Error("Unexpected Modrinth response for "+account.id);
    return list.filter(function(p){return p&&p.title&&p.status==="approved";}).map(function(p){p.creatorName=account.name;p.creatorURL=account.url;p.creatorId=account.id;return p;});
   });
- })).then(function(groups){
+ })).then(function(results){
+  var groups=results.filter(function(result){return result.status==="fulfilled";}).map(function(result){return result.value;});
+  if(!groups.length)throw new Error("No creator profile project list could be loaded");
   var byId=new Map();groups.reduce(function(all,group){return all.concat(group);},[]).forEach(function(p){if(!byId.has(p.id))byId.set(p.id,p);});
   var projects=Array.from(byId.values());
   projects.sort(function(a,b){return new Date(b.updated||b.published||0)-new Date(a.updated||a.published||0);});
