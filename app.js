@@ -15,7 +15,7 @@ const grid=$("#project-grid"),statusLine=$("#project-status"),searchInput=$("#pr
 const showcase=$("#showcase"),showcasePanel=$(".showcase-panel"),content=$("#showcase-content");
 const lightbox=$("#lightbox"),lightboxImage=$("#lightbox-image"),caption=$("#lightbox-caption");
 let projects=[],gallery=[],galleryIndex=0,lastFocus=null,activeFilter="all",profile=null;
-$("#year").textContent=String(new Date().getFullYear());
+const yearNode=$("#year");if(yearNode)yearNode.textContent=String(new Date().getFullYear());
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -36,11 +36,11 @@ async function fetchJSON(url,timeoutMs=9000){
 function compact(value){return new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(Number(value)||0);}
 function slug(project){return project.slug||String(project.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function isFeatured(project){return CONFIG.featured.includes(project.id);}
-function projectType(project){
-  const type=String(project.project_type||"").toLowerCase();
-  const categories=(project.categories||[]).concat(project.additional_categories||[]).map(value=>String(value).toLowerCase());
-  if(categories.includes("fonts")||/font|glyph|typeface/.test(String(project.title||"")+" "+String(project.description||"")))return "font";
-  return type==="resourcepack"?"resource":"other";
+function projectTypes(project){
+  return Array.from(new Set([project.project_type].concat(Array.isArray(project.all_project_types)?project.all_project_types:[]).filter(Boolean).map(value=>String(value).toLowerCase())));
+}
+function categoryLabel(type){
+  return ({all:"all projects",mod:"mods",shader:"shaders",resourcepack:"resource packs",datapack:"data packs",modpack:"modpacks",plugin:"plugins"})[type]||"projects";
 }
 function versions(project){
   const list=Array.isArray(project.game_versions)?project.game_versions:(Array.isArray(project.versions)?project.versions:[]);
@@ -70,24 +70,22 @@ function setAvatars(url){
 }
 function renderProfileStats(){
   const total=projects.reduce((sum,item)=>sum+(Number(item.downloads)||0),0);
-  $("#stat-projects").textContent=compact(projects.length);
-  $("#stat-downloads").textContent=compact(total);
-  $("#stat-followers").textContent=profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—";
-  const since=profile&&profile.created?new Date(profile.created).getFullYear():"—";
-  $("#stat-since").textContent=String(since);
+  const nodes={"#stat-projects":compact(projects.length),"#stat-downloads":compact(total),"#stat-followers":profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—","#stat-since":String(profile&&profile.created?new Date(profile.created).getFullYear():"—")};
+  Object.entries(nodes).forEach(([selector,value])=>{const node=$(selector);if(node)node.textContent=value;});
 }
 async function loadProfile(){
   try{
     profile=await fetchJSON(CONFIG.userApi,8000);
     setAvatars(safeURL(profile.avatar_url));
     const name=profile.name||profile.username||"GAMEMASTER4X";
-    $("#profile-name").textContent=name;
-    $("#profile-handle").textContent="@"+(profile.username||"2as4YvSu")+" · Modrinth creator";
-    $("#profile-bio").textContent=profile.bio||"Minecraft creator focused on resource packs, interface design and visual experiences.";
-    $("#footer-profile-line").textContent=name+" · Independent Minecraft creator";
+    const nameNode=$("#profile-name"),handleNode=$("#profile-handle"),bioNode=$("#profile-bio"),footerNode=$("#footer-profile-line");
+    if(nameNode)nameNode.textContent=name;
+    if(handleNode)handleNode.textContent="@"+(profile.username||"2as4YvSu")+" · Modrinth creator";
+    if(bioNode)bioNode.textContent=profile.bio||"Minecraft creator focused on resource packs, interface design and visual experiences.";
+    if(footerNode)footerNode.textContent=name+" · Independent Minecraft creator";
   }catch(error){
     console.warn("Modrinth profile loading failed:",error);
-    $("#profile-bio").textContent="Minecraft resource packs, interface design and creative experiments.";
+    const bioNode=$("#profile-bio");if(bioNode)bioNode.textContent="Minecraft resource packs, interface design and creative experiments.";
   }
   renderProfileStats();
 }
@@ -125,12 +123,21 @@ function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
   const filtered=projects.filter(project=>{
     const matchesText=!query||[project.title,project.description,project.body].some(value=>String(value||"").toLowerCase().includes(query));
-    const matchesType=activeFilter==="all"||projectType(project)===activeFilter;
+    const matchesType=activeFilter==="all"||projectTypes(project).includes(activeFilter);
     return matchesText&&matchesType;
   });
   const sorted=sortProjects(filtered);
   grid.innerHTML=sorted.map(card).join("");
-  $("#empty-state").hidden=sorted.length!==0;
+  const empty=$("#empty-state"),title=$("#empty-title"),copy=$("#empty-copy"),link=$("#empty-link");
+  if(empty){
+    empty.hidden=sorted.length!==0;
+    if(sorted.length===0){
+      const label=categoryLabel(activeFilter);
+      if(title)title.textContent=query?"No matching projects found.":activeFilter==="all"?"No public projects are showing right now.":"No "+label+" published on this creator profile yet.";
+      if(copy)copy.textContent=query?"Try another search, or explore the wider Modrinth community.":"Looks like this shelf is still waiting for its first release. Check back later—or explore what the Minecraft community has made.";
+      if(link){link.href="https://modrinth.com/discover?query="+encodeURIComponent(query||"");link.textContent="Explore Modrinth ↗";}
+    }
+  }
   renderProfileStats();
 }
 async function loadProjects(){
@@ -152,8 +159,11 @@ async function loadProjects(){
     }else{
       grid.innerHTML="";
       statusLine.textContent="Modrinth is temporarily unavailable. Please refresh to try again.";
-      $("#empty-state").hidden=false;
-      $("#empty-state").textContent="Projects could not be loaded right now. Open the Modrinth profile to view published projects.";
+      const empty=$("#empty-state"),title=$("#empty-title"),copy=$("#empty-copy"),link=$("#empty-link");
+      if(empty)empty.hidden=false;
+      if(title)title.textContent="The project shelf is taking a short break.";
+      if(copy)copy.textContent="Modrinth did not respond this time. Refresh in a moment or visit the creator profile directly.";
+      if(link){link.href=CONFIG.profile;link.textContent="Open creator profile ↗";}
     }
   }
 }
@@ -249,16 +259,37 @@ grid.addEventListener("keydown",event=>{
 });
 searchInput.addEventListener("input",renderProjects);
 sortSelect.addEventListener("change",renderProjects);
-$$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>button.addEventListener("click",()=>{
   activeFilter=button.dataset.filter;
-  $$("[data-filter]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+  Array.from(document.querySelectorAll("[data-filter]")).forEach(item=>{const active=item.dataset.filter===activeFilter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
   renderProjects();
+  closeDrawer();
+  $("#projects").scrollIntoView({behavior:"smooth",block:"start"});
 }));
+const menuToggle=$("#menu-toggle"),drawer=$("#category-drawer"),drawerBackdrop=$("#drawer-backdrop"),drawerClose=$("#drawer-close");
+function setDrawer(open){
+  if(!drawer||!menuToggle)return;
+  drawer.classList.toggle("open",open);
+  drawer.setAttribute("aria-hidden",String(!open));
+  menuToggle.setAttribute("aria-expanded",String(open));
+  document.body.classList.toggle("drawer-open",open);
+  if(open)drawerClose&&drawerClose.focus();else menuToggle.focus();
+}
+function closeDrawer(){setDrawer(false);}
+if(menuToggle)menuToggle.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
+if(drawerClose)drawerClose.addEventListener("click",closeDrawer);
+if(drawerBackdrop)drawerBackdrop.addEventListener("click",closeDrawer);
+const drawerSearch=searchInput;
+
+const drawerSearchForm=$("#drawer-search-form");
+if(drawerSearchForm)drawerSearchForm.addEventListener("submit",event=>{event.preventDefault();searchInput.value=drawerSearch.value;renderProjects();closeDrawer();$("#projects").scrollIntoView({behavior:"smooth",block:"start"});});
+
 $("#project-search").addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
 document.addEventListener("keydown",event=>{
-  if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();searchInput.focus();}
+  if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();setDrawer(true);searchInput.focus();}
   if(event.key==="Escape"){
-    if(lightbox.classList.contains("open"))closeImage();
+    if(drawer&&drawer.classList.contains("open"))closeDrawer();
+    else if(lightbox.classList.contains("open"))closeImage();
     else if(showcase.classList.contains("open"))closeProject();
   }
   if(lightbox.classList.contains("open")&&event.key==="ArrowRight")openImage(galleryIndex+1);
