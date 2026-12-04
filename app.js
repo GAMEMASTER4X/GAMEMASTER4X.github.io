@@ -28,7 +28,7 @@ async function fetchJSON(url,timeoutMs=9000){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),timeoutMs);
   try{
-    const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal});
+    const response=await fetch(url,{headers:{Accept:"application/json"},cache:"default",signal:controller.signal});
     if(!response.ok)throw new Error("HTTP "+response.status+" for "+url);
     return await response.json();
   }finally{clearTimeout(timer);}
@@ -38,12 +38,18 @@ function slug(project){return project.slug||String(project.title||"").toLowerCas
 function isFeatured(project){return CONFIG.featured.includes(project.id);}
 function projectType(project){
   const type=String(project.project_type||"").toLowerCase();
-  const tags=(project.categories||[]).join(" ").toLowerCase()+" "+(project.title||"").toLowerCase();
-  return type==="mod"||type==="plugin"||type==="datapack"||/font|glyph|typeface/.test(tags)?"font":"resource";
+  const categories=(project.categories||[]).concat(project.additional_categories||[]).map(value=>String(value).toLowerCase());
+  if(categories.includes("fonts")||/font|glyph|typeface/.test(String(project.title||"")+" "+String(project.description||"")))return "font";
+  return type==="resourcepack"?"resource":"other";
 }
 function versions(project){
   const list=Array.isArray(project.game_versions)?project.game_versions:(Array.isArray(project.versions)?project.versions:[]);
-  return list.length?list.slice(0,3).join(", ")+(list.length>3?" +"+(list.length-3):""):"Versions not listed";
+  return list.length?list.slice(0,4).join(", ")+(list.length>4?" +"+(list.length-4):""):"Versions not listed";
+}
+function resolution(project){
+  const categories=(project.categories||[]).concat(project.additional_categories||[]);
+  const found=categories.find(value=>/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value)));
+  return found?String(found).toUpperCase():"";
 }
 function setAvatars(url){
   const fallback="/assets/images/gamemaster4x-logo.webp";
@@ -99,16 +105,25 @@ function sortProjects(list){
 }
 function card(project){
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
-  const cover=Array.isArray(project.gallery)&&project.gallery.length?safeURL(project.gallery[0].url):"";
-  const type=projectType(project)==="font"?"FONT RESOURCE":"RESOURCE PACK";
-  const image=cover||icon;
+  const gallery=Array.isArray(project.gallery)?project.gallery:[];
+  const featured=gallery.find(item=>item.featured)||gallery[0];
+  const cover=featured?safeURL(featured.url):"";
+  const kind=projectType(project);
+  const typeLabel=kind==="font"?"FONT RESOURCE":kind==="resource"?"RESOURCE PACK":String(project.project_type||"MINECRAFT PROJECT").toUpperCase();
+  const categories=(project.categories||[]).concat(project.additional_categories||[]).filter(Boolean).slice(0,5);
+  const tags=categories.map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
+  const pixel=resolution(project);
+  const license=project.license&&typeof project.license==="object"?(project.license.name||project.license.id):project.license_id||"";
+  const meta=[pixel,license].filter(Boolean).map(value=>'<span class="project-tag">'+escapeHTML(value)+'</span>').join("");
+  const link="https://modrinth.com/project/"+encodeURIComponent(projectSlug);
   return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'">'+
-    '<div class="card-cover'+(image?'':' no-image')+'">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'+
-    '<div class="card-topline"><span class="card-type">'+type+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
-    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
+    (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
+    '<div class="card-topline"><span class="card-type">'+typeLabel+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
+    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="42" height="42" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
     '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
+    '<div class="project-tags">'+tags+meta+'</div>'+
     '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
-    '<a class="card-download" href="https://modrinth.com/project/'+encodeURIComponent(slug(project))+'" target="_blank" rel="noopener noreferrer">Download on Modrinth <span aria-hidden="true">↗</span></a></article>';
+    '<a class="card-download" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer">View on Modrinth <span aria-hidden="true">↗</span></a></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
@@ -205,6 +220,7 @@ function route(){
 }
 
 grid.addEventListener("click",event=>{
+  if(event.target.closest("a,button"))return;
   const cardElement=event.target.closest("[data-slug]");if(!cardElement)return;
   openProject(projects.find(project=>slug(project)===cardElement.dataset.slug));
 });

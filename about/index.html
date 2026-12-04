@@ -38,6 +38,17 @@
 @media(max-width:760px){.shell{width:min(calc(100% - 30px),var(--width))}.topbar{height:66px}.nav{gap:14px}.nav>a:not(.back){display:none}.hero{grid-template-columns:1fr;gap:14px;padding:55px 0 38px;min-height:0}.hero h1{font-size:clamp(45px,12vw,68px)}.logo-stage{min-height:290px;grid-row:2}.logo-frame{width:178px;height:178px;padding:20px;border-radius:38px}.orbit{width:260px}.logo-tag{right:calc(50% - 142px);bottom:15px}.stats{grid-template-columns:repeat(2,1fr);margin-bottom:40px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.section{padding:34px 0}.section-head{display:block}.about-grid,.project-grid{grid-template-columns:1fr}.footer{flex-direction:column}}
 @media(max-width:390px){.brand{font-size:10px}.brand img{width:34px;height:34px}.logo-tag{right:0}.details{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Performance: keep the visual identity while reducing mobile GPU work */
+body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var(--bg)}
+.logo-frame{animation:float 9s ease-in-out infinite;box-shadow:0 12px 34px #0006,0 0 24px #10b98118}
+.logo-frame img{filter:none}
+.orbit{animation:orbit 48s linear infinite;box-shadow:none}
+.logo-tag{box-shadow:0 7px 18px #0005}
+.project{transition:transform .16s,border-color .16s}
+.project:hover{transform:translateY(-2px)}
+.project-cover img{transition:none}
+@media(prefers-reduced-motion:reduce){.logo-frame,.orbit{animation:none!important}}
 </style>
 </head>
 <body>
@@ -86,7 +97,7 @@ function compact(value){return new Intl.NumberFormat(undefined,{notation:"compac
 function niceDate(value){if(!value)return "Not listed";var d=new Date(value);return Number.isNaN(d.getTime())?"Not listed":d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});}
 function fetchJSON(url){
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},timeout);
- return fetch(url,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).finally(function(){clearTimeout(timer);});
+ return fetch(url,{headers:{Accept:"application/json"},cache:"default",signal:controller.signal}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).finally(function(){clearTimeout(timer);});
 }
 function projectType(p){var t=String(p.project_type||"").toLowerCase();return ({resourcepack:"Resource Pack",mod:"Mod",modpack:"Modpack",shader:"Shader",datapack:"Data Pack",plugin:"Plugin"}[t]||"Minecraft Project");}
 function resolution(p){
@@ -97,33 +108,22 @@ function resolution(p){
  var m=text.match(/(?:texture\s+)?resolution\s*[:：-]\s*(8|16|32|48|64|128|256|512|1024)\s*x\b/i);
  return m?m[1]+"x":"Not specified on Modrinth";
 }
-function latestVersion(project){
- return fetchJSON(API+"/project/"+encodeURIComponent(project.id)+"/version?include_changelog=false").then(function(list){
-  if(!Array.isArray(list)||!list.length)return null;
-  list.sort(function(a,b){return new Date(b.date_published||0)-new Date(a.date_published||0);});
-  return list.find(function(v){return v.status==="listed"&&v.version_type==="release";})||list.find(function(v){return v.status==="listed";})||list[0];
- }).catch(function(){return null;});
-}
-function renderCard(p,v){
- var icon=safeURL(p.icon_url),cover=safeURL(p.featured_gallery)||(Array.isArray(p.gallery)&&p.gallery.length?safeURL(p.gallery[0].url):"");
+function renderCard(p){
+ var icon=safeURL(p.icon_url),cover=safeURL(p.featured_gallery)||(Array.isArray(p.gallery)&&p.gallery.length?safeURL(p.gallery.find(function(item){return item.featured;})?.url||p.gallery[0].url):"");
  var versions=(p.game_versions||p.versions||[]).filter(Boolean);
  var mc=versions.length?versions.slice(0,5).join(", ")+(versions.length>5?" +"+(versions.length-5):""):"Not listed";
  var loaders=(p.loaders||[]).length?p.loaders.join(", "):"Not listed";
- var license=p.license&&typeof p.license==="object"?(p.license.name||p.license.id):p.license_id||p.license||"Not listed";
- var latest=v&&v.version_number?v.version_number:"Not listed";
- var latestDate=v&&v.date_published?v.date_published:p.updated||p.published;
- var file=v&&Array.isArray(v.files)?v.files.find(function(f){return f.primary;})||v.files[0]:null;
- var fileSize=file&&file.size?((file.size/1048576).toFixed(2)+" MB"):"Not listed";
- var versionMC=v&&Array.isArray(v.game_versions)&&v.game_versions.length?v.game_versions.slice(0,5).join(", "):mc;
- var versionLoaders=v&&Array.isArray(v.loaders)&&v.loaders.length?v.loaders.join(", "):loaders;
- var category=(p.categories||[]).slice(0,4);
- var tags=category.map(function(t){return '<span class="tag">'+esc(t.replace(/-/g," "))+'</span>';}).join("");
+ var license=p.license&&typeof p.license==="object"?(p.license.name||p.license.id):p.license_id||"Not listed";
+ var latestDate=p.updated||p.published;
+ var tags=(p.categories||[]).concat(p.additional_categories||[]).slice(0,5).map(function(t){return '<span class="tag">'+esc(t.replace(/-/g," "))+'</span>';}).join("");
+ var resolutionTag=(p.categories||[]).concat(p.additional_categories||[]).find(function(t){return /^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(t);});
+ if(resolutionTag)tags+='<span class="tag">'+esc(resolutionTag.toUpperCase())+'</span>';
  var projectURL="https://modrinth.com/project/"+encodeURIComponent(p.slug||p.id);
  return '<article class="project">'+(cover?'<div class="project-cover"><img src="'+esc(cover)+'" alt="'+esc(p.title)+' preview" loading="lazy" decoding="async"></div>':'')+
- '<div class="project-main"><div class="project-title">'+(icon?'<img class="project-icon" src="'+esc(icon)+'" alt="" width="46" height="46" loading="lazy">':'<div class="project-icon" aria-hidden="true"></div>')+
+ '<div class="project-main"><div class="project-title">'+(icon?'<img class="project-icon" src="'+esc(icon)+'" alt="" width="46" height="46" loading="lazy" decoding="async">':'<div class="project-icon" aria-hidden="true"></div>')+
  '<div><strong>'+esc(p.title)+'</strong><small>'+esc(projectType(p))+' · '+compact(p.downloads)+' downloads</small></div></div>'+
- '<p class="project-desc">'+esc(p.description||"A Minecraft project by GAMEMASTER4X.")+'</p><div class="tags">'+tags+'<span class="tag">'+esc(resolution(p))+'</span></div>'+
- '<div class="details"><div class="detail"><span>Latest release</span><b>'+esc(latest)+'</b></div><div class="detail"><span>Minecraft versions</span><b>'+esc(versionMC)+'</b></div><div class="detail"><span>Platform / loader</span><b>'+esc(versionLoaders)+'</b></div><div class="detail"><span>License</span><b>'+esc(license)+'</b></div><div class="detail"><span>Latest file size</span><b>'+esc(fileSize)+'</b></div><div class="detail"><span>Last updated</span><b>'+esc(niceDate(latestDate))+'</b></div></div>'+
+ '<p class="project-desc">'+esc(p.description||"A Minecraft project by GAMEMASTER4X.")+'</p><div class="tags">'+tags+'</div>'+
+ '<div class="details"><div class="detail"><span>Minecraft versions</span><b>'+esc(mc)+'</b></div><div class="detail"><span>Platform / loader</span><b>'+esc(loaders)+'</b></div><div class="detail"><span>License</span><b>'+esc(license)+'</b></div><div class="detail"><span>Last updated</span><b>'+esc(niceDate(latestDate))+'</b></div></div>'+
  '<div class="project-foot"><span>'+compact(p.followers)+' followers</span><a class="project-link" href="'+esc(projectURL)+'" target="_blank" rel="noopener noreferrer">View on Modrinth ↗</a></div></div></article>';
 }
 function load(){
@@ -137,14 +137,9 @@ function load(){
   document.getElementById("stat-projects").textContent=String(projects.length);
   document.getElementById("stat-downloads").textContent=compact(total);
   document.getElementById("stat-updated").textContent="LIVE";
-  grid.innerHTML=projects.map(function(p){return renderCard(p,null);}).join("");
+  grid.innerHTML=projects.map(function(p){return renderCard(p);}).join("");
   note.textContent="Showing "+projects.length+" approved public projects · synced from Modrinth when page opens.";
-  projects.forEach(function(p){
-   latestVersion(p).then(function(v){
-    var card=Array.from(grid.querySelectorAll(".project")).find(function(el){return el.querySelector(".project-title strong")&&el.querySelector(".project-title strong").textContent===p.title;});
-    if(card)card.outerHTML=renderCard(p,v);
-   });
-  });
+
  }).catch(function(error){
   console.warn("Creator profile project sync failed:",error);
   grid.innerHTML='<div class="error">Could not connect to Modrinth right now. Please refresh, or <a href="https://modrinth.com/user/2as4YvSu">open the Modrinth profile directly ↗</a>.</div>';
