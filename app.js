@@ -279,7 +279,7 @@ function closeDrawer(){setDrawer(false);}
 if(menuToggle)menuToggle.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
 if(drawerClose)drawerClose.addEventListener("click",closeDrawer);
 if(drawerBackdrop)drawerBackdrop.addEventListener("click",closeDrawer);
-const drawerSearch=$("#drawer-search");
+const drawerSearch=searchInput;
 if(drawerSearch)drawerSearch.addEventListener("input",()=>{searchInput.value=drawerSearch.value;renderProjects();});
 const drawerSearchForm=$("#drawer-search-form");
 if(drawerSearchForm)drawerSearchForm.addEventListener("submit",event=>{event.preventDefault();searchInput.value=drawerSearch.value;renderProjects();closeDrawer();$("#projects").scrollIntoView({behavior:"smooth",block:"start"});});
