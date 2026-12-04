@@ -230,43 +230,92 @@ async function openProject(project){
       const versionPanel=content.querySelector('[data-tab-panel="versions"]');
       if(fetchedVersions.length){
         const gameVersionList=Array.from(new Set(fetchedVersions.flatMap(v=>Array.isArray(v.game_versions)?v.game_versions:[]))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
-        const versionOptions='<div class="version-filter custom-select" id="version-filter"><button type="button" class="sort-trigger" id="version-filter-trigger" aria-haspopup="listbox" aria-expanded="false">Select Minecraft version <span aria-hidden="true">⌄</span></button><div class="sort-options" id="version-filter-options" role="listbox" aria-label="Filter by Minecraft version" hidden>'+gameVersionList.map(v=>'<button type="button" role="option" aria-selected="false" data-game-version="'+escapeHTML(v)+'">'+escapeHTML(v)+'</button>').join("")+'</div></div>';
+        const loaderList=Array.from(new Set(fetchedVersions.flatMap(v=>Array.isArray(v.loaders)?v.loaders:[]))).sort((a,b)=>a.localeCompare(b));
+        const filterDropdown=(key,label,options)=>'<div class="version-filter" data-version-filter="'+key+'"><button type="button" class="version-filter-trigger" data-filter-trigger aria-haspopup="listbox" aria-expanded="false"><span>'+label+'</span><strong data-filter-label>All</strong><span class="filter-chevron" aria-hidden="true">⌄</span></button><div class="version-filter-menu" role="listbox" aria-label="'+label+'" hidden>'+options.map(option=>'<button type="button" role="option" aria-selected="'+String(option.value==="all")+'" data-filter-value="'+escapeHTML(option.value)+'">'+escapeHTML(option.label)+'</button>').join("")+'</div></div>';
+        const versionOptions='<div class="version-browser-intro"><div><p class="version-kicker">RELEASE LIBRARY</p><h3>Choose a version</h3><p>Find the right release for your Minecraft setup.</p></div><span class="version-total">'+fetchedVersions.length+' releases</span></div>'+
+          '<div class="version-toolbar">'+
+          filterDropdown("game","Minecraft version",[{value:"all",label:"All versions"}].concat(gameVersionList.map(v=>({value:v,label:v}))))+
+          filterDropdown("loader","Mod loader",[{value:"all",label:"All loaders"}].concat(loaderList.map(v=>({value:v,label:v}))))+
+          filterDropdown("type","Release channel",[{value:"all",label:"All channels"},{value:"release",label:"Release"},{value:"beta",label:"Beta"},{value:"alpha",label:"Alpha"}])+
+          '<label class="version-search"><span aria-hidden="true">⌕</span><input type="search" id="version-search-input" placeholder="Search versions or files…" autocomplete="off" aria-label="Search versions or files"></label>'+
+          '<button type="button" class="version-sort" id="version-sort" data-order="newest"><span>Newest first</span><span aria-hidden="true">↕</span></button></div>';
         const versionCards=fetchedVersions.map((v,index)=>{
           const supported=Array.isArray(v.game_versions)?v.game_versions:[];
-          const loaders=Array.isArray(v.loaders)?v.loaders:[];
+          const versionLoaders=Array.isArray(v.loaders)?v.loaders:[];
           const files=Array.isArray(v.files)?v.files:[];
           const versionPage="https://modrinth.com/project/"+encodeURIComponent(projectSlug)+"/version/"+encodeURIComponent(v.id);
-          const cfProject=CONFIG.curseForgeLinks[project.id];
+          const date=v.date_published?new Date(v.date_published).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date not listed";
           const fileRows=files.map(file=>{
             const fileName=escapeHTML(file.filename||"Download file");
-            const size=Number(file.size)>0?(Number(file.size)>1048576?(Number(file.size)/1048576).toFixed(1)+" MB":Math.max(1,Math.round(Number(file.size)/1024))+" KB"):"";
-            return '<div class="version-file-row"><div class="version-file-meta"><strong>'+fileName+'</strong>'+(size?'<small>'+size+'</small>':"")+'</div><div class="version-file-actions"><a class="download-button modrinth-download" href="'+escapeHTML(versionPage)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="16" height="16"><span>Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/FFFFFF" alt="" width="16" height="16"><span>CurseForge</span></a>':'')+'</div></div>';
+            const size=Number(file.size)>1048576?(Number(file.size)/1048576).toFixed(1)+" MB":Number(file.size)>0?Math.max(1,Math.round(Number(file.size)/1024))+" KB":"";
+            return '<div class="version-file-row"><div class="version-file-meta"><strong>'+fileName+'</strong><div class="version-file-submeta">'+(file.primary?'<span class="primary-file-badge">Primary file</span>':"")+(size?'<span>'+size+'</span>':"")+'</div></div><div class="version-file-actions"><a class="download-button modrinth-download" href="'+escapeHTML(versionPage)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="16" height="16"><span>Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/FFFFFF" alt="" width="16" height="16"><span>CurseForge</span></a>':'')+'</div></div>';
           }).join("");
-          return '<article class="version-entry" data-supported-versions="'+escapeHTML(supported.join("|"))+'" data-version-index="'+index+'" hidden><div class="version-entry-toggle"><span class="version-entry-name"><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><small>'+escapeHTML(v.version_number||"")+' · '+escapeHTML(supported.join(", ")||"Game version not specified")+'</small></span><span class="version-type">'+escapeHTML(v.version_type||"release")+'</span></div><div class="version-entry-details"><p>'+escapeHTML(loaders.join(", ")||"Loader not specified")+'</p>'+(fileRows||'<p class="muted">No downloadable files listed for this release.</p>')+'</div></article>';
+          const searchText=[v.name,v.version_number,...files.map(file=>file.filename)].join(" ").toLowerCase();
+          return '<article class="version-entry" data-version-index="'+index+'" data-version-date="'+escapeHTML(v.date_published||"")+'" data-supported-versions="'+escapeHTML(supported.join("|"))+'" data-supported-loaders="'+escapeHTML(versionLoaders.join("|"))+'" data-version-type="'+escapeHTML(v.version_type||"release")+'" data-version-search="'+escapeHTML(searchText)+'">'+
+            '<button type="button" class="version-entry-toggle" aria-expanded="false"><span class="version-entry-name"><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><small>'+escapeHTML(v.version_number||"Version number unavailable")+' <span>·</span> '+date+'</small></span><span class="version-entry-badges"><span class="version-type '+escapeHTML(v.version_type||"release")+'">'+escapeHTML(v.version_type||"release")+'</span>'+(v.featured?'<span class="version-featured">Featured</span>':"")+'</span><span class="version-entry-chevron" aria-hidden="true">⌄</span></button>'+
+            '<div class="version-entry-details" hidden><div class="version-entry-tags">'+versionLoaders.map(loader=>'<span>'+escapeHTML(loader)+'</span>').join("")+supported.slice(0,8).map(game=>'<span>'+escapeHTML(game)+'</span>').join("")+(supported.length>8?'<span>+'+(supported.length-8)+' more</span>':"")+'</div><div class="version-files-heading"><strong>Files</strong><span>'+files.length+' '+(files.length===1?"file":"files")+'</span></div>'+(fileRows||'<p class="muted">No downloadable files listed for this release.</p>')+(String(v.changelog||"").trim()?'<details class="version-changelog"><summary>View changelog</summary><div class="description">'+markdown(v.changelog)+'</div></details>':"")+'</div></article>';
         }).join("");
-        versionPanel.innerHTML=versionOptions+'<p class="version-filter-status muted" id="version-filter-status">Select a Minecraft version to see compatible files.</p><div class="version-list" id="version-list">'+versionCards+'</div><button type="button" class="view-more-versions" id="view-more-versions" hidden>View more versions ↓</button>';
-        const versionTrigger=versionPanel.querySelector("#version-filter-trigger"),versionMenu=versionPanel.querySelector("#version-filter-options"),versionList=versionPanel.querySelector("#version-list"),viewMore=versionPanel.querySelector("#view-more-versions"),status=versionPanel.querySelector("#version-filter-status");
-        let selectedGameVersion="",showAllVersions=false;
+        versionPanel.innerHTML=versionOptions+'<div class="version-results-head"><p class="version-filter-status" id="version-filter-status">Showing all '+fetchedVersions.length+' releases</p><span class="version-results-hint">Select a release to view its files</span></div><div class="version-list" id="version-list">'+versionCards+'</div><button type="button" class="view-more-versions" id="view-more-versions" hidden>View more versions ↓</button><p class="version-empty-state" id="version-empty-state" hidden>No versions match these filters. Try changing your search or filters.</p>';
+        const versionList=versionPanel.querySelector("#version-list"),viewMore=versionPanel.querySelector("#view-more-versions"),status=versionPanel.querySelector("#version-filter-status"),emptyState=versionPanel.querySelector("#version-empty-state"),searchBox=versionPanel.querySelector("#version-search-input"),sortButton=versionPanel.querySelector("#version-sort");
+        const filterState={game:"all",loader:"all",type:"all",search:"",order:"newest"};
+        let showAllVersions=false;
         function refreshVersionRows(){
-          const matching=Array.from(versionList.querySelectorAll(".version-entry")).filter(entry=>entry.dataset.supportedVersions.split("|").includes(selectedGameVersion));
-          matching.forEach((entry,index)=>{entry.hidden=!showAllVersions&&index>=4;});
-          const hiddenCount=Math.max(0,matching.length-4);
-          viewMore.hidden=matching.length<=4;
+          const entries=Array.from(versionList.querySelectorAll(".version-entry"));
+          const matching=entries.filter(entry=>{
+            const games=entry.dataset.supportedVersions.split("|");
+            const loaders=entry.dataset.supportedLoaders.split("|");
+            return (filterState.game==="all"||games.includes(filterState.game))&&
+              (filterState.loader==="all"||loaders.includes(filterState.loader))&&
+              (filterState.type==="all"||entry.dataset.versionType===filterState.type)&&
+              (!filterState.search||entry.dataset.versionSearch.includes(filterState.search));
+          });
+          matching.sort((a,b)=>{
+            const dateA=Date.parse(a.dataset.versionDate)||0,dateB=Date.parse(b.dataset.versionDate)||0;
+            return filterState.order==="newest"?dateB-dateA:dateA-dateB;
+          });
+          entries.forEach(entry=>{entry.hidden=true;});
+          matching.forEach((entry,index)=>{entry.hidden=!showAllVersions&&index>=5;});
+          const hiddenCount=Math.max(0,matching.length-5);
+          viewMore.hidden=matching.length<=5;
           viewMore.textContent=showAllVersions?"Show fewer versions ↑":"View more ("+hiddenCount+") ↓";
-          status.textContent=matching.length?"Showing "+matching.length+" compatible release"+(matching.length===1?"":"s")+" for Minecraft "+selectedGameVersion+".":"No uploaded files support Minecraft "+selectedGameVersion+" yet.";
+          status.textContent="Showing "+Math.min(matching.length,showAllVersions?matching.length:5)+" of "+matching.length+" matching "+(matching.length===1?"release":"releases");
+          emptyState.hidden=matching.length!==0;
+          versionList.hidden=matching.length===0;
         }
-        versionTrigger.addEventListener("click",()=>{const open=versionMenu.hidden;versionMenu.hidden=!open;versionTrigger.setAttribute("aria-expanded",String(open));});
-        versionMenu.querySelectorAll("[data-game-version]").forEach(option=>option.addEventListener("click",()=>{
-          selectedGameVersion=option.dataset.gameVersion;showAllVersions=false;
-          versionTrigger.innerHTML=escapeHTML(option.textContent.trim())+' <span aria-hidden="true">⌄</span>';
-          versionMenu.hidden=true;versionTrigger.setAttribute("aria-expanded","false");
-          versionMenu.querySelectorAll("[data-game-version]").forEach(item=>item.setAttribute("aria-selected",String(item===option)));
-          versionList.querySelectorAll(".version-entry").forEach(entry=>{entry.hidden=true;});
-          refreshVersionRows();
+        versionPanel.querySelectorAll("[data-version-filter]").forEach(filter=>{
+          const trigger=filter.querySelector("[data-filter-trigger]"),menu=filter.querySelector(".version-filter-menu"),label=filter.querySelector("[data-filter-label]"),key=filter.dataset.versionFilter;
+          trigger.addEventListener("click",()=>{
+            const shouldOpen=menu.hidden;
+            versionPanel.querySelectorAll(".version-filter-menu").forEach(other=>{other.hidden=true;});
+            versionPanel.querySelectorAll("[data-filter-trigger]").forEach(other=>other.setAttribute("aria-expanded","false"));
+            menu.hidden=!shouldOpen;trigger.setAttribute("aria-expanded",String(shouldOpen));
+          });
+          menu.querySelectorAll("[data-filter-value]").forEach(option=>option.addEventListener("click",()=>{
+            filterState[key]=option.dataset.filterValue;label.textContent=option.textContent.trim();
+            menu.querySelectorAll("[data-filter-value]").forEach(item=>item.setAttribute("aria-selected",String(item===option)));
+            menu.hidden=true;trigger.setAttribute("aria-expanded","false");showAllVersions=false;
+            versionList.querySelectorAll(".version-entry").forEach(entry=>{entry.querySelector(".version-entry-details").hidden=true;entry.querySelector(".version-entry-toggle").setAttribute("aria-expanded","false");});
+            refreshVersionRows();
+          }));
+        });
+        searchBox.addEventListener("input",()=>{filterState.search=searchBox.value.trim().toLowerCase();showAllVersions=false;refreshVersionRows();});
+        sortButton.addEventListener("click",()=>{
+          filterState.order=filterState.order==="newest"?"oldest":"newest";
+          sortButton.dataset.order=filterState.order;sortButton.querySelector("span").textContent=filterState.order==="newest"?"Newest first":"Oldest first";
+          showAllVersions=false;refreshVersionRows();
+        });
+        versionList.querySelectorAll(".version-entry-toggle").forEach(toggle=>toggle.addEventListener("click",()=>{
+          const details=toggle.nextElementSibling,open=details.hidden;
+          details.hidden=!open;toggle.setAttribute("aria-expanded",String(open));
         }));
         viewMore.addEventListener("click",()=>{showAllVersions=!showAllVersions;refreshVersionRows();});
-        document.addEventListener("click",event=>{if(!event.target.closest("#version-filter")){versionMenu.hidden=true;versionTrigger.setAttribute("aria-expanded","false");}});
-      }else versionPanel.innerHTML='<p class="muted">No versions are available right now.</p>';
+        versionPanel.addEventListener("click",event=>{
+          if(!event.target.closest(".version-filter")){
+            versionPanel.querySelectorAll(".version-filter-menu").forEach(menu=>{menu.hidden=true;});
+            versionPanel.querySelectorAll("[data-filter-trigger]").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
+          }
+        });
+        refreshVersionRows();
       const changelogPanel=content.querySelector('[data-tab-panel="changelog"]');
       const notes=fetchedVersions.filter(v=>String(v.changelog||"").trim());
       changelogPanel.innerHTML=notes.length?notes.map(v=>'<article class="changelog-entry"><h3>'+escapeHTML(v.name||v.version_number||"Update")+'</h3><div class="description">'+markdown(v.changelog)+'</div></article>').join(""):'<p class="muted">No changelog entries are available.</p>';
