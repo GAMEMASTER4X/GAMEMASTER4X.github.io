@@ -208,7 +208,7 @@ async function openProject(project){
   if(typeof syncBackToTop==="function")syncBackToTop();
   showcasePanel.focus();
   history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(projectSlug));
-  let fetchedVersions=null;
+  let fetchedVersions=null,versionsLoadFailed=false;
   const versionURL="https://api.modrinth.com/v2/project/"+encodeURIComponent(project.id)+"/version";
   content.querySelectorAll("[data-project-tab]").forEach(button=>button.addEventListener("click",async()=>{
     const name=button.dataset.projectTab;
@@ -216,7 +216,7 @@ async function openProject(project){
     content.querySelectorAll("[data-tab-panel]").forEach(panel=>{panel.hidden=panel.dataset.tabPanel!==name;});
     if((name==="changelog"||name==="versions")&&fetchedVersions===null){
       fetchedVersions=[];
-      try{const data=await fetchJSON(versionURL,8000);fetchedVersions=Array.isArray(data)?data:[];}catch(error){console.warn("Project versions could not be loaded:",error);}
+      try{const data=await fetchJSON(versionURL,8000);fetchedVersions=Array.isArray(data)?data:[];}catch(error){versionsLoadFailed=true;console.warn("Project versions could not be loaded:",error);}
       const versionPanel=content.querySelector('[data-tab-panel="versions"]');
       if(fetchedVersions.length){
         const gameVersionList=Array.from(new Set(fetchedVersions.flatMap(v=>Array.isArray(v.game_versions)?v.game_versions:[]))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
@@ -326,6 +326,8 @@ async function openProject(project){
           }
         });
         refreshVersionRows();
+      }else{
+        versionPanel.innerHTML=versionsLoadFailed?"<p class=\"muted\">Versions could not be loaded right now. Please try again later or open the project on Modrinth.</p>":"<p class=\"muted\">No published versions are available for this project yet.</p>";
       }
       const changelogPanel=content.querySelector('[data-tab-panel="changelog"]');
       const notes=fetchedVersions.filter(v=>String(v.changelog||"").trim());
