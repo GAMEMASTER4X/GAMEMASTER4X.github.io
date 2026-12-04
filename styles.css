@@ -97,3 +97,26 @@ body{background:radial-gradient(ellipse at 12% 5%,var(--logo-accent-soft),transp
 .profile-identity{margin-bottom:5px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:unset}.profile-art{min-height:330px}.profile-avatar-frame{width:190px;height:190px;border-radius:40px}.profile-avatar-frame img{border-radius:34px}.profile-orbit-one{width:290px;height:180px}.profile-orbit-two{width:220px;height:310px}}
 @media(max-width:520px){.profile-art{min-height:270px}.profile-avatar-frame{width:165px;height:165px;border-radius:34px}.profile-avatar-frame img{border-radius:28px}.profile-identity{max-width:100%}}
+
+/* Emerald-first brand correction: orange is reserved for the CurseForge download action */
+:root{--bg:#080f0b;--blue:#10b981;--cyan:#6ee7b7;--logo-accent:#10b981;--logo-accent-soft:rgba(16,185,129,.18);--logo-accent-border:rgba(16,185,129,.42);--logo-gradient:linear-gradient(110deg,#ecfdf5 5%,#34d399 68%,#a7f3d0 100%)}
+body{background:radial-gradient(ellipse at 12% 5%,var(--logo-accent-soft),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(16,185,129,.07),transparent 32%),var(--bg)}
+.ambient-a,.ambient-b{background:#10b981;opacity:.10}
+.gradient{background:var(--logo-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:#10b981;color:#032016;box-shadow:0 8px 30px rgba(16,185,129,.2)}
+.primary:hover{background:#34d399}
+.secondary:hover{border-color:#10b981a8}
+.profile-identity{border-color:var(--logo-accent-border);background:linear-gradient(110deg,var(--logo-accent-soft),rgba(16,185,129,.04))}
+.profile-identity a{color:#6ee7b7}
+.profile-glow{background:radial-gradient(circle,var(--logo-accent-soft),rgba(16,185,129,.08),transparent 70%)}
+.profile-orbit-two{border-color:rgba(16,185,129,.28)}
+.profile-avatar-frame{background:linear-gradient(135deg,#10b981,#064e3b);box-shadow:0 25px 90px var(--logo-accent-soft)}
+.chip{border-color:var(--logo-accent-border);color:#d1fae5}
+.project-card:hover,.project-card:focus-visible{border-color:var(--logo-accent-border)}
+.project-icon{background:linear-gradient(140deg,#065f46,#10251a);color:#a7f3d0}
+.card-foot{color:#6ee7b7}
+.about-panel{border-color:var(--logo-accent-border);background:radial-gradient(circle at 90% 0%,var(--logo-accent-soft),transparent 42%),#101912}
+.showcase-panel{border-color:var(--logo-accent-border)}
+.description a{color:#6ee7b7}
+.modrinth-download{background:#10b981!important;border-color:#34d399!important;color:#032016!important}
+.curseforge-download{background:#f16436!important;border-color:#ff956f!important;color:#251007!important}
