@@ -86,7 +86,7 @@ function card(project){
   const cover=Array.isArray(project.gallery)&&project.gallery.length?safeURL(project.gallery[0].url):"";
   const type=projectType(project)==="font"?"FONT RESOURCE":"RESOURCE PACK";
   const image=cover||icon;
-  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" tabindex="0" role="button" aria-label="View '+escapeHTML(project.title)+'">'+
+  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'">'+
     '<div class="card-cover'+(image?'':' no-image')+'">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'+
     '<div class="card-topline"><span class="card-type">'+type+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
     '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
@@ -133,6 +133,12 @@ async function loadProjects(){
   }
 }
 function markdown(source){
+  source=String(source||"").replace(/<img\\b[^>]*>/gi,tag=>{
+    const src=(tag.match(/\\bsrc\\s*=\\s*["']([^"']+)["']/i)||[])[1]||"";
+    const alt=(tag.match(/\\balt\\s*=\\s*["']([^"']*)["']/i)||[])[1]||"";
+    const safe=safeURL(src);
+    return safe?"\\n\\n!["+alt.replace(/[\\]\\[]/g,"")+"]("+safe+")\\n\\n":"";
+  });
   let html=escapeHTML(source);
   html=html.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)/g,(match,alt,url,title)=>{
     const src=safeURL(url);if(!src)return escapeHTML(alt);
