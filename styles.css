@@ -281,3 +281,6 @@
  .version-file-row{align-items:flex-start;flex-direction:column}
  .version-file-actions{width:100%;justify-content:flex-start}
 }
+
+.footer-youtube{display:inline-flex;align-items:center;gap:7px}
+.footer-youtube img{width:16px;height:16px;object-fit:contain}
