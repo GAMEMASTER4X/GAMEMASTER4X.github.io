@@ -133,11 +133,11 @@ async function loadProjects(){
   }
 }
 function markdown(source){
-  source=String(source||"").replace(/<img\\b[^>]*>/gi,tag=>{
-    const src=(tag.match(/\\bsrc\\s*=\\s*["']([^"']+)["']/i)||[])[1]||"";
-    const alt=(tag.match(/\\balt\\s*=\\s*["']([^"']*)["']/i)||[])[1]||"";
+  source=String(source||"").replace(/<img\b[^>]*>/gi,tag=>{
+    const src=(tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)||[])[1]||"";
+    const alt=(tag.match(/\balt\s*=\s*["']([^"']*)["']/i)||[])[1]||"";
     const safe=safeURL(src);
-    return safe?"\\n\\n!["+alt.replace(/[\\]\\[]/g,"")+"]("+safe+")\\n\\n":"";
+    return safe?"\n\n!["+alt.replace(/[\[\]]/g,"")+"]("+safe+")\n\n":"";
   });
   let html=escapeHTML(source);
   html=html.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)/g,(match,alt,url,title)=>{
