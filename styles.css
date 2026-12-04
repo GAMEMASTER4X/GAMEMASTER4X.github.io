@@ -13,3 +13,16 @@
 @media(max-width:650px){.site-header{width:calc(100% - 32px);height:68px}.wrap{width:calc(100% - 36px)}.desktop-nav{gap:14px;font-size:10px}.nav-cta{padding:8px 9px;font-size:9px}.brand{font-size:10px;gap:7px}.brand-mark,.brand-avatar{width:30px;height:30px}.hero{grid-template-columns:1fr;min-height:unset;padding:58px 0 38px;gap:30px}.hero-copy{max-width:600px}h1{font-size:clamp(44px,11vw,65px)}.intro{font-size:13px}.creator-row{margin-top:30px}.hero-visual{height:340px;border-radius:24px}.quick-stats{grid-template-columns:repeat(2,1fr);row-gap:18px;padding:20px 0}.quick-stats div:nth-child(3){padding-left:0;border:0}.quick-stats strong{font-size:20px}.projects{padding:72px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.project-toolbar{align-items:stretch;flex-direction:column}.search-box{max-width:none}.toolbar-controls{justify-content:space-between;flex-wrap:wrap}.filter-chip{padding:7px 9px}.sort-wrap select{height:35px}.project-grid{gap:11px}.project-card{min-height:315px;padding:11px}.card-cover{height:120px}.project-card h3{font-size:15px}.about{grid-template-columns:1fr;gap:16px;padding:32px 0 65px}.about-index{flex-direction:row;align-items:center}.about-index span:first-child{font-size:17px}.about-content h2{font-size:34px}.connect{padding:28px 0 48px}.social-links{flex-direction:column}.footer{flex-wrap:wrap}.footer p{order:3;width:100%}.showcase-panel{inset:9px;border-radius:16px;padding:18px 15px}.gallery{grid-template-columns:1fr;gap:9px}.lightbox{padding-inline:42px}.lightbox-arrow{font-size:34px}.prev{left:0}.next{right:0}}
 @media(max-width:390px){.desktop-nav{gap:9px}.desktop-nav a{font-size:9px}.nav-cta{font-size:8px}.brand{letter-spacing:.06em}.brand-avatar{display:none}.project-grid{grid-template-columns:1fr}.project-card{min-height:300px}.card-cover{height:145px}.toolbar-controls{align-items:flex-start;flex-direction:column}.filter-group{max-width:100%}.filter-chip{font-size:8px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* GAMEMASTER4X identity */
+.brand-logo{width:36px;height:36px;object-fit:contain;display:block;filter:drop-shadow(0 0 9px #10b98135)}
+.logo-shell{animation:logo-float 5s ease-in-out infinite;transform-origin:center}
+.logo-shell img{object-fit:contain;padding:18px;background:linear-gradient(145deg,#102b1d,#07110c)}
+@keyframes logo-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.social-logo{width:22px;height:22px;object-fit:contain;flex:none}
+.project-title-row{display:flex;align-items:center;gap:9px;min-width:0;margin:0 0 8px}
+.project-title-row img{width:30px;height:30px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);flex:none}
+.project-title-row h3{margin:0;min-width:0}
+.card-download{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:10px 12px;border-radius:9px;background:var(--green);color:#032016;font-size:10px;font-weight:800;transition:background .2s,transform .2s}
+.card-download:hover{background:var(--green-bright);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.logo-shell{animation:none}}
