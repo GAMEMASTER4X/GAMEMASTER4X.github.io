@@ -44,6 +44,28 @@ function projectTypes(project){
 function categoryLabel(type){
   return ({all:"all projects",mod:"mods",shader:"shaders",resourcepack:"resource packs",datapack:"data packs",modpack:"modpacks",plugin:"plugins"})[type]||"projects";
 }
+function setAvatars(url){
+  const fallback="/assets/images/gamemaster4x-logo.webp";
+  const source=safeURL(url)||fallback;
+  ["#header-avatar","#footer-avatar","#hero-avatar","#hero-art-avatar"].forEach(selector=>{
+    const img=$(selector);
+    if(!img)return;
+    img.onerror=()=>{
+      if(img.dataset.fallbackAttempted!=="true"){
+        img.dataset.fallbackAttempted="true";
+        img.src=fallback;
+      }else{
+        img.hidden=true;
+      }
+    };
+    img.src=source;
+  });
+}
+function renderProfileStats(){
+  const total=projects.reduce((sum,item)=>sum+(Number(item.downloads)||0),0);
+  const nodes={"#stat-projects":compact(projects.length),"#stat-downloads":compact(total),"#stat-followers":profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—","#stat-since":String(profile&&profile.created?new Date(profile.created).getFullYear():"—")};
+  Object.entries(nodes).forEach(([selector,value])=>{const node=$(selector);if(node)node.textContent=value;});
+}
 async function loadProfile(){
   try{
     profile=await fetchJSON(CONFIG.userApi,8000);
