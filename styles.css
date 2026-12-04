@@ -55,7 +55,7 @@
 .profile-link{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:50%;overflow:hidden;flex:0 0 38px}
 .profile-link img{width:100%;height:100%;object-fit:cover}
 .creator-avatar-link{display:block;flex:0 0 54px;border-radius:50%;overflow:hidden}
-.creator-avatar-link img{display:block;border-radius:50%}
+.creator-avatar-link img{display:block;width:54px;height:54px;object-fit:cover;border-radius:50%}
 .nav-cta{display:inline-flex;align-items:center;gap:7px}
 .project-card{min-height:0;padding:12px;border-radius:15px}
 .card-cover{height:112px;margin-bottom:11px}
