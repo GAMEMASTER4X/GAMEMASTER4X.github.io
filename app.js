@@ -133,7 +133,7 @@ function renderProjects(){
     empty.hidden=sorted.length!==0;
     if(sorted.length===0){
       const label=categoryLabel(activeFilter);
-      if(title)title.textContent=query?"No matching projects found.":"No "+label+" published on this creator profile yet.";
+      if(title)title.textContent=query?"No matching projects found.":activeFilter==="all"?"No public projects are showing right now.":"No "+label+" published on this creator profile yet.";
       if(copy)copy.textContent=query?"Try another search, or explore the wider Modrinth community.":"Looks like this shelf is still waiting for its first release. Check back later—or explore what the Minecraft community has made.";
       if(link){link.href="https://modrinth.com/discover?query="+encodeURIComponent(query||"");link.textContent="Explore Modrinth ↗";}
     }
@@ -280,13 +280,13 @@ if(menuToggle)menuToggle.addEventListener("click",()=>setDrawer(!drawer.classLis
 if(drawerClose)drawerClose.addEventListener("click",closeDrawer);
 if(drawerBackdrop)drawerBackdrop.addEventListener("click",closeDrawer);
 const drawerSearch=searchInput;
-if(drawerSearch)drawerSearch.addEventListener("input",()=>{searchInput.value=drawerSearch.value;renderProjects();});
+
 const drawerSearchForm=$("#drawer-search-form");
 if(drawerSearchForm)drawerSearchForm.addEventListener("submit",event=>{event.preventDefault();searchInput.value=drawerSearch.value;renderProjects();closeDrawer();$("#projects").scrollIntoView({behavior:"smooth",block:"start"});});
 
 $("#project-search").addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
 document.addEventListener("keydown",event=>{
-  if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();searchInput.focus();}
+  if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();setDrawer(true);searchInput.focus();}
   if(event.key==="Escape"){
     if(drawer&&drawer.classList.contains("open"))closeDrawer();
     else if(lightbox.classList.contains("open"))closeImage();
