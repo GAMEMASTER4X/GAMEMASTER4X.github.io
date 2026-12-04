@@ -121,6 +121,17 @@ body.drawer-open{overflow:hidden}
 .profile-topbar .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:640px){.profile-topbar{height:60px}.profile-topbar .menu-toggle{left:0;width:36px;height:36px}.profile-home-close{right:0;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.profile-category-drawer,.profile-category-drawer~.drawer-backdrop,.profile-topbar .menu-toggle span{transition:none}}
+<style>
+/* Match the shared home/project header controls on every viewport */
+.profile-topbar{height:66px}
+.profile-topbar .menu-toggle{width:38px;height:38px}
+.profile-home-close{width:38px;height:38px}
+@media(max-width:640px){
+ .profile-topbar{height:66px}
+ .profile-topbar .menu-toggle{width:38px;height:38px}
+ .profile-home-close{width:38px;height:38px}
+}
+</style>
 </style>
 </head>
 <body>
@@ -261,15 +272,3 @@ document.addEventListener("keydown",function(event){if(event.key==="Escape"&&dra
 })();
 </script>
 </body></html>
-
-<style>
-/* Match the shared home/project header controls on every viewport */
-.profile-topbar{height:66px}
-.profile-topbar .menu-toggle{width:38px;height:38px}
-.profile-home-close{width:38px;height:38px}
-@media(max-width:640px){
- .profile-topbar{height:66px}
- .profile-topbar .menu-toggle{width:38px;height:38px}
- .profile-home-close{width:38px;height:38px}
-}
-</style>
