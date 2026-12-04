@@ -105,25 +105,23 @@ function sortProjects(list){
 }
 function card(project){
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
-  const gallery=Array.isArray(project.gallery)?project.gallery:[];
-  const featured=gallery.find(item=>item.featured)||gallery[0];
+  const galleryItems=Array.isArray(project.gallery)?project.gallery:[];
+  const featured=galleryItems.find(item=>item.featured)||galleryItems[0];
   const cover=featured?safeURL(featured.url):"";
   const kind=projectType(project);
   const typeLabel=kind==="font"?"FONT RESOURCE":kind==="resource"?"RESOURCE PACK":String(project.project_type||"MINECRAFT PROJECT").toUpperCase();
-  const categories=(project.categories||[]).concat(project.additional_categories||[]).filter(Boolean).slice(0,5);
+  const categories=(project.categories||[]).concat(project.additional_categories||[]).filter(Boolean)
+    .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value))).slice(0,3);
   const tags=categories.map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
-  const pixel=resolution(project);
-  const license=project.license&&typeof project.license==="object"?(project.license.name||project.license.id):project.license_id||"";
-  const meta=[pixel,license].filter(Boolean).map(value=>'<span class="project-tag">'+escapeHTML(value)+'</span>').join("");
   const link="https://modrinth.com/project/"+encodeURIComponent(projectSlug);
-  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'">'+
+  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="link" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
     (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
     '<div class="card-topline"><span class="card-type">'+typeLabel+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
-    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="42" height="42" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
+    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="36" height="36" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
     '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
-    '<div class="project-tags">'+tags+meta+'</div>'+
+    '<div class="project-tags">'+tags+'</div>'+
     '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
-    '<a class="card-download" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer">View on Modrinth <span aria-hidden="true">↗</span></a></article>';
+    '<div class="card-actions"><span class="card-open-label">View details <span aria-hidden="true">↗</span></span><a class="card-download" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer">View on Modrinth <span aria-hidden="true">↗</span></a></div></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
@@ -162,25 +160,34 @@ async function loadProjects(){
   }
 }
 function markdown(source){
-  source=String(source||"").replace(/<img\b[^>]*>/gi,tag=>{
-    const src=(tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)||[])[1]||"";
-    const alt=(tag.match(/\balt\s*=\s*["']([^"']*)["']/i)||[])[1]||"";
+  const raw=String(source||"");
+  if(window.marked&&window.DOMPurify){
+    const renderer=new marked.Renderer();
+    renderer.link=function(token){
+      const href=safeURL(token.href);
+      if(!href)return escapeHTML(token.text||"");
+      return '<a href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+(token.tokens?marked.parser(token.tokens):escapeHTML(token.text||""))+'</a>';
+    };
+    const parsed=marked.parse(raw,{gfm:true,breaks:false,renderer});
+    return DOMPurify.sanitize(parsed,{
+      USE_PROFILES:{html:true},
+      ADD_ATTR:["target","rel","loading","decoding","style","class","width","height","align"]
+    });
+  }
+  // Safe fallback for offline/CDN failure; supports common headings, lists, links and images.
+  let sourceText=raw.replace(/<img\\b[^>]*>/gi,tag=>{
+    const src=(tag.match(/\\bsrc\\s*=\\s*["']([^"']+)["']/i)||[])[1]||"";
+    const alt=(tag.match(/\\balt\\s*=\\s*["']([^"']*)["']/i)||[])[1]||"";
     const safe=safeURL(src);
-    return safe?"\n\n!["+alt.replace(/[\[\]]/g,"")+"]("+safe+")\n\n":"";
+    return safe?"\\n\\n!["+alt.replace(/[\\[\\]]/g,"")+"]("+safe+")\\n\\n":"";
   });
-  let html=escapeHTML(source);
-  html=html.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)/g,(match,alt,url,title)=>{
-    const src=safeURL(url);if(!src)return escapeHTML(alt);
-    return '<figure class="description-media"><img src="'+escapeHTML(src)+'" alt="'+escapeHTML(alt)+'"'+(title?' title="'+escapeHTML(title)+'"':"")+' loading="lazy" decoding="async"></figure>';
-  });
+  let html=escapeHTML(sourceText);
+  html=html.replace(/!\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"([^"]*)")?\\)/g,(m,alt,url)=>'<figure class="description-media"><img src="'+escapeHTML(safeURL(url))+'" alt="'+escapeHTML(alt)+'" loading="lazy" decoding="async"></figure>');
   html=html.replace(/^### (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h2>$1</h2>");
-  html=html.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
-  html=html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(match,label,url)=>{
-    const href=safeURL(url);return href?'<a href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label;
-  });
-  html=html.replace(/^\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>.*<\/li>\s*)+/gs,match=>"<ul>"+match+"</ul>");
-  html=html.replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");
-  return "<p>"+html+"</p>";
+  html=html.replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\*(.+?)\\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  html=html.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)/g,(m,label,url)=>'<a href="'+escapeHTML(safeURL(url))+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
+  html=html.replace(/^\\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>.*<\\/li>\\s*)+/gs,m=>"<ul>"+m+"</ul>");
+  return html.split(/\\n{2,}/).map(block=>/^<(h[1-6]|ul|ol|pre|blockquote|figure|table)/i.test(block.trim())?block:"<p>"+block.replace(/\\n/g,"<br>")+"</p>").join("");
 }
 async function openProject(project){
   if(!project)return;
