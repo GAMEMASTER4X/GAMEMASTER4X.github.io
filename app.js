@@ -309,7 +309,7 @@ async function openProject(project){
           details.hidden=!open;toggle.setAttribute("aria-expanded",String(open));
         }));
         viewMore.addEventListener("click",()=>{showAllVersions=!showAllVersions;refreshVersionRows();});
-        document.addEventListener("click",event=>{
+        versionPanel.addEventListener("click",event=>{
           if(!event.target.closest(".version-filter")){
             versionPanel.querySelectorAll(".version-filter-menu").forEach(menu=>{menu.hidden=true;});
             versionPanel.querySelectorAll("[data-filter-trigger]").forEach(trigger=>trigger.setAttribute("aria-expanded","false"));
