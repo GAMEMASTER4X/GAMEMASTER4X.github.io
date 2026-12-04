@@ -254,3 +254,33 @@
  .menu-toggle{width:37px;height:37px}
  .category-drawer{width:min(350px,88vw)}
 }
+
+/* Version chooser: compact expandable file groups */
+.version-entry{padding:0;overflow:hidden}
+.version-entry-toggle{width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.version-entry-name{min-width:0;flex:1;display:grid;gap:4px}
+.version-entry-name strong{font-size:12px;overflow-wrap:anywhere}
+.version-entry-name small{font-size:10px;color:var(--muted);line-height:1.4}
+.version-entry-chevron{color:var(--mint);transition:transform .18s}
+.version-entry-toggle[aria-expanded="true"] .version-entry-chevron{transform:rotate(180deg)}
+.version-entry-details{padding:0 13px 13px;border-top:1px solid var(--line)}
+.version-entry-details[hidden]{display:none}
+.version-entry-details>p{font-size:10px;color:var(--muted);margin:10px 0}
+.version-file-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff10}
+.version-file-meta{min-width:0;display:grid;gap:3px}
+.version-file-meta strong{font-size:10px;overflow-wrap:anywhere}
+.version-file-meta small{font-size:9px;color:var(--muted)}
+.version-file-actions{display:flex;flex:0 0 auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.version-file-actions .download-button{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800;text-decoration:none}
+.version-file-actions .modrinth-download{background:var(--green);color:#032016}
+.version-file-actions .curseforge-download{background:#30343b;border:1px solid #555d69;color:#f4f5f7}
+.version-file-actions img{width:14px;height:14px;object-fit:contain}
+.platform-unavailable{font-size:9px;color:var(--muted);max-width:112px;text-align:right}
+.view-more-versions{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--mint);font-size:11px;font-weight:750;cursor:pointer}
+@media(max-width:520px){
+ .version-file-row{align-items:flex-start;flex-direction:column}
+ .version-file-actions{width:100%;justify-content:flex-start}
+}
+
+.footer-youtube{display:inline-flex;align-items:center;gap:7px}
+.footer-youtube img{width:16px;height:16px;object-fit:contain}

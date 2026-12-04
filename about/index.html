@@ -90,12 +90,60 @@ body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var
 .project-foot .project-link{white-space:nowrap}
 @media(max-width:600px){.project-main{padding:12px}.project-cover{height:auto}}
 </style>
+
+<style>
+.profile-topbar{height:66px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line)}
+.profile-topbar-title{font-weight:850;letter-spacing:.13em;font-size:13px;color:var(--text)}
+.profile-topbar-title span{color:var(--bright)}
+.profile-menu-toggle{left:0;position:absolute;background:#0b1d13}
+.profile-home-close{position:absolute;right:0;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:11px;color:var(--mint);font-size:25px;line-height:1;text-decoration:none}
+.profile-category-drawer{position:fixed;inset:0 auto 0 0;z-index:81;width:min(360px,88vw);height:100dvh;display:flex;flex-direction:column;padding:20px 18px max(20px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#0c2116,#07110c 70%);border-right:1px solid var(--line2);box-shadow:20px 0 70px #0008;transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}
+.profile-category-drawer.open{transform:translateX(0);visibility:visible}
+.profile-category-drawer .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.profile-category-drawer .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-size:12px;letter-spacing:.1em;text-decoration:none}
+.profile-category-drawer .brand img{width:34px;height:34px;object-fit:contain}
+.profile-category-drawer .brand span span{color:var(--bright)}
+.profile-category-drawer .drawer-close{width:38px;height:38px;border:1px solid var(--line2);border-radius:10px;background:#ffffff08;color:var(--mint);font-size:24px;cursor:pointer}
+.profile-category-drawer .drawer-label{margin:20px 0 10px;color:var(--bright);font-size:10px;font-weight:800;letter-spacing:.18em}
+.profile-category-drawer .category-list{display:grid;gap:7px}
+.profile-category-drawer .category-item{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:11px;background:#ffffff07;color:var(--text);font-size:13px;font-weight:650;text-decoration:none}
+.profile-category-drawer .category-item span{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#10b98118;color:var(--mint)}
+.profile-category-drawer .category-item:hover{background:#10b98118;border-color:#10b98150}
+.profile-category-drawer .drawer-bottom{display:grid;gap:10px;margin-top:auto;padding-top:20px;color:var(--muted);font-size:11px;line-height:1.6}
+.profile-category-drawer .drawer-bottom a{color:var(--mint);text-decoration:none}
+.profile-category-drawer~.drawer-backdrop{position:fixed;inset:0;z-index:80;background:#000a;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+body.drawer-open #profile-drawer-backdrop{opacity:1;visibility:visible}
+body.drawer-open{overflow:hidden}
+.profile-topbar .menu-toggle{width:38px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line2);border-radius:10px;background:#0b1d13;cursor:pointer}
+.profile-topbar .menu-toggle span{width:17px;height:2px;background:#a7f3d0;border-radius:3px;transition:transform .18s,opacity .18s}
+.profile-topbar .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.profile-topbar .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.profile-topbar .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:640px){.profile-topbar{height:60px}.profile-topbar .menu-toggle{left:0;width:36px;height:36px}.profile-home-close{right:0;width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.profile-category-drawer,.profile-category-drawer~.drawer-backdrop,.profile-topbar .menu-toggle span{transition:none}}
+</style>
 </head>
 <body>
-<header class="topbar shell">
-<a class="brand" href="/" aria-label="GAMEMASTER4X home"><img src="/assets/images/gamemaster4x-logo.webp" alt="GAMEMASTER4X logo" width="40" height="40"><span>GAMEMASTER<span>4X</span></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#links">Links</a><a class="back" href="/">Portfolio ↗</a></nav>
+<header class="profile-topbar shell">
+<button class="profile-menu-toggle menu-toggle" id="profile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="profile-category-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+<span class="profile-topbar-title">GAMEMASTER<span>4X</span></span>
+<a class="profile-home-close" href="/" aria-label="Close personal page and return home">×</a>
 </header>
+<div class="drawer-backdrop" id="profile-drawer-backdrop"></div>
+<aside class="category-drawer profile-category-drawer" id="profile-category-drawer" aria-label="Project categories" aria-hidden="true">
+<div class="drawer-head"><a class="brand" href="/about/" aria-label="GAMEMASTER4X personal page"><img src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"><span>GAMEMASTER<span>4X</span></span></a><button class="drawer-close" id="profile-drawer-close" type="button" aria-label="Close navigation">×</button></div>
+<p class="drawer-label">EXPLORE PROJECTS</p>
+<nav class="category-list" aria-label="Modrinth project categories">
+<a class="category-item" href="/?category=all#projects"><span>✦</span> All projects</a>
+<a class="category-item" href="/?category=mod#projects"><span>⚙</span> Mods</a>
+<a class="category-item" href="/?category=shader#projects"><span>◉</span> Shaders</a>
+<a class="category-item" href="/?category=resourcepack#projects"><span>▧</span> Resource Packs</a>
+<a class="category-item" href="/?category=datapack#projects"><span>⌘</span> Data Packs</a>
+<a class="category-item" href="/?category=modpack#projects"><span>▦</span> Modpacks</a>
+<a class="category-item" href="/?category=plugin#projects"><span>⌁</span> Plugins</a>
+</nav>
+<div class="drawer-bottom"><p>Every project shown here comes from the public GAMEMASTER4X Modrinth profile.</p><a href="/about/">Meet the creator ↗</a><a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Open Modrinth profile ↗</a></div>
+</aside>
 <main class="shell">
 <section class="hero">
 <div><div class="eyebrow"><span class="dot"></span> OFFICIAL CREATOR PROFILE</div>
@@ -196,6 +244,22 @@ function load(){
 document.getElementById("year").textContent=String(new Date().getFullYear());
 fetchJSON(API+"/user/"+encodeURIComponent(USER)).then(function(user){document.getElementById("stat-followers").textContent=compact(user.followers);}).catch(function(){});
 load();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var toggle=document.getElementById("profile-menu-toggle"),drawer=document.getElementById("profile-category-drawer"),backdrop=document.getElementById("profile-drawer-backdrop"),close=document.getElementById("profile-drawer-close");
+function setOpen(open){
+ if(!toggle||!drawer)return;
+ drawer.classList.toggle("open",open);drawer.setAttribute("aria-hidden",String(!open));
+ toggle.setAttribute("aria-expanded",String(open));document.body.classList.toggle("drawer-open",open);
+ if(open&&close)close.focus();else if(toggle)toggle.focus();
+}
+if(toggle)toggle.addEventListener("click",function(){setOpen(toggle.getAttribute("aria-expanded")!=="true");});
+if(close)close.addEventListener("click",function(){setOpen(false);});
+if(backdrop)backdrop.addEventListener("click",function(){setOpen(false);});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&drawer&&drawer.classList.contains("open"))setOpen(false);});
 })();
 </script>
 </body></html>
