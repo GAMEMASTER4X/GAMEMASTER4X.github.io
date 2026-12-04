@@ -318,8 +318,13 @@ if(sortTrigger&&sortOptions){
   document.addEventListener("click",event=>{if(!event.target.closest("#project-sort-wrap"))closeSort();});
   sortTrigger.addEventListener("keydown",event=>{if(event.key==="Escape"){closeSort();sortTrigger.focus();}});
 }
+Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>{
+  const active=button.dataset.filter===activeFilter;
+  button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));
+});
 Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>button.addEventListener("click",()=>{
   activeFilter=button.dataset.filter;
+  const nextURL=new URL(location.href);if(activeFilter==="all")nextURL.searchParams.delete("category");else nextURL.searchParams.set("category",activeFilter);history.replaceState(null,"",nextURL.pathname+nextURL.search+nextURL.hash);
   Array.from(document.querySelectorAll("[data-filter]")).forEach(item=>{const active=item.dataset.filter===activeFilter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
   renderProjects();
   closeDrawer();
