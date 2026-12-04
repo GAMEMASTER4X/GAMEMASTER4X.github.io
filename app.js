@@ -1,6 +1,5 @@
 "use strict";
 const CONFIG={
-  api:"https://api.modrinth.com/v2/user/2as4YvSu/projects",
   creatorAccounts:[{id:"2as4YvSu",name:"GAMEMASTER4X-official",url:"https://modrinth.com/user/2as4YvSu"},{id:"JwjdPKYA",name:"GAMEMASTER4X",url:"https://modrinth.com/user/JwjdPKYA"}],
   userApi:"https://api.modrinth.com/v2/user/2as4YvSu",
   profile:"https://modrinth.com/user/2as4YvSu",
@@ -45,7 +44,7 @@ function projectTypes(project){
 function categoryLabel(type){
   return ({all:"all projects",mod:"mods",shader:"shaders",resourcepack:"resource packs",datapack:"data packs",modpack:"modpacks",plugin:"plugins"})[type]||"projects";
 }
-function loadProfile(){
+async function loadProfile(){
   try{
     profile=await fetchJSON(CONFIG.userApi,8000);
     setAvatars(safeURL(profile.avatar_url));
