@@ -136,7 +136,7 @@ function renderCard(p){
   .map(function(t){return '<span class="tag">'+esc(t.replace(/-/g," "))+'</span>';}).join("");
  var projectURL="https://modrinth.com/project/"+encodeURIComponent(p.slug||p.id);
  var localURL="/#pack/"+encodeURIComponent(p.slug||p.id);
- return '<article class="project" data-project-url="'+esc(localURL)+'" tabindex="0" role="link" aria-label="Open details for '+esc(p.title)+'">'+
+ return '<article class="project" data-project-url="'+esc(localURL)+'" tabindex="0" role="group" aria-label="Open details for '+esc(p.title)+'">'+
  (cover?'<div class="project-cover"><img src="'+esc(cover)+'" alt="'+esc(p.title)+' preview" loading="lazy" decoding="async"></div>':'')+
  '<div class="project-main"><div class="project-title">'+(icon?'<img class="project-icon" src="'+esc(icon)+'" alt="" width="38" height="38" loading="lazy" decoding="async">':'<div class="project-icon" aria-hidden="true"></div>')+
  '<div><strong>'+esc(p.title)+'</strong><small>'+esc(projectType(p))+' · '+compact(p.downloads)+' downloads</small></div></div>'+
