@@ -26,3 +26,10 @@
 .card-download{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:10px 12px;border-radius:9px;background:var(--green);color:#032016;font-size:10px;font-weight:800;transition:background .2s,transform .2s}
 .card-download:hover{background:var(--green-bright);transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){.logo-shell{animation:none}}
+
+/* Creator identity and project icon resilience */
+.hero-logo-link{display:block;position:relative;z-index:1}
+.hero-logo-link:focus-visible{outline:2px solid var(--mint);outline-offset:8px;border-radius:52px}
+.project-title-row img{display:block}
+.project-title-row img[hidden]{display:none}
+.brand-logo[hidden]{display:none}
