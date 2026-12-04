@@ -86,3 +86,40 @@
 
 @media(max-width:650px){.nav-cta{font-size:0;padding:8px}.nav-cta img{width:17px;height:17px}.desktop-nav{gap:8px}}
 @media(max-width:500px){.desktop-nav{display:none}.project-grid{grid-template-columns:1fr}.card-cover{height:125px}}
+
+/* Modrinth-inspired structure, preserving the emerald GAMEMASTER4X identity */
+.project-card{padding:0;overflow:hidden;gap:0;cursor:pointer}
+.card-cover{height:auto;aspect-ratio:16/9;margin:0;border-bottom:2px solid var(--green)}
+.card-cover img{width:100%;height:100%;object-fit:cover}
+.project-card-body{padding:14px 16px 13px}
+.project-title-row{align-items:center;gap:10px;margin:0 0 9px}
+.project-title-row>img{width:42px;height:42px;flex:0 0 42px;border-radius:10px}
+.project-title-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.project-title-copy h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.project-title-copy>span{font-size:10px;color:var(--muted)}
+.project-summary{font-size:12px;line-height:1.45;margin:0 0 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.project-tag{font-size:10px;padding:4px 8px;border-radius:999px}
+.project-tag.tag-more{background:#ffffff12;color:var(--mint)}
+.card-metrics{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}
+.project-detail-head{display:flex;align-items:center;gap:13px;padding:4px 0 15px}
+.project-detail-head>img{width:64px;height:64px;object-fit:cover;border-radius:14px;flex:0 0 64px}
+.project-detail-head h2{font-size:21px;margin:0 0 4px}
+.project-detail-head p{font-size:12px;line-height:1.45;margin:0 0 7px;color:var(--muted)}
+.detail-stats{display:flex;gap:15px;font-size:11px;color:var(--muted)}
+.project-detail-tabs{display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--line);margin:14px -4px 18px;padding:0 4px}
+.project-detail-tabs button{white-space:nowrap;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.project-detail-tabs button.active{color:var(--mint);border-bottom-color:var(--green)}
+.project-tab-panel[hidden]{display:none}
+.project-info-section{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-1)}
+.project-info-section h3{font-size:14px;margin:0 0 10px}
+.project-info-section p{font-size:11px;color:var(--muted);margin:5px 0}
+.detail-chips{display:flex;flex-wrap:wrap;gap:5px}
+.detail-chips span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--muted)}
+.project-link-list{display:grid;gap:8px}
+.project-link-list a{color:var(--mint);font-size:12px;text-decoration:none}
+.version-list{display:grid;gap:9px}
+.version-list article,.changelog-entry{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-1)}
+.version-list strong,.changelog-entry h3{font-size:13px}
+.version-list p,.version-list small{font-size:10px;color:var(--muted)}
+@media(max-width:650px){.project-card-body{padding:12px}.project-detail-head>img{width:54px;height:54px;flex-basis:54px}.project-detail-head h2{font-size:18px}.project-detail-tabs button{padding:9px 10px}}
