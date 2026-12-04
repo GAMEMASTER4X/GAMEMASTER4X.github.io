@@ -316,6 +316,7 @@ async function openProject(project){
           }
         });
         refreshVersionRows();
+      }
       const changelogPanel=content.querySelector('[data-tab-panel="changelog"]');
       const notes=fetchedVersions.filter(v=>String(v.changelog||"").trim());
       changelogPanel.innerHTML=notes.length?notes.map(v=>'<article class="changelog-entry"><h3>'+escapeHTML(v.name||v.version_number||"Update")+'</h3><div class="description">'+markdown(v.changelog)+'</div></article>').join(""):'<p class="muted">No changelog entries are available.</p>';
