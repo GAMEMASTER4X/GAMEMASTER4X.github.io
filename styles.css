@@ -303,3 +303,10 @@
 .version-entry-details[hidden]{display:block}
 @media(max-width:640px){.showcase-panel{inset:0;border-radius:0;padding:16px 14px max(24px,env(safe-area-inset-bottom))}.site-header{height:66px}.showcase-header-close{right:0}}
 @media(prefers-reduced-motion:reduce){.project-card,.card-cover img,.category-drawer,.showcase-panel{transition:none!important}}
+
+/* Keep the project dialog below the persistent site header */
+.showcase-panel{inset:88px max(14px,calc((100vw - 980px)/2)) 14px}
+@media(max-width:640px){.showcase-panel{inset:66px 0 0;border-radius:0}}
+.project-card{content-visibility:auto;contain-intrinsic-size:360px}
+.card-cover img{content-visibility:auto}
+@media(prefers-reduced-motion:reduce){.showcase-header-close{transition:none}}
