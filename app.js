@@ -11,7 +11,9 @@ const CONFIG={
 };
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
-const grid=$("#project-grid"),statusLine=$("#project-status"),searchInput=$("#project-search"),sortSelect=$("#project-sort");
+const grid=$("#project-grid"),statusLine=$("#project-status"),searchInput=$("#project-search");
+const sortTrigger=$("#project-sort-trigger"),sortOptions=$("#project-sort-options"),searchForm=$("#project-search-form");
+let sortMode="featured";
 const showcase=$("#showcase"),showcasePanel=$(".showcase-panel"),content=$("#showcase-content");
 const lightbox=$("#lightbox"),lightboxImage=$("#lightbox-image"),caption=$("#lightbox-caption");
 let projects=[],gallery=[],galleryIndex=0,lastFocus=null,activeFilter="all",profile=null;
@@ -93,10 +95,12 @@ async function fetchProject(id){
   return fetchJSON("https://api.modrinth.com/v2/project/"+encodeURIComponent(id),8000);
 }
 function sortProjects(list){
-  const mode=sortSelect.value;
+  const mode=sortMode;
   return list.sort((a,b)=>{
     if(mode==="downloads")return (Number(b.downloads)||0)-(Number(a.downloads)||0);
+    if(mode==="followers")return (Number(b.followers)||0)-(Number(a.followers)||0);
     if(mode==="newest")return new Date(b.updated||b.published||0)-new Date(a.updated||a.published||0);
+    if(mode==="oldest")return new Date(a.updated||a.published||0)-new Date(b.updated||b.published||0);
     if(mode==="alphabetical")return String(a.title).localeCompare(String(b.title));
     return Number(isFeatured(b))-Number(isFeatured(a))||(Number(b.downloads)||0)-(Number(a.downloads)||0);
   });
@@ -221,7 +225,33 @@ async function openProject(project){
       fetchedVersions=[];
       try{const data=await fetchJSON(versionURL,8000);fetchedVersions=Array.isArray(data)?data:[];}catch(error){console.warn("Project versions could not be loaded:",error);}
       const versionPanel=content.querySelector('[data-tab-panel="versions"]');
-      versionPanel.innerHTML=fetchedVersions.length?'<div class="version-list">'+fetchedVersions.map(v=>'<article><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><p>'+escapeHTML((v.game_versions||[]).join(", "))+' · '+escapeHTML((v.loaders||[]).join(", "))+'</p><small>'+escapeHTML(v.version_number||"")+'</small></article>').join("")+'</div>':'<p class="muted">No versions are available right now.</p>';
+      if(fetchedVersions.length){
+        const gameVersionList=Array.from(new Set(fetchedVersions.flatMap(v=>Array.isArray(v.game_versions)?v.game_versions:[]))).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+        const versionOptions='<div class="version-filter custom-select" id="version-filter"><button type="button" class="sort-trigger" id="version-filter-trigger" aria-haspopup="listbox" aria-expanded="false">All Minecraft versions <span aria-hidden="true">⌄</span></button><div class="sort-options" id="version-filter-options" role="listbox" aria-label="Filter by Minecraft version" hidden><button type="button" role="option" aria-selected="true" data-game-version="all">All Minecraft versions</button>'+gameVersionList.map(v=>'<button type="button" role="option" aria-selected="false" data-game-version="'+escapeHTML(v)+'">'+escapeHTML(v)+'</button>').join("")+'</div></div>';
+        const versionCards=fetchedVersions.map(v=>{
+          const supported=Array.isArray(v.game_versions)?v.game_versions:[];
+          const loaders=Array.isArray(v.loaders)?v.loaders:[];
+          const primary=(Array.isArray(v.files)?(v.files.find(file=>file.primary)||v.files[0]):null);
+          const versionPage="https://modrinth.com/project/"+encodeURIComponent(projectSlug)+"/version/"+encodeURIComponent(v.id);
+          return '<article class="version-entry" data-supported-versions="'+escapeHTML(supported.join("|"))+'"><div class="version-entry-head"><div><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><small>'+escapeHTML(v.version_number||"")+'</small></div><span class="version-type">'+escapeHTML(v.version_type||"release")+'</span></div><p>'+escapeHTML(supported.join(", ")||"Game version not specified")+'</p><p>'+escapeHTML(loaders.join(", ")||"Loader not specified")+(primary?' · '+escapeHTML(primary.filename):"")+'</p><a class="download-button modrinth-download version-download" href="'+escapeHTML(versionPage)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="16" height="16"><span>Download this version on Modrinth</span></a></article>';
+        }).join("");
+        versionPanel.innerHTML=versionOptions+'<p class="version-filter-status muted" id="version-filter-status">Showing all available versions.</p><div class="version-list" id="version-list">'+versionCards+'</div>';
+        const versionTrigger=versionPanel.querySelector("#version-filter-trigger"),versionMenu=versionPanel.querySelector("#version-filter-options");
+        versionTrigger.addEventListener("click",()=>{const open=versionMenu.hidden;versionMenu.hidden=!open;versionTrigger.setAttribute("aria-expanded",String(open));});
+        versionMenu.querySelectorAll("[data-game-version]").forEach(option=>option.addEventListener("click",()=>{
+          const chosen=option.dataset.gameVersion;
+          versionTrigger.innerHTML=escapeHTML(option.textContent.trim())+' <span aria-hidden="true">⌄</span>';
+          versionMenu.hidden=true;versionTrigger.setAttribute("aria-expanded","false");
+          versionMenu.querySelectorAll("[data-game-version]").forEach(item=>item.setAttribute("aria-selected",String(item===option)));
+          let visible=0;
+          versionPanel.querySelectorAll(".version-entry").forEach(entry=>{
+            const matches=chosen==="all"||entry.dataset.supportedVersions.split("|").includes(chosen);
+            entry.hidden=!matches;if(matches)visible++;
+          });
+          versionPanel.querySelector("#version-filter-status").textContent=visible?"Showing "+visible+" compatible version"+(visible===1?"":"s")+".":"No project versions support Minecraft "+chosen+" yet.";
+        }));
+        document.addEventListener("click",event=>{if(!event.target.closest("#version-filter")){versionMenu.hidden=true;versionTrigger.setAttribute("aria-expanded","false");}});
+      }else versionPanel.innerHTML='<p class="muted">No versions are available right now.</p>';
       const changelogPanel=content.querySelector('[data-tab-panel="changelog"]');
       const notes=fetchedVersions.filter(v=>String(v.changelog||"").trim());
       changelogPanel.innerHTML=notes.length?notes.map(v=>'<article class="changelog-entry"><h3>'+escapeHTML(v.name||v.version_number||"Update")+'</h3><div class="description">'+markdown(v.changelog)+'</div></article>').join(""):'<p class="muted">No changelog entries are available.</p>';
@@ -258,7 +288,19 @@ grid.addEventListener("keydown",event=>{
   event.preventDefault();openProject(projects.find(project=>slug(project)===cardElement.dataset.slug));
 });
 searchInput.addEventListener("input",renderProjects);
-sortSelect.addEventListener("change",renderProjects);
+if(searchForm)searchForm.addEventListener("submit",event=>{event.preventDefault();renderProjects();$("#projects").scrollIntoView({behavior:"smooth",block:"start"});});
+if(sortTrigger&&sortOptions){
+  const closeSort=()=>{sortOptions.hidden=true;sortTrigger.setAttribute("aria-expanded","false");};
+  sortTrigger.addEventListener("click",()=>{const open=sortOptions.hidden;sortOptions.hidden=!open;sortTrigger.setAttribute("aria-expanded",String(open));});
+  sortOptions.querySelectorAll("[data-sort]").forEach(option=>option.addEventListener("click",()=>{
+    sortMode=option.dataset.sort;
+    sortTrigger.innerHTML=escapeHTML(option.textContent.trim())+' <span aria-hidden="true">⌄</span>';
+    sortOptions.querySelectorAll("[data-sort]").forEach(item=>item.setAttribute("aria-selected",String(item===option)));
+    closeSort();renderProjects();
+  }));
+  document.addEventListener("click",event=>{if(!event.target.closest("#project-sort-wrap"))closeSort();});
+  sortTrigger.addEventListener("keydown",event=>{if(event.key==="Escape"){closeSort();sortTrigger.focus();}});
+}
 Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>button.addEventListener("click",()=>{
   activeFilter=button.dataset.filter;
   Array.from(document.querySelectorAll("[data-filter]")).forEach(item=>{const active=item.dataset.filter===activeFilter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
@@ -279,12 +321,7 @@ function closeDrawer(){setDrawer(false);}
 if(menuToggle)menuToggle.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
 if(drawerClose)drawerClose.addEventListener("click",closeDrawer);
 if(drawerBackdrop)drawerBackdrop.addEventListener("click",closeDrawer);
-const drawerSearch=searchInput;
-
-const drawerSearchForm=$("#drawer-search-form");
-if(drawerSearchForm)drawerSearchForm.addEventListener("submit",event=>{event.preventDefault();searchInput.value=drawerSearch.value;renderProjects();closeDrawer();$("#projects").scrollIntoView({behavior:"smooth",block:"start"});});
-
-$("#project-search").addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
+if(searchInput)searchInput.addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
 document.addEventListener("keydown",event=>{
   if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();setDrawer(true);searchInput.focus();}
   if(event.key==="Escape"){
