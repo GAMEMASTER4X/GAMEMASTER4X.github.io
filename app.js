@@ -437,6 +437,7 @@ function setDrawer(open){
   drawer.setAttribute("aria-hidden",String(!open));
   menuToggle.setAttribute("aria-expanded",String(open));
   document.body.classList.toggle("drawer-open",open);
+  if(typeof syncBackToTop==="function")syncBackToTop();
   if(open)drawerClose&&drawerClose.focus();else menuToggle.focus();
 }
 function closeDrawer(){setDrawer(false);}
