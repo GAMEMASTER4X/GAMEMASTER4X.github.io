@@ -127,7 +127,9 @@
 /* Clean project-library home and compact category drawer */
 .ambient{display:none!important}
 .site-header{position:sticky;top:0;z-index:60;width:100%;height:72px;padding:0 max(22px,calc((100vw - 1180px)/2));background:rgba(5,15,9,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header{justify-content:center}
 .site-header .brand{font-size:15px;letter-spacing:.12em}
+.site-header .menu-toggle{position:absolute;left:max(22px,calc((100vw - 1180px)/2))}
 .menu-toggle{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line-strong);border-radius:13px;background:var(--surface);cursor:pointer;transition:border-color .18s,background .18s}
 .menu-toggle:hover{border-color:var(--green);background:var(--surface-2)}
 .menu-toggle span{width:19px;height:2px;border-radius:4px;background:var(--mint);transition:transform .18s,opacity .18s}
@@ -196,6 +198,7 @@
 .footer-copyright{color:var(--soft);font-size:10px}
 @media(max-width:680px){
  .site-header{height:64px;padding:0 18px}
+ .site-header .menu-toggle{left:18px}
  .directory{width:calc(100% - 32px);padding-top:34px;padding-bottom:44px}
  .directory .section-heading{align-items:flex-start;flex-direction:column;gap:15px}
  .directory .section-heading h1{font-size:32px}
