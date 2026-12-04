@@ -105,23 +105,21 @@ function sortProjects(list){
 }
 function card(project){
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
-  const galleryItems=Array.isArray(project.gallery)?project.gallery:[];
-  const featured=galleryItems.find(item=>item.featured)||galleryItems[0];
+  const items=Array.isArray(project.gallery)?project.gallery:[];
+  const featured=items.find(item=>item.featured)||items[0];
   const cover=featured?safeURL(featured.url):"";
-  const kind=projectType(project);
-  const typeLabel=kind==="font"?"FONT RESOURCE":kind==="resource"?"RESOURCE PACK":String(project.project_type||"MINECRAFT PROJECT").toUpperCase();
   const categories=(project.categories||[]).concat(project.additional_categories||[]).filter(Boolean)
-    .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value))).slice(0,3);
-  const tags=categories.map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
-  const link="https://modrinth.com/project/"+encodeURIComponent(projectSlug);
+    .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value)));
+  const tags=categories.slice(0,3).map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
+  const more=categories.length>3?'<span class="project-tag tag-more">+'+(categories.length-3)+'</span>':"";
+  const creator=escapeHTML(profile&&(profile.username||profile.name)||"GAMEMASTER4X");
   return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="group" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
     (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
-    '<div class="card-topline"><span class="card-type">'+typeLabel+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
-    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="36" height="36" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
-    '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
-    '<div class="project-tags">'+tags+'</div>'+
-    '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
-    '<div class="card-actions"><span class="card-open-label">View details <span aria-hidden="true">↗</span></span><a class="card-download" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer">View on Modrinth <span aria-hidden="true">↗</span></a></div></article>';
+    '<div class="project-card-body"><div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="42" height="42" loading="lazy" decoding="async">':'')+
+    '<div class="project-title-copy"><h3>'+escapeHTML(project.title)+'</h3><span>by '+creator+'</span></div></div>'+
+    '<p class="project-summary">'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
+    '<div class="project-tags">'+tags+more+'</div>'+
+    '<div class="card-metrics"><span>⇩ '+compact(project.downloads)+'</span><span>♡ '+compact(project.followers)+'</span></div></div></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
