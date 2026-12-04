@@ -262,14 +262,14 @@ searchInput.addEventListener("input",renderProjects);
 sortSelect.addEventListener("change",renderProjects);
 function setCategory(category){
   activeFilter=categoryNames[category]?category:"all";
-  $("[data-menu-filter]").forEach(button=>{
+  $$("[data-menu-filter]").forEach(button=>{
     const active=button.dataset.menuFilter===activeFilter;
     button.classList.toggle("active",active);
     button.setAttribute("aria-pressed",String(active));
   });
   renderProjects();
 }
-$("[data-menu-filter]").forEach(button=>button.addEventListener("click",()=>{
+$$("[data-menu-filter]").forEach(button=>button.addEventListener("click",()=>{
   setCategory(button.dataset.menuFilter);
   closeMenu();
   $("#projects").scrollIntoView({behavior:"smooth",block:"start"});
