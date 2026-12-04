@@ -207,15 +207,41 @@ async function openProject(project){
   const dateText=value=>value?new Date(value).toLocaleDateString():"Not specified";
   const details='<section class="project-info-section"><h3>Details</h3><p>License: '+escapeHTML(license)+'</p><p>Published: '+escapeHTML(dateText(project.published))+'</p><p>Updated: '+escapeHTML(dateText(project.updated))+'</p></section>';
   const cfProject=CONFIG.curseForgeLinks[project.id];
-  const actions='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+escapeHTML(projectURL)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="18" height="18" loading="lazy"><span>Download on Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/111827" alt="" width="18" height="18" loading="lazy"><span>Download on CurseForge</span></a>':'')+'</div>';
+  const actions='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+escapeHTML(projectURL)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="18" height="18" loading="lazy"><span>Download on Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/F16436" alt="" width="18" height="18" loading="lazy"><span>Download on CurseForge</span></a>':'')+'</div>';
   const tabs='<nav class="project-detail-tabs" role="tablist" aria-label="Project sections"><button type="button" class="active" role="tab" aria-selected="true" data-project-tab="description">Description</button><button type="button" role="tab" aria-selected="false" data-project-tab="gallery">Gallery</button><button type="button" role="tab" aria-selected="false" data-project-tab="changelog">Changelog</button><button type="button" role="tab" aria-selected="false" data-project-tab="versions">Versions</button></nav>';
   const galleryPanel=gallery.length?'<div class="gallery">'+gallery.map((item,index)=>'<img src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.title)+'" loading="lazy" decoding="async" data-image-index="'+index+'">').join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';
   const iconMarkup=icon?'<span class="project-icon-aura" style="--project-glow-image:url(&quot;'+escapeHTML(icon)+'&quot;)"><img src="'+escapeHTML(icon)+'" alt="" loading="lazy"></span>':"";
   content.innerHTML='<header class="project-detail-head">'+iconMarkup+'<div><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+escapeHTML(project.description||"")+'</p><div class="detail-stats"><span>⇩ '+compact(project.downloads)+' downloads</span><span>♡ '+compact(project.followers)+' followers</span></div></div></header>'+actions+tabs+
-    '<div class="project-tab-panel" data-tab-panel="description"><div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+compatibility+linkSection+tagSection+'<section class="project-info-section"><h3>Creators</h3><p><a class="project-creator-link" href="'+escapeHTML(safeURL(project.creatorURL)||CONFIG.profile)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(project.creatorName||(profile&&(profile.username||profile.name)||"GAMEMASTER4X"))+' ↗</a></p></section>'+details+'</div>'+
+    '<div class="project-tab-panel" data-tab-panel="description"><div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+compatibility+linkSection+tagSection+'<section class="project-info-section creators-section"><h3>Creators</h3><div class="creator-list" data-project-creators><p class="muted">Loading creator profiles…</p></div></section>'+details+'</div>'+
     '<div class="project-tab-panel" data-tab-panel="gallery" hidden>'+galleryPanel+'</div>'+
     '<div class="project-tab-panel" data-tab-panel="changelog" hidden><p class="muted">Loading latest changelog…</p></div>'+
     '<div class="project-tab-panel" data-tab-panel="versions" hidden><p class="muted">Loading available versions…</p></div>';
+  const creatorList=content.querySelector("[data-project-creators]");
+  if(creatorList){
+    const fallbackName=project.creatorName||(profile&&(profile.name||profile.username))||"GAMEMASTER4X";
+    const fallbackCreator={user:{name:fallbackName,username:fallbackName,avatar_url:profile&&profile.avatar_url,id:project.creatorId},role:"Creator"};
+    const renderCreators=members=>{
+      if(content.querySelector("[data-project-creators]")!==creatorList)return;
+      const creators=Array.isArray(members)?members.filter(member=>member&&member.user&&member.accepted!==false):[];
+      const visibleCreators=creators.length?creators:[fallbackCreator];
+      creatorList.innerHTML=visibleCreators.map(member=>{
+        const user=member.user||{},name=user.name||user.username||fallbackName;
+        const avatar=safeURL(user.avatar_url),userURL=user.id?"https://modrinth.com/user/"+encodeURIComponent(user.id):safeURL(project.creatorURL)||CONFIG.profile;
+        const initials=String(name).trim().slice(0,1).toUpperCase()||"C";
+        const avatarMarkup=avatar?'<img class="creator-avatar" src="'+escapeHTML(avatar)+'" alt="" loading="lazy" decoding="async"><span class="creator-avatar-fallback" hidden>'+escapeHTML(initials)+'</span>':'<span class="creator-avatar-fallback">'+escapeHTML(initials)+'</span>';
+        return '<a class="creator-card" href="'+escapeHTML(userURL)+'" target="_blank" rel="noopener noreferrer">'+avatarMarkup+'<span class="creator-copy"><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(member.role||"Creator")+'</small></span><span class="creator-external" aria-hidden="true">↗</span></a>';
+      }).join("");
+      creatorList.querySelectorAll(".creator-avatar").forEach(img=>img.addEventListener("error",()=>{
+        img.hidden=true;
+        const fallback=img.nextElementSibling;
+        if(fallback)fallback.hidden=false;
+      },{once:true}));
+    };
+    fetchJSON("https://api.modrinth.com/v2/project/"+encodeURIComponent(project.id)+"/members",7000).then(renderCreators).catch(error=>{
+      console.warn("Modrinth project creators could not be loaded:",error);
+      renderCreators([]);
+    });
+  }
   showcase.classList.add("open");showcase.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");if(showcaseClose)showcaseClose.hidden=false;
   showcasePanel.focus();
   history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(projectSlug));
@@ -249,7 +275,7 @@ async function openProject(project){
           const fileRows=files.map((file,fileIndex)=>{
             const fileName=escapeHTML(file.filename||"Download file");
             const size=Number(file.size)>1048576?(Number(file.size)/1048576).toFixed(1)+" MB":Number(file.size)>0?Math.max(1,Math.round(Number(file.size)/1024))+" KB":"";
-            return '<div class="version-file-row"'+(fileIndex>=3?' hidden':"")+' data-file-index="'+fileIndex+'"><div class="version-file-meta"><strong>'+fileName+'</strong><div class="version-file-submeta">'+(file.primary?'<span class="primary-file-badge">Primary file</span>':"")+(size?'<span>'+size+'</span>':"")+'</div></div><div class="version-file-actions"><a class="download-button modrinth-download" href="'+escapeHTML(versionPage)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="16" height="16"><span>Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/111827" alt="" width="16" height="16"><span>CurseForge</span></a>':'')+'</div></div>';
+            return '<div class="version-file-row"'+(fileIndex>=3?' hidden':"")+' data-file-index="'+fileIndex+'"><div class="version-file-meta"><strong>'+fileName+'</strong><div class="version-file-submeta">'+(file.primary?'<span class="primary-file-badge">Primary file</span>':"")+(size?'<span>'+size+'</span>':"")+'</div></div><div class="version-file-actions"><a class="download-button modrinth-download" href="'+escapeHTML(versionPage)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="16" height="16"><span>Modrinth</span></a>'+(cfProject?'<a class="download-button curseforge-download" href="'+escapeHTML(cfProject+'/files/all')+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/F16436" alt="" width="16" height="16"><span>CurseForge</span></a>':'')+'</div></div>';
           }).join("");
           const fileMoreButton=files.length>3?'<button type="button" class="version-files-more" aria-expanded="false">Show all '+files.length+' files</button>':"";
           const searchText=[v.name,v.version_number,...files.map(file=>file.filename)].join(" ").toLowerCase();
