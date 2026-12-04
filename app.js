@@ -24,6 +24,15 @@ function safeURL(value){
   try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"?url.href:"";}
   catch{return "";}
 }
+async function fetchJSON(url,timeoutMs=9000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal});
+    if(!response.ok)throw new Error("HTTP "+response.status+" for "+url);
+    return await response.json();
+  }finally{clearTimeout(timer);}
+}
 function compact(value){return new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(Number(value)||0);}
 function slug(project){return project.slug||String(project.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function isFeatured(project){return CONFIG.featured.includes(project.id);}
@@ -63,9 +72,7 @@ function renderProfileStats(){
 }
 async function loadProfile(){
   try{
-    const response=await fetch(CONFIG.userApi,{headers:{Accept:"application/json"},cache:"no-store"});
-    if(!response.ok)throw new Error("Modrinth profile HTTP "+response.status);
-    profile=await response.json();
+    profile=await fetchJSON(CONFIG.userApi,8000);
     setAvatars(safeURL(profile.avatar_url));
     const name=profile.name||profile.username||"GAMEMASTER4X";
     $("#profile-name").textContent=name;
@@ -79,9 +86,7 @@ async function loadProfile(){
   renderProfileStats();
 }
 async function fetchProject(id){
-  const response=await fetch("https://api.modrinth.com/v2/project/"+encodeURIComponent(id),{headers:{Accept:"application/json"},cache:"no-store"});
-  if(!response.ok)throw new Error("Modrinth project "+id+" HTTP "+response.status);
-  return response.json();
+  return fetchJSON("https://api.modrinth.com/v2/project/"+encodeURIComponent(id),8000);
 }
 function sortProjects(list){
   const mode=sortSelect.value;
@@ -120,25 +125,15 @@ function renderProjects(){
 async function loadProjects(){
   statusLine.textContent="Connecting to Modrinth…";
   try{
-    const response=await fetch(CONFIG.api,{headers:{Accept:"application/json"},cache:"no-store"});
-    if(!response.ok)throw new Error("Modrinth HTTP "+response.status);
-    const data=await response.json();
+    const data=await fetchJSON(CONFIG.api,8000);
     if(!Array.isArray(data))throw new Error("Unexpected Modrinth response");
     projects=data.filter(project=>project&&project.title&&project.status==="approved");
     if(!projects.length)throw new Error("No published projects in profile response");
-    // Hydrate missing project icons from each project's detail endpoint.
-    const missingIcons=projects.filter(project=>!safeURL(project.icon_url));
-    const iconResults=await Promise.allSettled(missingIcons.map(project=>fetchProject(project.id)));
-    const detailById=new Map(iconResults.filter(result=>result.status==="fulfilled").map(result=>[result.value.id,result.value]));
-    projects=projects.map(project=>{
-      const detail=detailById.get(project.id);
-      return detail?Object.assign({},detail,project,{icon_url:safeURL(project.icon_url)||safeURL(detail.icon_url)}):project;
-    });
     renderProjects();
     statusLine.textContent="Live Modrinth data · "+projects.length+" published projects · refreshed on page load";
   }catch(error){
     console.warn("Modrinth project list failed; trying known published projects:",error);
-    const results=await Promise.allSettled(CONFIG.featured.map(fetchProject));
+    const results=await Promise.allSettled(CONFIG.featured.map(id=>fetchProject(id)));
     projects=results.filter(result=>result.status==="fulfilled"&&result.value&&result.value.status==="approved").map(result=>result.value);
     if(projects.length){
       renderProjects();
@@ -250,7 +245,7 @@ window.addEventListener("hashchange",()=>{
 });
 function initBrandLogos(){
   const fallback="https://raw.githubusercontent.com/GAMEMASTER4X/GAMEMASTER4X.github.io/main/assets/images/gamemaster4x-logo.webp";
-  $("[data-brand-logo]").forEach(image=>{
+  $$("[data-brand-logo]").forEach(image=>{
     image.addEventListener("error",()=>{
       if(image.dataset.fallbackAttempted!=="true"){
         image.dataset.fallbackAttempted="true";
@@ -262,4 +257,4 @@ function initBrandLogos(){
   });
 }
 initBrandLogos();
-Promise.all([loadProfile(),loadProjects()]).then(route);
+Promise.allSettled([loadProfile(),loadProjects()]).then(route);
