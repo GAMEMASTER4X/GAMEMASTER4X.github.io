@@ -33,3 +33,20 @@
 .project-title-row img{display:block}
 .project-title-row img[hidden]{display:none}
 .brand-logo[hidden]{display:none}
+
+/* Lightweight project cards and mobile-friendly motion */
+.ambient{filter:none;opacity:.07}
+.visual-halo{filter:none;opacity:.45}
+.float-card{backdrop-filter:none;box-shadow:0 8px 20px #0003}
+.backdrop{backdrop-filter:none}
+.project-card{transition:transform .16s,border-color .16s}
+.project-card:hover,.project-card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px #0002}
+.card-cover img,.project-card:hover .card-cover img{transition:none;transform:none}
+.skeleton-cover{animation:none;background:#10251a}
+.project-title-row{display:flex;align-items:center;gap:11px;margin:2px 0 10px;min-height:42px}
+.project-title-row>img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border:1px solid var(--line);border-radius:11px;background:#102319}
+.project-title-row h3{min-width:0;margin:0;font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.25;letter-spacing:-.035em}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.project-tag{padding:4px 7px;border:1px solid #34d39920;border-radius:7px;background:#10b98112;color:#b6e8cc;font-size:8px;line-height:1.4}
+@media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.project-card,.card-cover img{transition:none!important}}
