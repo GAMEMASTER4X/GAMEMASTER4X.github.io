@@ -89,10 +89,10 @@ function card(project){
   return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" tabindex="0" role="button" aria-label="View '+escapeHTML(project.title)+'">'+
     '<div class="card-cover'+(image?'':' no-image')+'">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'+
     '<div class="card-topline"><span class="card-type">'+type+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
-    '<h3>'+escapeHTML(project.title)+'</h3>'+
+    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
     '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
     '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
-    '<span class="card-foot">Explore project <span aria-hidden="true">↗</span></span></article>';
+    '<a class="card-download" href="https://modrinth.com/project/'+encodeURIComponent(slug(project))+'" target="_blank" rel="noopener noreferrer">Download on Modrinth <span aria-hidden="true">↗</span></a></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
