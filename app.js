@@ -162,32 +162,16 @@ async function loadProjects(){
 function markdown(source){
   const raw=String(source||"");
   if(window.marked&&window.DOMPurify){
-    const renderer=new marked.Renderer();
-    renderer.link=function(token){
-      const href=safeURL(token.href);
-      if(!href)return escapeHTML(token.text||"");
-      return '<a href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+(token.tokens?marked.parser(token.tokens):escapeHTML(token.text||""))+'</a>';
-    };
-    const parsed=marked.parse(raw,{gfm:true,breaks:false,renderer});
-    return DOMPurify.sanitize(parsed,{
+    // Modrinth project bodies use GitHub Flavored Markdown.
+    // DOMPurify keeps author-provided HTML safe before it reaches the page.
+    const parsed=window.marked.parse(raw,{gfm:true,breaks:false});
+    return window.DOMPurify.sanitize(parsed,{
       USE_PROFILES:{html:true},
       ADD_ATTR:["target","rel","loading","decoding","style","class","width","height","align"]
     });
   }
-  // Safe fallback for offline/CDN failure; supports common headings, lists, links and images.
-  let sourceText=raw.replace(/<img\\b[^>]*>/gi,tag=>{
-    const src=(tag.match(/\\bsrc\\s*=\\s*["']([^"']+)["']/i)||[])[1]||"";
-    const alt=(tag.match(/\\balt\\s*=\\s*["']([^"']*)["']/i)||[])[1]||"";
-    const safe=safeURL(src);
-    return safe?"\\n\\n!["+alt.replace(/[\\[\\]]/g,"")+"]("+safe+")\\n\\n":"";
-  });
-  let html=escapeHTML(sourceText);
-  html=html.replace(/!\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)(?:\\s+"([^"]*)")?\\)/g,(m,alt,url)=>'<figure class="description-media"><img src="'+escapeHTML(safeURL(url))+'" alt="'+escapeHTML(alt)+'" loading="lazy" decoding="async"></figure>');
-  html=html.replace(/^### (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h2>$1</h2>");
-  html=html.replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\*(.+?)\\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
-  html=html.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)/g,(m,label,url)=>'<a href="'+escapeHTML(safeURL(url))+'" target="_blank" rel="noopener noreferrer">'+label+'</a>');
-  html=html.replace(/^\\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>.*<\\/li>\\s*)+/gs,m=>"<ul>"+m+"</ul>");
-  return html.split(/\\n{2,}/).map(block=>/^<(h[1-6]|ul|ol|pre|blockquote|figure|table)/i.test(block.trim())?block:"<p>"+block.replace(/\\n/g,"<br>")+"</p>").join("");
+  // Safe offline fallback: preserve readable text without injecting raw HTML.
+  return "<p>"+escapeHTML(raw).replace(/\\n{2,}/g,"</p><p>").replace(/\\n/g,"<br>")+"</p>";
 }
 async function openProject(project){
   if(!project)return;
