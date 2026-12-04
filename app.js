@@ -36,15 +36,22 @@ async function fetchJSON(url,timeoutMs=9000){
 }
 function compact(value){
   const count=Math.max(0,Number(value)||0);
-  if(count<1500)return Math.round(count).toLocaleString("en-US");
+  if(count<1000)return Math.floor(count).toLocaleString("en-US");
   return new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(count);
 }
-function metricMarkup(value,type,label=""){
+function compactDownloads(value){
+  const count=Math.max(0,Math.floor(Number(value)||0));
+  if(count<1000)return count.toLocaleString("en-US");
+  return (Math.floor(count/100)/10).toFixed(1)+"K";
+}
+function metricMarkup(value,type,label="",href="",exact=false){
   const icon=type==="downloads"
     ?'<path d="M12 3v11m-4-4 4 4 4-4"/><path d="M5 17v3h14v-3"/>'
     :'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>';
-  const accessibleLabel=(label?label+" ":"") + compact(value);
-  return '<span class="project-metric" aria-label="'+escapeHTML(accessibleLabel)+'"><svg class="project-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg><span class="project-metric-value">'+compact(value)+'</span>'+(label?'<span class="project-metric-label">'+label+'</span>':"")+'</span>';
+  const shown=type==="downloads"?(exact?Math.floor(Number(value)||0).toLocaleString("en-US"):compactDownloads(value)):compact(value);
+  const accessibleLabel=(label?label+" ":"")+shown;
+  const markup='<span class="project-metric" aria-label="'+escapeHTML(accessibleLabel)+'"><svg class="project-metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg><span class="project-metric-value">'+shown+'</span>'+(label?'<span class="project-metric-label">'+label+'</span>':"")+'</span>';
+  return type==="followers"&&href?'<a class="project-metric project-follow-link" href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Follow this project on Modrinth">'+markup+'</a>':markup;
 }
 function slug(project){return project.slug||String(project.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 function isFeatured(project){return CONFIG.featured.includes(project.id);}
@@ -78,15 +85,15 @@ function card(project){
   const tags=categories.slice(0,3).map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
   const more=categories.length>3?'<span class="project-tag tag-more">+'+(categories.length-3)+'</span>':"";
   const creatorName=project.creatorName||(profile&&(profile.username||profile.name))||"GAMEMASTER4X";
-  const creatorURL=safeURL(project.creatorURL)||CONFIG.profile;
   const creator=escapeHTML(creatorName);
+  const projectURL=safeURL(project.project_url)||"https://modrinth.com/project/"+encodeURIComponent(projectSlug);
   return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="group" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
     (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
     '<div class="project-card-body"><div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="42" height="42" loading="lazy" decoding="async">':'')+
-    '<div class="project-title-copy"><h3>'+escapeHTML(project.title)+'</h3><span>by <a class="project-creator-link" href="'+escapeHTML(creatorURL)+'" target="_blank" rel="noopener noreferrer">'+creator+'</a></span></div></div>'+
+    '<div class="project-title-copy"><h3>'+escapeHTML(project.title)+'</h3><span>by <span class="project-creator-name">'+creator+'</span></span></div></div>'+
     '<p class="project-summary">'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
     '<div class="project-tags">'+tags+more+'</div>'+
-    '<div class="card-metrics">'+metricMarkup(project.downloads,"downloads")+metricMarkup(project.followers,"followers")+'</div></div></article>';
+    '<div class="card-metrics">'+metricMarkup(project.downloads,"downloads")+metricMarkup(project.followers,"followers","",projectURL)+'</div></div></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
@@ -184,7 +191,7 @@ async function openProject(project){
   const tabs='<nav class="project-detail-tabs" role="tablist" aria-label="Project sections"><button type="button" class="active" role="tab" aria-selected="true" data-project-tab="description">Description</button><button type="button" role="tab" aria-selected="false" data-project-tab="gallery">Gallery</button><button type="button" role="tab" aria-selected="false" data-project-tab="changelog">Changelog</button><button type="button" role="tab" aria-selected="false" data-project-tab="versions">Versions</button></nav>';
   const galleryPanel=gallery.length?'<div class="gallery">'+gallery.map((item,index)=>'<img src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.title)+'" loading="lazy" decoding="async" data-image-index="'+index+'">').join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';
   const iconMarkup=icon?'<span class="project-icon-aura" style="--project-glow-image:url(&quot;'+escapeHTML(icon)+'&quot;)"><img src="'+escapeHTML(icon)+'" alt="" loading="lazy"></span>':"";
-  content.innerHTML='<header class="project-detail-head">'+iconMarkup+'<div><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+escapeHTML(project.description||"")+'</p><div class="detail-stats">'+metricMarkup(project.downloads,"downloads","downloads")+metricMarkup(project.followers,"followers","followers")+'</div></div></header>'+actions+tabs+
+  content.innerHTML='<header class="project-detail-head">'+iconMarkup+'<div><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+escapeHTML(project.description||"")+'</p><div class="detail-stats">'+metricMarkup(project.downloads,"downloads","downloads","",true)+metricMarkup(project.followers,"followers","followers",projectURL)+'</div></div></header>'+actions+tabs+
     '<div class="project-tab-panel" data-tab-panel="description"><div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+compatibility+linkSection+tagSection+'<section class="project-info-section creators-section"><h3>Creators</h3><div class="creator-list" data-project-creators><p class="muted">Loading creator profiles…</p></div></section>'+details+'</div>'+
     '<div class="project-tab-panel" data-tab-panel="gallery" hidden>'+galleryPanel+'</div>'+
     '<div class="project-tab-panel" data-tab-panel="changelog" hidden><p class="muted">Loading latest changelog…</p></div>'+
