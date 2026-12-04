@@ -259,9 +259,9 @@ grid.addEventListener("keydown",event=>{
 });
 searchInput.addEventListener("input",renderProjects);
 sortSelect.addEventListener("change",renderProjects);
-$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+Array.from(document.querySelectorAll("[data-filter]")).forEach(button=>button.addEventListener("click",()=>{
   activeFilter=button.dataset.filter;
-  $("[data-filter]").forEach(item=>{const active=item.dataset.filter===activeFilter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+  Array.from(document.querySelectorAll("[data-filter]")).forEach(item=>{const active=item.dataset.filter===activeFilter;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
   renderProjects();
   closeDrawer();
   $("#projects").scrollIntoView({behavior:"smooth",block:"start"});
