@@ -114,7 +114,7 @@ function card(project){
     .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value))).slice(0,3);
   const tags=categories.map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
   const link="https://modrinth.com/project/"+encodeURIComponent(projectSlug);
-  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="link" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
+  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="group" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
     (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
     '<div class="card-topline"><span class="card-type">'+typeLabel+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
     '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="36" height="36" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
@@ -171,7 +171,7 @@ function markdown(source){
     });
   }
   // Safe offline fallback: preserve readable text without injecting raw HTML.
-  return "<p>"+escapeHTML(raw).replace(/\\n{2,}/g,"</p><p>").replace(/\\n/g,"<br>")+"</p>";
+  return "<p>"+escapeHTML(raw).replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>")+"</p>";
 }
 async function openProject(project){
   if(!project)return;
