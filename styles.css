@@ -8,3 +8,63 @@
 @media(max-width:760px){.site-header{height:68px;padding-inline:18px}nav{gap:15px;font-size:11px}.wrap{width:min(100% - 36px,var(--content))}.hero{grid-template-columns:1fr;padding-top:68px;gap:10px}.hero-art{min-height:300px;margin-top:10px}.core{width:160px;height:160px;border-radius:34px}.core strong{font-size:46px}.orbit-one{width:260px;height:160px}.orbit-two{width:200px;height:280px}.meta{margin-top:30px;gap:12px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column}.footer{flex-wrap:wrap;padding-inline:18px}}
 @media(max-width:480px){.brand{font-size:11px}.brand-mark{width:29px;height:29px}nav{gap:11px}nav a{font-size:10px}h1{font-size:43px}.intro{font-size:14px}.project-grid{grid-template-columns:1fr}.project-card{min-height:245px}.gallery{grid-template-columns:1fr}.showcase-panel{inset:10px;border-radius:17px;padding:20px 16px}.lightbox{padding-inline:42px}.lightbox-arrow{font-size:34px}.prev{left:0}.next{right:0}.footer>span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Profile logo */
+.brand-avatar{width:38px;height:38px;display:block;object-fit:cover;border-radius:12px;border:1px solid #38bdf86b;background:#102235;box-shadow:0 5px 20px #38bdf81c}
+.brand:has(.brand-avatar){gap:9px}
+.brand:has(.brand-avatar) .brand-mark{width:38px;height:38px}
+/* Rich Modrinth description media */
+.description{overflow-wrap:anywhere}
+.description-media{margin:18px 0;max-width:100%}
+.description-media img{display:block;width:auto;max-width:100%;height:auto;max-height:560px;object-fit:contain;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#0b1725}
+.description p{margin:0 0 1em}
+.description ul{padding-left:1.4rem;margin:10px 0 18px}
+.description li{padding-left:4px;margin:5px 0}
+/* Branded download actions */
+.showcase-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.download-button{position:relative;min-height:76px;display:flex!important;align-items:center;justify-content:center;gap:10px;padding:22px 16px 12px!important;border:1px solid transparent;border-radius:14px;color:#06110c!important;font-size:13px!important;font-weight:850;transition:transform .18s,filter .18s}
+.download-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.download-button img{width:20px;height:20px;object-fit:contain}
+.modrinth-download{background:#1bd96a!important;border-color:#55ef91!important;color:#06200f!important}
+.curseforge-download{background:#f16436!important;border-color:#ff956f!important;color:#251007!important}
+.download-label{position:absolute;top:7px;left:12px;font-size:8px;letter-spacing:.16em;opacity:.8}
+@media(max-width:760px){
+ .site-header{padding-inline:16px}
+ .brand-avatar,.brand:has(.brand-avatar) .brand-mark{width:34px;height:34px}
+ nav{gap:clamp(9px,3vw,16px)}
+ .hero{min-height:unset;padding-top:52px;padding-bottom:48px}
+ .hero-art{min-height:260px}
+ .projects{padding:46px 0 64px}
+ .project-card{padding:18px;border-radius:18px}
+ .showcase-panel{inset:2vh 12px;border-radius:20px}
+ .showcase-head{align-items:flex-start}
+ .showcase-head img{width:58px;height:58px}
+ .description{font-size:14px;line-height:1.8}
+}
+@media(max-width:520px){
+ .site-header{height:auto;min-height:66px;gap:8px;padding-block:10px}
+ .brand{gap:7px;font-size:10px;letter-spacing:.055em}
+ nav{gap:10px}
+ nav a{font-size:10px}
+ .brand-avatar,.brand:has(.brand-avatar) .brand-mark{width:31px;height:31px}
+ .wrap{width:calc(100% - 30px)}
+ h1{font-size:clamp(38px,11vw,46px)}
+ .hero{padding-top:42px}
+ .hero-art{min-height:230px;transform:scale(.92);margin-inline:-10px}
+ .meta{gap:10px 14px}
+ .project-grid{grid-template-columns:1fr;gap:12px}
+ .project-card{min-height:unset}
+ .section-head{gap:8px}
+ .text-link{white-space:normal}
+ .showcase-panel{inset:8px;padding:18px 14px}
+ .showcase-head{gap:12px;padding-right:32px}
+ .showcase-head h2{font-size:25px}
+ .showcase-actions{grid-template-columns:1fr;gap:9px}
+ .download-button{min-height:68px}
+ .gallery{gap:9px}
+ .footer{padding-inline:15px}
+}
+@media(max-width:360px){
+ .site-header{align-items:flex-start;flex-direction:column}
+ nav{width:100%;justify-content:space-between;padding:3px 0}
+}
