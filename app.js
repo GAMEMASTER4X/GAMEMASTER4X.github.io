@@ -245,6 +245,7 @@ async function openProject(project){
     });
   }
   showcase.classList.add("open");showcase.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");if(showcaseClose)showcaseClose.hidden=false;
+  if(typeof syncBackToTop==="function")syncBackToTop();
   showcasePanel.focus();
   history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(projectSlug));
   let fetchedVersions=null;
@@ -266,8 +267,7 @@ async function openProject(project){
           filterDropdown("game","Minecraft version",[{value:"all",label:"All versions"}].concat(gameVersionList.map(v=>({value:v,label:v}))))+
           (showLoaderFilter?filterDropdown("loader","Mod loader",[{value:"all",label:"All loaders"}].concat(loaderList.map(v=>({value:v,label:v})))):"")+
           filterDropdown("type","Release channel",[{value:"all",label:"All channels"},{value:"release",label:"Release"},{value:"beta",label:"Beta"},{value:"alpha",label:"Alpha"}])+
-          '<label class="version-search"><span aria-hidden="true">⌕</span><input type="search" id="version-search-input" placeholder="Search versions or files…" autocomplete="off" aria-label="Search versions or files"></label>'+
-          '<button type="button" class="version-sort" id="version-sort" data-order="newest"><span>Newest first</span><span aria-hidden="true">↕</span></button></div>';
+          '</div>';
         const versionCards=fetchedVersions.map((v,index)=>{
           const supported=Array.isArray(v.game_versions)?v.game_versions:[];
           const versionLoaders=Array.isArray(v.loaders)?v.loaders:[];
@@ -285,9 +285,9 @@ async function openProject(project){
             '<button type="button" class="version-entry-toggle" aria-expanded="false"><span class="version-entry-name"><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><small>'+escapeHTML(v.version_number||"Version number unavailable")+' <span>·</span> '+date+'</small></span><span class="version-entry-badges"><span class="version-type '+escapeHTML(v.version_type||"release")+'">'+escapeHTML(v.version_type||"release")+'</span>'+(v.featured?'<span class="version-featured">Featured</span>':"")+'</span><span class="version-entry-chevron" aria-hidden="true">⌄</span></button>'+
             '<div class="version-entry-details" hidden><div class="version-entry-tags">'+(showLoaderFilter?versionLoaders.map(loader=>'<span>'+escapeHTML(loader)+'</span>').join(""):"")+supported.slice(0,8).map(game=>'<span>'+escapeHTML(game)+'</span>').join("")+(supported.length>8?'<span>+'+(supported.length-8)+' more</span>':"")+'</div><div class="version-files-heading"><strong>Files</strong><span>'+files.length+' '+(files.length===1?"file":"files")+'</span></div>'+(fileRows||'<p class="muted">No downloadable files listed for this release.</p>')+fileMoreButton+(String(v.changelog||"").trim()?'<details class="version-changelog"><summary>View changelog</summary><div class="description">'+markdown(v.changelog)+'</div></details>':"")+'</div></article>';
         }).join("");
-        versionPanel.innerHTML=versionOptions+'<div class="version-results-head"><p class="version-filter-status" id="version-filter-status">Showing all '+fetchedVersions.length+' releases</p><span class="version-results-hint">Select a release to view its files</span></div><div class="version-list" id="version-list">'+versionCards+'</div><nav class="version-pagination" id="version-pagination" aria-label="Version pages" hidden></nav><p class="version-empty-state" id="version-empty-state" hidden>No versions match these filters. Try changing your search or filters.</p>';
-        const versionList=versionPanel.querySelector("#version-list"),pagination=versionPanel.querySelector("#version-pagination"),status=versionPanel.querySelector("#version-filter-status"),emptyState=versionPanel.querySelector("#version-empty-state"),searchBox=versionPanel.querySelector("#version-search-input"),sortButton=versionPanel.querySelector("#version-sort");
-        const filterState={game:"all",loader:"all",type:"all",search:"",order:"newest"};
+        versionPanel.innerHTML=versionOptions+'<div class="version-results-head"><p class="version-filter-status" id="version-filter-status">Showing all '+fetchedVersions.length+' releases</p><span class="version-results-hint">Select a release to view its files</span></div><nav class="version-pagination version-pagination-top" id="version-pagination-top" aria-label="Version pages, top" hidden></nav><div class="version-list" id="version-list">'+versionCards+'</div><nav class="version-pagination" id="version-pagination" aria-label="Version pages, bottom" hidden></nav><p class="version-empty-state" id="version-empty-state" hidden>No versions match these filters. Try changing your filters.</p>';
+        const versionList=versionPanel.querySelector("#version-list"),pagination=versionPanel.querySelector("#version-pagination"),topPagination=versionPanel.querySelector("#version-pagination-top"),status=versionPanel.querySelector("#version-filter-status"),emptyState=versionPanel.querySelector("#version-empty-state");
+        const filterState={game:"all",loader:"all",type:"all"};
         const VERSION_PAGE_SIZE=5;
         let currentVersionPage=1;
         function refreshVersionRows(){
@@ -297,13 +297,9 @@ async function openProject(project){
             const loaders=entry.dataset.supportedLoaders.split("|");
             return (filterState.game==="all"||games.includes(filterState.game))&&
               (filterState.loader==="all"||loaders.includes(filterState.loader))&&
-              (filterState.type==="all"||entry.dataset.versionType===filterState.type)&&
-              (!filterState.search||entry.dataset.versionSearch.includes(filterState.search));
+              (filterState.type==="all"||entry.dataset.versionType===filterState.type);
           });
-          matching.sort((a,b)=>{
-            const dateA=Date.parse(a.dataset.versionDate)||0,dateB=Date.parse(b.dataset.versionDate)||0;
-            return filterState.order==="newest"?dateB-dateA:dateA-dateB;
-          });
+          matching.sort((a,b)=>(Date.parse(b.dataset.versionDate)||0)-(Date.parse(a.dataset.versionDate)||0));
           const pageCount=Math.ceil(matching.length/VERSION_PAGE_SIZE);
           currentVersionPage=Math.min(Math.max(1,currentVersionPage),Math.max(1,pageCount));
           const first=(currentVersionPage-1)*VERSION_PAGE_SIZE,last=first+VERSION_PAGE_SIZE;
@@ -313,6 +309,7 @@ async function openProject(project){
           emptyState.hidden=matching.length!==0;
           versionList.hidden=matching.length===0;
           pagination.hidden=pageCount<=1;
+          topPagination.hidden=pageCount<=1;
           if(pageCount>1){
             const pages=[];
             if(pageCount<=5){for(let page=1;page<=pageCount;page++)pages.push(page);}
@@ -324,12 +321,15 @@ async function openProject(project){
               if(end<pageCount-1)pages.push("…");
               pages.push(pageCount);
             }
-            pagination.innerHTML='<button type="button" class="version-page-arrow" data-page="'+(currentVersionPage-1)+'" aria-label="Previous page" '+(currentVersionPage===1?'disabled':"")+'>‹</button>'+pages.map(page=>page==="…"?'<span class="version-page-dots" aria-hidden="true">…</span>':'<button type="button" class="version-page-number" data-page="'+page+'" aria-label="Page '+page+'" aria-current="'+(page===currentVersionPage?'page':'false')+'">'+page+'</button>').join("")+'<button type="button" class="version-page-arrow" data-page="'+(currentVersionPage+1)+'" aria-label="Next page" '+(currentVersionPage===pageCount?'disabled':"")+'>›</button>';
-            pagination.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{
+            const paginationMarkup='<button type="button" class="version-page-arrow" data-page="'+(currentVersionPage-1)+'" aria-label="Previous page" '+(currentVersionPage===1?'disabled':"")+' >‹</button>'+pages.map(page=>page==="…"?'<span class="version-page-dots" aria-hidden="true">…</span>':'<button type="button" class="version-page-number" data-page="'+page+'" aria-label="Page '+page+'" aria-current="'+(page===currentVersionPage?'page':'false')+'">'+page+'</button>').join("")+'<button type="button" class="version-page-arrow" data-page="'+(currentVersionPage+1)+'" aria-label="Next page" '+(currentVersionPage===pageCount?'disabled':"")+' >›</button>';
+            pagination.innerHTML=paginationMarkup;
+            topPagination.innerHTML=paginationMarkup;
+            [pagination,topPagination].forEach(nav=>nav.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>{
+              if(button.disabled)return;
               currentVersionPage=Number(button.dataset.page);
               refreshVersionRows();
-            }));
-          }else pagination.innerHTML="";
+            })));
+          }else{pagination.innerHTML="";topPagination.innerHTML="";}
         }
         versionPanel.querySelectorAll("[data-version-filter]").forEach(filter=>{
           const trigger=filter.querySelector("[data-filter-trigger]"),menu=filter.querySelector(".version-filter-menu"),label=filter.querySelector("[data-filter-label]"),key=filter.dataset.versionFilter;
@@ -351,12 +351,6 @@ async function openProject(project){
             versionList.querySelectorAll(".version-entry").forEach(entry=>{entry.querySelector(".version-entry-details").hidden=true;entry.querySelector(".version-entry-toggle").setAttribute("aria-expanded","false");});
             refreshVersionRows();
           }));
-        });
-        searchBox.addEventListener("input",()=>{filterState.search=searchBox.value.trim().toLowerCase();currentVersionPage=1;refreshVersionRows();});
-        sortButton.addEventListener("click",()=>{
-          filterState.order=filterState.order==="newest"?"oldest":"newest";
-          sortButton.dataset.order=filterState.order;sortButton.querySelector("span").textContent=filterState.order==="newest"?"Newest first":"Oldest first";
-          currentVersionPage=1;refreshVersionRows();
         });
         versionList.querySelectorAll(".version-entry-toggle").forEach(toggle=>toggle.addEventListener("click",()=>{
           const details=toggle.nextElementSibling,open=details.hidden;
@@ -382,6 +376,7 @@ async function openProject(project){
 }
 function closeProject(updateURL=true){
   showcase.classList.remove("open");showcase.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(showcaseClose)showcaseClose.hidden=true;
+  if(typeof syncBackToTop==="function")syncBackToTop();
   if(updateURL&&location.hash.startsWith("#pack/"))history.replaceState(null,"",location.pathname+location.search+"#projects");
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
@@ -390,9 +385,9 @@ function openImage(index){
   galleryIndex=(index+gallery.length)%gallery.length;
   const item=gallery[galleryIndex];lightboxImage.src=item.url;lightboxImage.alt=item.title;
   caption.textContent=(galleryIndex+1)+" / "+gallery.length+" · "+item.title;
-  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
+  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");if(typeof syncBackToTop==="function")syncBackToTop();
 }
-function closeImage(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");lightboxImage.removeAttribute("src");}
+function closeImage(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");lightboxImage.removeAttribute("src");if(typeof syncBackToTop==="function")syncBackToTop();}
 function route(){
   const match=location.hash.match(/^#pack\/(.+)$/);if(!match)return;
   let target;try{target=decodeURIComponent(match[1]);}catch{return;}
@@ -442,6 +437,7 @@ function setDrawer(open){
   drawer.setAttribute("aria-hidden",String(!open));
   menuToggle.setAttribute("aria-expanded",String(open));
   document.body.classList.toggle("drawer-open",open);
+  if(typeof syncBackToTop==="function")syncBackToTop();
   if(open)drawerClose&&drawerClose.focus();else menuToggle.focus();
 }
 function closeDrawer(){setDrawer(false);}
@@ -488,10 +484,20 @@ function initBrandLogos(){
 }
 initBrandLogos();
 const backToTop=$("#back-to-top");
+const syncBackToTop=()=>{
+  if(!backToTop)return;
+  const projectScreen=showcase.classList.contains("open");
+  const scrollPosition=projectScreen?showcasePanel.scrollTop:window.scrollY;
+  backToTop.hidden=scrollPosition<320||document.body.classList.contains("drawer-open")||lightbox.classList.contains("open");
+};
 if(backToTop){
-  const syncBackToTop=()=>{backToTop.hidden=window.scrollY<420;};
   window.addEventListener("scroll",syncBackToTop,{passive:true});
+  showcasePanel.addEventListener("scroll",syncBackToTop,{passive:true});
   syncBackToTop();
-  backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  backToTop.addEventListener("click",()=>{
+    const target=showcase.classList.contains("open")?showcasePanel:null;
+    const behavior=window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+    if(target)target.scrollTo({top:0,behavior});else window.scrollTo({top:0,behavior});
+  });
 }
 Promise.allSettled([loadProfile(),loadProjects()]).then(route);
