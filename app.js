@@ -45,38 +45,7 @@ function projectTypes(project){
 function categoryLabel(type){
   return ({all:"all projects",mod:"mods",shader:"shaders",resourcepack:"resource packs",datapack:"data packs",modpack:"modpacks",plugin:"plugins"})[type]||"projects";
 }
-function versions(project){
-  const list=Array.isArray(project.game_versions)?project.game_versions:(Array.isArray(project.versions)?project.versions:[]);
-  return list.length?list.slice(0,4).join(", ")+(list.length>4?" +"+(list.length-4):""):"Versions not listed";
-}
-function resolution(project){
-  const categories=(project.categories||[]).concat(project.additional_categories||[]);
-  const found=categories.find(value=>/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value)));
-  return found?String(found).toUpperCase():"";
-}
-function setAvatars(url){
-  const fallback="/assets/images/gamemaster4x-logo.webp";
-  const source=safeURL(url)||fallback;
-  ["#header-avatar","#footer-avatar","#hero-avatar","#hero-art-avatar"].forEach(selector=>{
-    const img=$(selector);
-    if(!img)return;
-    img.onerror=()=>{
-      if(img.dataset.fallbackAttempted!=="true"){
-        img.dataset.fallbackAttempted="true";
-        img.src=fallback;
-      }else{
-        img.hidden=true;
-      }
-    };
-    img.src=source;
-  });
-}
-function renderProfileStats(){
-  const total=projects.reduce((sum,item)=>sum+(Number(item.downloads)||0),0);
-  const nodes={"#stat-projects":compact(projects.length),"#stat-downloads":compact(total),"#stat-followers":profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—","#stat-since":String(profile&&profile.created?new Date(profile.created).getFullYear():"—")};
-  Object.entries(nodes).forEach(([selector,value])=>{const node=$(selector);if(node)node.textContent=value;});
-}
-async function loadProfile(){
+function loadProfile(){
   try{
     profile=await fetchJSON(CONFIG.userApi,8000);
     setAvatars(safeURL(profile.avatar_url));
@@ -152,13 +121,15 @@ function renderProjects(){
 async function loadProjects(){
   statusLine.textContent="Connecting to Modrinth…";
   try{
-    const accountResults=await Promise.all(CONFIG.creatorAccounts.map(async account=>{
+    const accountResults=await Promise.allSettled(CONFIG.creatorAccounts.map(async account=>{
       const data=await fetchJSON("https://api.modrinth.com/v2/user/"+encodeURIComponent(account.id)+"/projects",8000);
       if(!Array.isArray(data))throw new Error("Unexpected Modrinth project response for "+account.id);
       return data.filter(project=>project&&project.title&&project.status==="approved").map(project=>Object.assign({},project,{creatorName:account.name,creatorURL:account.url,creatorId:account.id}));
     }));
+    const available=accountResults.filter(result=>result.status==="fulfilled").flatMap(result=>result.value);
+    if(!available.length)throw new Error("No creator profile project list could be loaded");
     const unique=new Map();
-    accountResults.flat().forEach(project=>{if(!unique.has(project.id))unique.set(project.id,project);});
+    available.forEach(project=>{if(!unique.has(project.id))unique.set(project.id,project);});
     projects=Array.from(unique.values());
     if(!projects.length)throw new Error("No published projects in creator profiles");
     renderProjects();
