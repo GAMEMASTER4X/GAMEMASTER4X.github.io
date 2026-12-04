@@ -86,5 +86,20 @@
 </section>
 <p class="profile-foot">© 2026 GAMEMASTER4X · Official creator profile</p>
 </main>
+<script>
+(function(){
+  const fallback="https://raw.githubusercontent.com/GAMEMASTER4X/GAMEMASTER4X.github.io/main/assets/images/gamemaster4x-logo.webp";
+  document.querySelectorAll(".profile-nav img,.profile-hero img").forEach(function(image){
+    image.addEventListener("error",function(){
+      if(image.dataset.fallbackAttempted!=="true"){
+        image.dataset.fallbackAttempted="true";
+        image.src=fallback;
+      }else{
+        image.hidden=true;
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
