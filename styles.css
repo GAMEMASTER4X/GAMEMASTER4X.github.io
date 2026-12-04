@@ -310,3 +310,22 @@
 .project-card{content-visibility:auto;contain-intrinsic-size:360px}
 .card-cover img{content-visibility:auto}
 @media(prefers-reduced-motion:reduce){.showcase-header-close{transition:none}}
+
+
+/* Shared 66px navigation standard: keep the universal home header visible above project details */
+.site-header{position:sticky;top:0;z-index:80;height:66px;width:100%;padding:0 max(18px,calc((100vw - 1180px)/2));background:var(--bg);backdrop-filter:none}
+.site-header .brand{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.1em}
+.site-header .menu-toggle{left:max(18px,calc((100vw - 1180px)/2));width:38px;height:38px;border-radius:10px;gap:5px}
+.site-header .menu-toggle span{width:17px}
+.showcase-header-close{right:max(18px,calc((100vw - 1180px)/2));width:38px;height:38px}
+.modal-open .site-header{position:sticky;top:0;z-index:80}
+.showcase-panel{top:66px}
+.project-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+@media(max-width:640px){
+ .site-header{height:66px;padding:0 16px}
+ .site-header .menu-toggle{left:16px;width:38px;height:38px}
+ .showcase-header-close{right:16px;width:38px;height:38px}
+ .showcase-panel{inset:66px 0 0}
+ .ambient{display:none}
+}
+@media(prefers-reduced-motion:reduce){.site-header .brand,.showcase-header-close{transition:none!important}}
