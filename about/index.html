@@ -133,6 +133,14 @@ body.drawer-open{overflow:hidden}
 }
 </style>
 </style>
+<style>
+.back-to-top[hidden]{display:none!important}
+.back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:120;width:42px;height:42px;display:grid;place-items:center;border:1px solid #34d39970;border-radius:13px;background:#0a1b12ef;color:#a7f3d0;font-size:21px;font-weight:800;box-shadow:0 8px 28px #0007,0 0 18px #10b98118;backdrop-filter:blur(12px);cursor:pointer;transition:opacity .18s,transform .18s,border-color .18s}
+.back-to-top:hover{border-color:#34d399;transform:translateY(-2px)}
+.back-to-top:active{transform:scale(.96)}
+@media(max-width:640px){.back-to-top{width:40px;height:40px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="profile-topbar shell">
@@ -183,7 +191,7 @@ body.drawer-open{overflow:hidden}
 </section>
 </main>
 <button class="back-to-top" id="profile-back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
-<footer class="footer shell"><span>© <span id="year">2026</span> GAMEMASTER4X · Official creator profile</span><span><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/">Back to main website ↑</a></span></footer>
+<footer class="footer shell"><span>© <span id="year">2026</span> GAMEMASTER4X · Official creator profile</span><span><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></span></footer>
 <script>
 (function(){
 "use strict";
