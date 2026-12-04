@@ -194,6 +194,8 @@ async function openProject(project){
     if(!project.body||!Array.isArray(project.gallery))project=Object.assign({},project,await fetchProject(project.id));
   }catch(error){console.warn("Could not refresh full Modrinth project details:",error);}
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
+  const projectType=String(project.project_type||(Array.isArray(project.all_project_types)?project.all_project_types[0]:"")||"").toLowerCase();
+  const showLoaderFilter=projectType==="mod"||projectType==="modpack";
   const projectURL=safeURL(project.project_url)||"https://modrinth.com/project/"+encodeURIComponent(projectSlug);
   gallery=(Array.isArray(project.gallery)?project.gallery:[]).map(item=>({url:safeURL(item.url),title:item.title||project.title})).filter(item=>item.url);
   const categories=(project.categories||[]).concat(project.additional_categories||[]);
@@ -262,7 +264,7 @@ async function openProject(project){
         const versionOptions='<div class="version-browser-intro"><div><p class="version-kicker">RELEASE LIBRARY</p><h3>Choose a version</h3><p>Find the right release for your Minecraft setup.</p></div><span class="version-total">'+fetchedVersions.length+' releases</span></div>'+
           '<div class="version-toolbar">'+
           filterDropdown("game","Minecraft version",[{value:"all",label:"All versions"}].concat(gameVersionList.map(v=>({value:v,label:v}))))+
-          filterDropdown("loader","Mod loader",[{value:"all",label:"All loaders"}].concat(loaderList.map(v=>({value:v,label:v}))))+
+          (showLoaderFilter?filterDropdown("loader","Mod loader",[{value:"all",label:"All loaders"}].concat(loaderList.map(v=>({value:v,label:v})))):"")+
           filterDropdown("type","Release channel",[{value:"all",label:"All channels"},{value:"release",label:"Release"},{value:"beta",label:"Beta"},{value:"alpha",label:"Alpha"}])+
           '<label class="version-search"><span aria-hidden="true">⌕</span><input type="search" id="version-search-input" placeholder="Search versions or files…" autocomplete="off" aria-label="Search versions or files"></label>'+
           '<button type="button" class="version-sort" id="version-sort" data-order="newest"><span>Newest first</span><span aria-hidden="true">↕</span></button></div>';
@@ -281,7 +283,7 @@ async function openProject(project){
           const searchText=[v.name,v.version_number,...files.map(file=>file.filename)].join(" ").toLowerCase();
           return '<article class="version-entry" data-version-index="'+index+'" data-version-date="'+escapeHTML(v.date_published||"")+'" data-supported-versions="'+escapeHTML(supported.join("|"))+'" data-supported-loaders="'+escapeHTML(versionLoaders.join("|"))+'" data-version-type="'+escapeHTML(v.version_type||"release")+'" data-version-search="'+escapeHTML(searchText)+'">'+
             '<button type="button" class="version-entry-toggle" aria-expanded="false"><span class="version-entry-name"><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><small>'+escapeHTML(v.version_number||"Version number unavailable")+' <span>·</span> '+date+'</small></span><span class="version-entry-badges"><span class="version-type '+escapeHTML(v.version_type||"release")+'">'+escapeHTML(v.version_type||"release")+'</span>'+(v.featured?'<span class="version-featured">Featured</span>':"")+'</span><span class="version-entry-chevron" aria-hidden="true">⌄</span></button>'+
-            '<div class="version-entry-details" hidden><div class="version-entry-tags">'+versionLoaders.map(loader=>'<span>'+escapeHTML(loader)+'</span>').join("")+supported.slice(0,8).map(game=>'<span>'+escapeHTML(game)+'</span>').join("")+(supported.length>8?'<span>+'+(supported.length-8)+' more</span>':"")+'</div><div class="version-files-heading"><strong>Files</strong><span>'+files.length+' '+(files.length===1?"file":"files")+'</span></div>'+(fileRows||'<p class="muted">No downloadable files listed for this release.</p>')+fileMoreButton+(String(v.changelog||"").trim()?'<details class="version-changelog"><summary>View changelog</summary><div class="description">'+markdown(v.changelog)+'</div></details>':"")+'</div></article>';
+            '<div class="version-entry-details" hidden><div class="version-entry-tags">'+(showLoaderFilter?versionLoaders.map(loader=>'<span>'+escapeHTML(loader)+'</span>').join(""):"")+supported.slice(0,8).map(game=>'<span>'+escapeHTML(game)+'</span>').join("")+(supported.length>8?'<span>+'+(supported.length-8)+' more</span>':"")+'</div><div class="version-files-heading"><strong>Files</strong><span>'+files.length+' '+(files.length===1?"file":"files")+'</span></div>'+(fileRows||'<p class="muted">No downloadable files listed for this release.</p>')+fileMoreButton+(String(v.changelog||"").trim()?'<details class="version-changelog"><summary>View changelog</summary><div class="description">'+markdown(v.changelog)+'</div></details>':"")+'</div></article>';
         }).join("");
         versionPanel.innerHTML=versionOptions+'<div class="version-results-head"><p class="version-filter-status" id="version-filter-status">Showing all '+fetchedVersions.length+' releases</p><span class="version-results-hint">Select a release to view its files</span></div><div class="version-list" id="version-list">'+versionCards+'</div><nav class="version-pagination" id="version-pagination" aria-label="Version pages" hidden></nav><p class="version-empty-state" id="version-empty-state" hidden>No versions match these filters. Try changing your search or filters.</p>';
         const versionList=versionPanel.querySelector("#version-list"),pagination=versionPanel.querySelector("#version-pagination"),status=versionPanel.querySelector("#version-filter-status"),emptyState=versionPanel.querySelector("#version-empty-state"),searchBox=versionPanel.querySelector("#version-search-input"),sortButton=versionPanel.querySelector("#version-sort");
@@ -485,4 +487,11 @@ function initBrandLogos(){
   });
 }
 initBrandLogos();
+const backToTop=$("#back-to-top");
+if(backToTop){
+  const syncBackToTop=()=>{backToTop.hidden=window.scrollY<420;};
+  window.addEventListener("scroll",syncBackToTop,{passive:true});
+  syncBackToTop();
+  backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+}
 Promise.allSettled([loadProfile(),loadProjects()]).then(route);
