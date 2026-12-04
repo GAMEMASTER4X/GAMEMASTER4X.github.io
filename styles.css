@@ -93,7 +93,7 @@
 .project-detail-head>img{width:64px;height:64px;object-fit:cover;border-radius:14px;flex:0 0 64px}
 .project-detail-head h2{font-size:21px;margin:0 0 4px}
 .project-detail-head p{font-size:12px;line-height:1.45;margin:0 0 7px;color:var(--muted)}
-.detail-stats{display:flex;gap:15px;font-size:11px;color:var(--muted)}
+.detail-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted)}
 .project-detail-tabs{display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--line);margin:14px -4px 18px;padding:0 4px}
 .project-detail-tabs button{white-space:nowrap;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:10px 12px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .project-detail-tabs button.active{color:var(--mint);border-bottom-color:var(--green)}
@@ -165,7 +165,11 @@
 .project-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .project-tag{font-size:10px;padding:4px 8px;border-radius:999px}
 .project-tag.tag-more{background:#ffffff12;color:var(--mint)}
-.card-metrics{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:12px}
+.card-metrics{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:9px;color:var(--muted)}
+.project-metric{display:inline-flex;align-items:center;gap:5px;min-width:0;color:var(--muted);font-size:11px;line-height:1;white-space:nowrap}
+.project-metric-icon{width:14px;height:14px;flex:0 0 14px;opacity:.82}
+.project-metric-value{color:var(--text);font-variant-numeric:tabular-nums;font-weight:650}
+.project-metric-label{color:var(--muted);font-size:10px}
 .empty-state{max-width:480px;margin:48px auto 30px;padding:28px;text-align:center;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#10251a,#09150e)}
 .empty-state[hidden]{display:none}
 .empty-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 13px;border:1px solid var(--line-strong);border-radius:13px;background:#10b98116;color:var(--mint);font-size:22px}
