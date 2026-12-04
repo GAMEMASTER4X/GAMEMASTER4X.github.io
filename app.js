@@ -15,6 +15,7 @@ const grid=$("#project-grid"),statusLine=$("#project-status"),searchInput=$("#pr
 const showcase=$("#showcase"),showcasePanel=$(".showcase-panel"),content=$("#showcase-content");
 const lightbox=$("#lightbox"),lightboxImage=$("#lightbox-image"),caption=$("#lightbox-caption");
 let projects=[],gallery=[],galleryIndex=0,lastFocus=null,activeFilter="all",profile=null;
+const categoryNames={all:"All projects",resourcepack:"Resource Packs",shader:"Shaders",mod:"Mods",modpack:"Modpacks",datapack:"Data Packs",plugin:"Plugins",font:"Fonts & Glyphs"};
 $("#year").textContent=String(new Date().getFullYear());
 
 function escapeHTML(value){
@@ -39,8 +40,8 @@ function isFeatured(project){return CONFIG.featured.includes(project.id);}
 function projectType(project){
   const type=String(project.project_type||"").toLowerCase();
   const categories=(project.categories||[]).concat(project.additional_categories||[]).map(value=>String(value).toLowerCase());
-  if(categories.includes("fonts")||/font|glyph|typeface/.test(String(project.title||"")+" "+String(project.description||"")))return "font";
-  return type==="resourcepack"?"resource":"other";
+  if(categories.includes("fonts")||categories.includes("font")||/font|glyph|typeface/.test(String(project.title||"")+" "+String(project.description||"")))return "font";
+  return ["resourcepack","shader","mod","modpack","datapack","plugin"].includes(type)?type:"other";
 }
 function versions(project){
   const list=Array.isArray(project.game_versions)?project.game_versions:(Array.isArray(project.versions)?project.versions:[]);
@@ -70,11 +71,10 @@ function setAvatars(url){
 }
 function renderProfileStats(){
   const total=projects.reduce((sum,item)=>sum+(Number(item.downloads)||0),0);
-  $("#stat-projects").textContent=compact(projects.length);
-  $("#stat-downloads").textContent=compact(total);
-  $("#stat-followers").textContent=profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—";
-  const since=profile&&profile.created?new Date(profile.created).getFullYear():"—";
-  $("#stat-since").textContent=String(since);
+  const values={"#stat-projects":compact(projects.length),"#stat-downloads":compact(total),
+    "#stat-followers":profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—",
+    "#stat-since":String(profile&&profile.created?new Date(profile.created).getFullYear():"—")};
+  Object.entries(values).forEach(([selector,value])=>{const node=$(selector);if(node)node.textContent=value;});
 }
 async function loadProfile(){
   try{
@@ -130,7 +130,18 @@ function renderProjects(){
   });
   const sorted=sortProjects(filtered);
   grid.innerHTML=sorted.map(card).join("");
-  $("#empty-state").hidden=sorted.length!==0;
+  const empty=$("#empty-state");
+  if(empty){
+    empty.hidden=sorted.length!==0;
+    const title=empty.querySelector("h2"),message=empty.querySelector("p");
+    if(title&&message){
+      const category=categoryNames[activeFilter]||"these results";
+      title.textContent=query?"No projects found for that search.":category+" is still in the workshop.";
+      message.textContent=query?"Try another keyword or choose a different category.":"No public projects here just yet. New creations will appear automatically when they’re published on Modrinth.";
+    }else empty.textContent="No projects match that search. Try another keyword or filter.";
+  }
+  const count=$("#project-count");if(count)count.textContent=sorted.length+" "+(sorted.length===1?"project":"projects");
+  const active=$("#active-category");if(active)active.textContent=categoryNames[activeFilter]||"Other projects";
   renderProfileStats();
 }
 async function loadProjects(){
@@ -249,16 +260,49 @@ grid.addEventListener("keydown",event=>{
 });
 searchInput.addEventListener("input",renderProjects);
 sortSelect.addEventListener("change",renderProjects);
-$$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
-  activeFilter=button.dataset.filter;
-  $$("[data-filter]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+function setCategory(category){
+  activeFilter=categoryNames[category]?category:"all";
+  $("[data-menu-filter]").forEach(button=>{
+    const active=button.dataset.menuFilter===activeFilter;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
   renderProjects();
+}
+$("[data-menu-filter]").forEach(button=>button.addEventListener("click",()=>{
+  setCategory(button.dataset.menuFilter);
+  closeMenu();
+  $("#projects").scrollIntoView({behavior:"smooth",block:"start"});
 }));
+const menu=$("#site-menu"),menuToggle=$("#menu-toggle"),menuBackdrop=$("#menu-backdrop");
+function openMenu(){
+  if(!menu)return;
+  menu.classList.add("open");menu.setAttribute("aria-hidden","false");
+  menuToggle.setAttribute("aria-expanded","true");menuToggle.setAttribute("aria-label","Close navigation menu");
+  menuBackdrop.hidden=false;document.body.classList.add("menu-open");
+  $("#menu-search")?.focus();
+}
+function closeMenu(){
+  if(!menu)return;
+  menu.classList.remove("open");menu.setAttribute("aria-hidden","true");
+  menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation menu");
+  menuBackdrop.hidden=true;document.body.classList.remove("menu-open");
+}
+menuToggle?.addEventListener("click",()=>menu.classList.contains("open")?closeMenu():openMenu());
+$("#menu-close")?.addEventListener("click",closeMenu);
+menuBackdrop?.addEventListener("click",closeMenu);
+$("#menu-search")?.addEventListener("input",event=>{
+  searchInput.value=event.target.value;
+  renderProjects();
+});
+$("#show-all-projects")?.addEventListener("click",()=>{searchInput.value="";$("#menu-search").value="";setCategory("all");});
+
 $("#project-search").addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
 document.addEventListener("keydown",event=>{
   if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();searchInput.focus();}
   if(event.key==="Escape"){
-    if(lightbox.classList.contains("open"))closeImage();
+    if(menu&&menu.classList.contains("open"))closeMenu();
+    else if(lightbox.classList.contains("open"))closeImage();
     else if(showcase.classList.contains("open"))closeProject();
   }
   if(lightbox.classList.contains("open")&&event.key==="ArrowRight")openImage(galleryIndex+1);
@@ -291,4 +335,5 @@ function initBrandLogos(){
   });
 }
 initBrandLogos();
-Promise.allSettled([loadProfile(),loadProjects()]).then(route);
+const year=$("#year");if(year)year.textContent=String(new Date().getFullYear());
+Promise.allSettled([loadProjects()]).then(route);
