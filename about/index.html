@@ -93,7 +93,7 @@ body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var
 
 <style>
 .profile-topbar{height:66px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--line)}
-.profile-topbar-title{font-weight:850;letter-spacing:.13em;font-size:13px;color:var(--text)}
+.profile-topbar-title{font-weight:800;letter-spacing:.1em;font-size:12px;color:var(--text);text-decoration:none}
 .profile-topbar-title span{color:var(--bright)}
 .profile-menu-toggle{left:0;position:absolute;background:#0b1d13}
 .profile-home-close{position:absolute;right:0;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:11px;color:var(--mint);font-size:25px;line-height:1;text-decoration:none}
@@ -126,7 +126,7 @@ body.drawer-open{overflow:hidden}
 <body>
 <header class="profile-topbar shell">
 <button class="profile-menu-toggle menu-toggle" id="profile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="profile-category-drawer" aria-expanded="false"><span></span><span></span><span></span></button>
-<span class="profile-topbar-title">GAMEMASTER<span>4X</span></span>
+<a class="profile-topbar-title" href="/" aria-label="Go to website home">GAMEMASTER<span>4X</span></a>
 <a class="profile-home-close" href="/" aria-label="Close personal page and return home">×</a>
 </header>
 <div class="drawer-backdrop" id="profile-drawer-backdrop"></div>
