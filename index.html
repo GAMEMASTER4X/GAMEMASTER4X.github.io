@@ -23,6 +23,8 @@
 <link rel="preconnect" href="https://api.modrinth.com">
 <link rel="preconnect" href="https://cdn.modrinth.com" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script>
 <script src="app.js" defer></script>
 <title>GAMEMASTER4X — Minecraft Developer & Resource Pack Creator</title>
 </head>
@@ -30,14 +32,15 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
 <header class="site-header">
-  <a class="brand" href="/about/" aria-label="About GAMEMASTER4X">
+  <a class="brand" href="/" aria-label="GAMEMASTER4X home">
     <img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="36" height="36" decoding="async">
     <span>GAMEMASTER<span class="accent">4X</span></span>
   </a>
   <nav class="desktop-nav" aria-label="Main navigation">
     <a href="#projects">Projects</a><a href="#about">About</a><a href="#links">Find me</a>
   </nav>
-  <a class="nav-cta" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Modrinth profile <span aria-hidden="true">↗</span></a>
+  <a class="profile-link" href="/about/" aria-label="Open creator personal page" title="Personal page"><img id="header-avatar" src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"></a>
+  <a class="nav-cta" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/032016" alt="" width="14" height="14"> Modrinth <span aria-hidden="true">↗</span></a>
 </header>
 <main id="main">
   <section class="hero wrap" id="home">
@@ -50,8 +53,8 @@
         <a class="button ghost" href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <div class="creator-row">
-        <img id="hero-avatar" alt="Creator avatar" width="54" height="54">
-        <div class="creator-meta"><strong id="profile-name">GAMEMASTER4X</strong><span id="profile-handle">@2as4YvSu · Modrinth creator</span><a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">VIEW CREATOR PROFILE ↗</a></div>
+        <a class="creator-avatar-link" href="/about/" aria-label="Open creator personal page"><img id="hero-avatar" alt="Creator avatar" width="54" height="54"></a>
+        <div class="creator-meta"><strong id="profile-name">GAMEMASTER4X</strong><span id="profile-handle">@2as4YvSu · Modrinth creator</span><a href="/about/">VIEW PERSONAL PAGE ↗</a></div>
         <span class="creator-status"><i></i> Creating</span>
       </div>
     </div>
@@ -111,8 +114,8 @@
   </section>
 </main>
 <footer class="footer wrap">
-  <a class="brand" href="/about/"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="36" height="36" decoding="async"><span>GAMEMASTER<span class="accent">4X</span></span></a>
-  <p id="footer-profile-line">Independent Minecraft creator.</p><span>© <span id="year">2026</span> GAMEMASTER4X</span>
+  <a class="brand" href="/"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" data-brand-logo alt="GAMEMASTER4X logo" width="36" height="36" decoding="async"><span>GAMEMASTER<span class="accent">4X</span></span></a>
+  <p id="footer-profile-line">Independent Minecraft creator.</p><span><a href="/privacy/">Privacy Policy</a> · © <span id="year">2026</span> GAMEMASTER4X</span>
 </footer>
 <section class="showcase" id="showcase" aria-hidden="true" aria-label="Project details">
   <button class="backdrop" type="button" data-close aria-label="Close project details"></button>

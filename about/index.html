@@ -49,6 +49,28 @@ body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var
 .project:hover{transform:translateY(-2px)}
 .project-cover img{transition:none}
 @media(prefers-reduced-motion:reduce){.logo-frame,.orbit{animation:none!important}}
+
+/* Lightweight creator profile and compact cards */
+.orbit{animation:none;box-shadow:none}
+.logo-frame{animation:float 10s ease-in-out infinite;box-shadow:0 10px 26px #0005}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.project-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:13px}
+.project{cursor:pointer;border-radius:14px;transition:border-color .15s}
+.project:hover{transform:none;box-shadow:none}
+.project-cover{height:112px}
+.project-main{padding:13px}
+.project-icon{width:38px;height:38px;flex-basis:38px;border-radius:10px}
+.project-title strong{font-size:15px}
+.project-desc{font-size:11px;line-height:1.6;margin:9px 0}
+.tags{gap:5px;margin:8px 0}
+.tag{font-size:8px;padding:4px 7px}
+.details{display:none}
+.project-foot{margin-top:10px;padding-top:10px}
+.project-foot .project-link{padding:7px 9px;border:1px solid var(--line2);border-radius:8px;font-size:9px}
+.social-mark img{display:block}
+.footer{flex-wrap:wrap}
+@media(max-width:760px){.project-grid{grid-template-columns:1fr}.project-cover{height:125px}.logo-frame{animation-duration:12s}}
+@media(prefers-reduced-motion:reduce){.logo-frame{animation:none!important}}
 </style>
 </head>
 <body>
@@ -61,7 +83,7 @@ body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var
 <div><div class="eyebrow"><span class="dot"></span> OFFICIAL CREATOR PROFILE</div>
 <h1>Making Minecraft feel <span class="gradient">different.</span></h1>
 <p class="lead">I'm GAMEMASTER4X — an independent Minecraft creator focused on resource packs, typography, interface design, and visual details. This is the home for my published projects and ongoing creative work.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore all projects ↘</a><a class="btn secondary" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Modrinth profile ↗</a></div></div>
+<div class="actions"><a class="btn primary" href="#projects">Explore all projects ↘</a><a class="btn secondary" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/a7f3d0" alt="" width="16" height="16"> View on Modrinth ↗</a></div></div>
 <div class="logo-stage"><div class="orbit" aria-hidden="true"></div><div class="logo-frame"><img src="/assets/images/gamemaster4x-logo.webp" alt="Official GAMEMASTER4X logo" width="170" height="170" fetchpriority="high"></div><div class="logo-tag">INDEPENDENT CREATOR<small>Building for Minecraft</small></div></div>
 </section>
 <section class="stats" aria-label="Creator statistics">
@@ -79,10 +101,10 @@ body{background:radial-gradient(ellipse at 76% 5%,#0d4b301c,transparent 34%),var
 </section>
 <section class="section" id="links">
 <div class="section-head"><div><div class="kicker">FIND MY WORK / 03</div><h2>Across the web.</h2></div><p class="section-intro">Official places to explore releases, source code, and creator updates.</p></div>
-<div class="links"><a class="social" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><span class="social-mark">M</span><span><b>Modrinth</b><small>Projects & releases ↗</small></span></a><a class="social" href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer"><span class="social-mark">GH</span><span><b>GitHub</b><small>Code & development ↗</small></span></a></div>
+<div class="links"><a class="social" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><span class="social-mark"><img src="https://cdn.simpleicons.org/modrinth/a7f3d0" alt="" width="20" height="20"></span><span><b>Modrinth</b><small>Projects & releases ↗</small></span></a><a class="social" href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer"><span class="social-mark"><img src="https://cdn.simpleicons.org/github/a7f3d0" alt="" width="20" height="20"></span><span><b>GitHub</b><small>Code & development ↗</small></span></a></div>
 </section>
 </main>
-<footer class="footer shell"><span>© <span id="year">2026</span> GAMEMASTER4X · Official creator profile</span><a href="/">Back to main website ↑</a></footer>
+<footer class="footer shell"><span>© <span id="year">2026</span> GAMEMASTER4X · Official creator profile</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/">Back to main website ↑</a></span></footer>
 <script>
 (function(){
 "use strict";
@@ -109,23 +131,29 @@ function resolution(p){
  return m?m[1]+"x":"Not specified on Modrinth";
 }
 function renderCard(p){
- var icon=safeURL(p.icon_url),cover=safeURL(p.featured_gallery)||(Array.isArray(p.gallery)&&p.gallery.length?safeURL(p.gallery.find(function(item){return item.featured;})?.url||p.gallery[0].url):"");
- var versions=(p.game_versions||p.versions||[]).filter(Boolean);
- var mc=versions.length?versions.slice(0,5).join(", ")+(versions.length>5?" +"+(versions.length-5):""):"Not listed";
- var loaders=(p.loaders||[]).length?p.loaders.join(", "):"Not listed";
- var license=p.license&&typeof p.license==="object"?(p.license.name||p.license.id):p.license_id||"Not listed";
- var latestDate=p.updated||p.published;
- var tags=(p.categories||[]).concat(p.additional_categories||[]).slice(0,5).map(function(t){return '<span class="tag">'+esc(t.replace(/-/g," "))+'</span>';}).join("");
- var resolutionTag=(p.categories||[]).concat(p.additional_categories||[]).find(function(t){return /^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(t);});
- if(resolutionTag)tags+='<span class="tag">'+esc(resolutionTag.toUpperCase())+'</span>';
+ var icon=safeURL(p.icon_url),cover=safeURL(p.featured_gallery)||(Array.isArray(p.gallery)&&p.gallery.length?safeURL((p.gallery.find(function(item){return item.featured;})||p.gallery[0]).url):"");
+ var tags=(p.categories||[]).concat(p.additional_categories||[]).filter(function(t){return !/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(t);}).slice(0,3)
+  .map(function(t){return '<span class="tag">'+esc(t.replace(/-/g," "))+'</span>';}).join("");
  var projectURL="https://modrinth.com/project/"+encodeURIComponent(p.slug||p.id);
- return '<article class="project">'+(cover?'<div class="project-cover"><img src="'+esc(cover)+'" alt="'+esc(p.title)+' preview" loading="lazy" decoding="async"></div>':'')+
- '<div class="project-main"><div class="project-title">'+(icon?'<img class="project-icon" src="'+esc(icon)+'" alt="" width="46" height="46" loading="lazy" decoding="async">':'<div class="project-icon" aria-hidden="true"></div>')+
+ var localURL="/#pack/"+encodeURIComponent(p.slug||p.id);
+ return '<article class="project" data-project-url="'+esc(localURL)+'" tabindex="0" role="group" aria-label="Open details for '+esc(p.title)+'">'+
+ (cover?'<div class="project-cover"><img src="'+esc(cover)+'" alt="'+esc(p.title)+' preview" loading="lazy" decoding="async"></div>':'')+
+ '<div class="project-main"><div class="project-title">'+(icon?'<img class="project-icon" src="'+esc(icon)+'" alt="" width="38" height="38" loading="lazy" decoding="async">':'<div class="project-icon" aria-hidden="true"></div>')+
  '<div><strong>'+esc(p.title)+'</strong><small>'+esc(projectType(p))+' · '+compact(p.downloads)+' downloads</small></div></div>'+
  '<p class="project-desc">'+esc(p.description||"A Minecraft project by GAMEMASTER4X.")+'</p><div class="tags">'+tags+'</div>'+
- '<div class="details"><div class="detail"><span>Minecraft versions</span><b>'+esc(mc)+'</b></div><div class="detail"><span>Platform / loader</span><b>'+esc(loaders)+'</b></div><div class="detail"><span>License</span><b>'+esc(license)+'</b></div><div class="detail"><span>Last updated</span><b>'+esc(niceDate(latestDate))+'</b></div></div>'+
- '<div class="project-foot"><span>'+compact(p.followers)+' followers</span><a class="project-link" href="'+esc(projectURL)+'" target="_blank" rel="noopener noreferrer">View on Modrinth ↗</a></div></div></article>';
+ '<div class="project-foot"><span>Open full details ↗</span><a class="project-link" href="'+esc(projectURL)+'" target="_blank" rel="noopener noreferrer">View on Modrinth ↗</a></div></div></article>';
 }
+grid.addEventListener("click",function(event){
+ var card=event.target.closest("[data-project-url]");
+ if(!card||event.target.closest("a"))return;
+ window.location.href=card.getAttribute("data-project-url");
+});
+grid.addEventListener("keydown",function(event){
+ if(event.key!=="Enter"&&event.key!==" ")return;
+ var card=event.target.closest("[data-project-url]");
+ if(!card||event.target.closest("a"))return;
+ event.preventDefault();window.location.href=card.getAttribute("data-project-url");
+});
 function load(){
  grid.innerHTML='<div class="loading">Syncing published projects from Modrinth…</div>';
  fetchJSON(API+"/user/"+encodeURIComponent(USER)+"/projects").then(function(list){
