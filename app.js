@@ -1,57 +1,226 @@
 "use strict";
-var CONFIG={api:"https://api.modrinth.com/v2/user/2as4YvSu/projects",userApi:"https://api.modrinth.com/v2/user/2as4YvSu",profile:"https://modrinth.com/user/2as4YvSu",curseForgeLinks:{"PwSV3D5g":"https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus","HWDW2iA3":"https://www.curseforge.com/minecraft/texture-packs/inter-glyphs"},featured:{"PwSV3D5g":true,"HWDW2iA3":true,"2JnxvcRy":true,"QXnuWOoc":true}};
-var grid=document.querySelector("#project-grid"),statusLine=document.querySelector("#project-status"),showcase=document.querySelector("#showcase"),content=document.querySelector("#showcase-content"),lightbox=document.querySelector("#lightbox"),lightboxImage=document.querySelector("#lightbox-image"),caption=document.querySelector("#lightbox-caption");
-var projects=[],gallery=[],galleryIndex=0,lastFocus=null;
-document.querySelector("#year").textContent=String(new Date().getFullYear());
-document.querySelectorAll(".brand-avatar").forEach(function(img){img.addEventListener("load",function(){img.previousElementSibling.style.display="none";});img.addEventListener("error",function(){if(!img.dataset.pngFallback){img.dataset.pngFallback="1";img.src="assets/profile-logo.png";}else{img.style.display="none";}});});
-function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function safeURL(v){try{var u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch(e){return""}}
-function compact(v){return new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(Number(v)||0)}
-function slug(p){return p.slug||String(p.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function versions(p){var v=Array.isArray(p.versions)?p.versions:[];return v.length?v.slice(0,3).join(", ")+(v.length>3?" +"+(v.length-3)+" more":""):"Versions not listed"}
-function card(p){var s=slug(p),icon=safeURL(p.icon_url),featured=CONFIG.featured[p.id]||CONFIG.featured[s],html='<article class="project-card" data-slug="'+esc(s)+'" tabindex="0" role="button" aria-label="View '+esc(p.title)+'"><div class="card-label">'+(featured?"FEATURED PROJECT":"MODRINTH PROJECT")+'</div>';html+=icon?'<img class="live-icon" src="'+esc(icon)+'" alt="" loading="lazy" decoding="async">':'<div class="project-icon">'+esc((p.title||"MC").slice(0,3).toUpperCase())+'</div>';html+='<h3>'+esc(p.title)+'</h3><p>'+esc(p.description||"A Minecraft project by GAMEMASTER4X.")+'</p><div class="stats"><span>↓ '+compact(p.downloads)+' downloads</span><span>◈ '+esc(versions(p))+'</span></div><span class="card-foot">Open project showcase ↗</span></article>';return html}
-function render(){var sorted=projects.slice().sort(function(a,b){return ((CONFIG.featured[b.id]||CONFIG.featured[slug(b)])?1:0)-((CONFIG.featured[a.id]||CONFIG.featured[slug(a)])?1:0)||(Number(b.downloads)||0)-(Number(a.downloads)||0)});grid.innerHTML=sorted.map(card).join("")}
+const CONFIG={
+  api:"https://api.modrinth.com/v2/user/2as4YvSu/projects",
+  userApi:"https://api.modrinth.com/v2/user/2as4YvSu",
+  profile:"https://modrinth.com/user/2as4YvSu",
+  curseForgeLinks:{
+    "PwSV3D5g":"https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus",
+    "HWDW2iA3":"https://www.curseforge.com/minecraft/texture-packs/inter-glyphs"
+  },
+  featured:["PwSV3D5g","HWDW2iA3","2JnxvcRy","QXnuWOoc"]
+};
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
+const grid=$("#project-grid"),statusLine=$("#project-status"),searchInput=$("#project-search"),sortSelect=$("#project-sort");
+const showcase=$("#showcase"),showcasePanel=$(".showcase-panel"),content=$("#showcase-content");
+const lightbox=$("#lightbox"),lightboxImage=$("#lightbox-image"),caption=$("#lightbox-caption");
+let projects=[],gallery=[],galleryIndex=0,lastFocus=null,activeFilter="all",profile=null;
+$("#year").textContent=String(new Date().getFullYear());
 
-var profile=null;
-function setBrandAvatar(url){["#header-avatar","#footer-avatar","#hero-avatar","#hero-art-avatar"].forEach(function(sel){var img=document.querySelector(sel);if(img&&url){img.removeAttribute("crossorigin");img.src=url;}})}
-function applyLogoPalette(url){
- var img=new Image();img.crossOrigin="anonymous";
- img.onload=function(){try{var c=document.createElement("canvas"),ctx=c.getContext("2d",{willReadFrequently:true});c.width=48;c.height=48;ctx.drawImage(img,0,0,48,48);var d=ctx.getImageData(0,0,48,48).data,r=0,g=0,b=0,n=0;for(var i=0;i<d.length;i+=16){if(d[i+3]<180)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return;r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);document.documentElement.style.setProperty("--logo-accent","rgb("+r+","+g+","+b+")");document.documentElement.style.setProperty("--logo-accent-soft","rgba("+r+","+g+","+b+",.19)");document.documentElement.style.setProperty("--logo-accent-border","rgba("+r+","+g+","+b+",.42)");document.documentElement.style.setProperty("--logo-gradient","linear-gradient(110deg,#f1f5f2 5%,rgb("+r+","+g+","+b+") 65%,#f28a5f 100%)");}catch(e){console.info("Logo palette extraction unavailable; using hybrid palette.")}};
- img.onerror=function(){console.info("Logo palette extraction unavailable; using hybrid palette.")};img.src=url;
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-async function loadProfile(){try{var r=await fetch(CONFIG.userApi,{headers:{Accept:"application/json"},cache:"no-store"});if(!r.ok)throw Error("Modrinth profile HTTP "+r.status);profile=await r.json();var avatar=safeURL(profile.avatar_url);if(avatar){setBrandAvatar(avatar);applyLogoPalette(avatar)}var name=profile.name||profile.username||"GAMEMASTER4X",bio=profile.bio||"Minecraft creator focused on resource packs, interface design and visual experiences.";var n=document.querySelector("#profile-name"),h=document.querySelector("#profile-handle"),b=document.querySelector("#profile-bio"),f=document.querySelector("#footer-profile-line"),created=document.querySelector("#profile-created");if(n)n.textContent=name;if(h)h.textContent="@"+(profile.username||"2as4YvSu");if(created&&profile.created){var date=new Date(profile.created);created.textContent="On Modrinth since "+date.getFullYear()}if(b)b.textContent=bio;if(f)f.textContent=name+" · Modrinth creator";}catch(e){console.warn("Modrinth profile loading failed:",e);var b=document.querySelector("#profile-bio");if(b)b.textContent="Minecraft resource packs, interface design and creative experiments.";}}
+function safeURL(value){
+  try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"?url.href:"";}
+  catch{return "";}
+}
+function compact(value){return new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(Number(value)||0);}
+function slug(project){return project.slug||String(project.title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function isFeatured(project){return CONFIG.featured.includes(project.id);}
+function projectType(project){
+  const type=String(project.project_type||"").toLowerCase();
+  const tags=(project.categories||[]).join(" ").toLowerCase()+" "+(project.title||"").toLowerCase();
+  return type==="mod"||type==="plugin"||type==="datapack"||/font|glyph|typeface/.test(tags)?"font":"resource";
+}
+function versions(project){
+  const list=Array.isArray(project.game_versions)?project.game_versions:(Array.isArray(project.versions)?project.versions:[]);
+  return list.length?list.slice(0,3).join(", ")+(list.length>3?" +"+(list.length-3):""):"Versions not listed";
+}
+function setAvatars(url){
+  if(!url)return;
+  ["#header-avatar","#footer-avatar","#hero-avatar","#hero-art-avatar"].forEach(selector=>{
+    const img=$(selector);if(img)img.src=url;
+  });
+}
+function renderProfileStats(){
+  const total=projects.reduce((sum,item)=>sum+(Number(item.downloads)||0),0);
+  $("#stat-projects").textContent=compact(projects.length);
+  $("#stat-downloads").textContent=compact(total);
+  $("#stat-followers").textContent=profile&&Number.isFinite(Number(profile.followers))?compact(profile.followers):"—";
+  const since=profile&&profile.created?new Date(profile.created).getFullYear():"—";
+  $("#stat-since").textContent=String(since);
+}
+async function loadProfile(){
+  try{
+    const response=await fetch(CONFIG.userApi,{headers:{Accept:"application/json"},cache:"no-store"});
+    if(!response.ok)throw new Error("Modrinth profile HTTP "+response.status);
+    profile=await response.json();
+    setAvatars(safeURL(profile.avatar_url));
+    const name=profile.name||profile.username||"GAMEMASTER4X";
+    $("#profile-name").textContent=name;
+    $("#profile-handle").textContent="@"+(profile.username||"2as4YvSu")+" · Modrinth creator";
+    $("#profile-bio").textContent=profile.bio||"Minecraft creator focused on resource packs, interface design and visual experiences.";
+    $("#footer-profile-line").textContent=name+" · Independent Minecraft creator";
+  }catch(error){
+    console.warn("Modrinth profile loading failed:",error);
+    $("#profile-bio").textContent="Minecraft resource packs, interface design and creative experiments.";
+  }
+  renderProfileStats();
+}
+async function fetchProject(id){
+  const response=await fetch("https://api.modrinth.com/v2/project/"+encodeURIComponent(id),{headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("Modrinth project "+id+" HTTP "+response.status);
+  return response.json();
+}
+function sortProjects(list){
+  const mode=sortSelect.value;
+  return list.sort((a,b)=>{
+    if(mode==="downloads")return (Number(b.downloads)||0)-(Number(a.downloads)||0);
+    if(mode==="newest")return new Date(b.updated||b.published||0)-new Date(a.updated||a.published||0);
+    if(mode==="alphabetical")return String(a.title).localeCompare(String(b.title));
+    return Number(isFeatured(b))-Number(isFeatured(a))||(Number(b.downloads)||0)-(Number(a.downloads)||0);
+  });
+}
+function card(project){
+  const projectSlug=slug(project),icon=safeURL(project.icon_url);
+  const cover=Array.isArray(project.gallery)&&project.gallery.length?safeURL(project.gallery[0].url):"";
+  const type=projectType(project)==="font"?"FONT RESOURCE":"RESOURCE PACK";
+  const image=cover||icon;
+  return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" tabindex="0" role="button" aria-label="View '+escapeHTML(project.title)+'">'+
+    '<div class="card-cover'+(image?'':' no-image')+'">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'+
+    '<div class="card-topline"><span class="card-type">'+type+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
+    '<h3>'+escapeHTML(project.title)+'</h3>'+
+    '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
+    '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
+    '<span class="card-foot">Explore project <span aria-hidden="true">↗</span></span></article>';
+}
+function renderProjects(){
+  const query=searchInput.value.trim().toLowerCase();
+  const filtered=projects.filter(project=>{
+    const matchesText=!query||[project.title,project.description,project.body].some(value=>String(value||"").toLowerCase().includes(query));
+    const matchesType=activeFilter==="all"||projectType(project)===activeFilter;
+    return matchesText&&matchesType;
+  });
+  const sorted=sortProjects(filtered);
+  grid.innerHTML=sorted.map(card).join("");
+  $("#empty-state").hidden=sorted.length!==0;
+  renderProfileStats();
+}
+async function loadProjects(){
+  statusLine.textContent="Connecting to Modrinth…";
+  try{
+    const response=await fetch(CONFIG.api,{headers:{Accept:"application/json"},cache:"no-store"});
+    if(!response.ok)throw new Error("Modrinth HTTP "+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data))throw new Error("Unexpected Modrinth response");
+    projects=data.filter(project=>project&&project.title&&project.status==="approved");
+    if(!projects.length)throw new Error("No published projects in profile response");
+    renderProjects();
+    statusLine.textContent="Live Modrinth data · "+projects.length+" published projects · refreshed on page load";
+  }catch(error){
+    console.warn("Modrinth project list failed; trying known published projects:",error);
+    const results=await Promise.allSettled(CONFIG.featured.map(fetchProject));
+    projects=results.filter(result=>result.status==="fulfilled"&&result.value&&result.value.status==="approved").map(result=>result.value);
+    if(projects.length){
+      renderProjects();
+      statusLine.textContent="Live project details · "+projects.length+" projects · profile list temporarily unavailable";
+    }else{
+      grid.innerHTML="";
+      statusLine.textContent="Modrinth is temporarily unavailable. Please refresh to try again.";
+      $("#empty-state").hidden=false;
+      $("#empty-state").textContent="Projects could not be loaded right now. Open the Modrinth profile to view published projects.";
+    }
+  }
+}
+function markdown(source){
+  let html=escapeHTML(source);
+  html=html.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)/g,(match,alt,url,title)=>{
+    const src=safeURL(url);if(!src)return escapeHTML(alt);
+    return '<figure class="description-media"><img src="'+escapeHTML(src)+'" alt="'+escapeHTML(alt)+'"'+(title?' title="'+escapeHTML(title)+'"':"")+' loading="lazy" decoding="async"></figure>';
+  });
+  html=html.replace(/^### (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h2>$1</h2>");
+  html=html.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  html=html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(match,label,url)=>{
+    const href=safeURL(url);return href?'<a href="'+escapeHTML(href)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label;
+  });
+  html=html.replace(/^\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>.*<\/li>\s*)+/gs,match=>"<ul>"+match+"</ul>");
+  html=html.replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");
+  return "<p>"+html+"</p>";
+}
+async function openProject(project){
+  if(!project)return;
+  lastFocus=document.activeElement;
+  const source=project;
+  try{
+    if(!project.body||!Array.isArray(project.gallery))project=Object.assign({},project,await fetchProject(project.id));
+  }catch(error){console.warn("Could not refresh full Modrinth project details:",error);}
+  const projectSlug=slug(project),icon=safeURL(project.icon_url);
+  const projectURL=safeURL(project.project_url)||"https://modrinth.com/project/"+encodeURIComponent(projectSlug);
+  gallery=(Array.isArray(project.gallery)?project.gallery:[]).map(item=>({url:safeURL(item.url),title:item.title||project.title})).filter(item=>item.url);
+  const galleryHTML=gallery.length?'<h3>Screenshot gallery</h3><div class="gallery">'+gallery.map((item,index)=>'<img src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.title)+'" loading="lazy" decoding="async" data-image-index="'+index+'">').join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';
+  const curseForge=safeURL(CONFIG.curseForgeLinks[project.id]||CONFIG.curseForgeLinks[projectSlug]);
+  const actions='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+escapeHTML(projectURL)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">OPEN / DOWNLOAD</span><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="18" height="18" loading="lazy"><span>Modrinth</span></a>'+(curseForge?'<a class="download-button curseforge-download" href="'+escapeHTML(curseForge)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">ALTERNATIVE</span><img src="https://cdn.simpleicons.org/curseforge/251007" alt="" width="18" height="18" loading="lazy"><span>CurseForge</span></a>':"")+'</div>';
+  content.innerHTML='<div class="showcase-head">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy">':"")+'<div><p class="eyebrow">PROJECT SHOWCASE</p><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+compact(project.downloads)+' downloads · '+escapeHTML(versions(project))+'</p></div></div>'+actions+galleryHTML+'<div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+actions;
+  showcase.classList.add("open");showcase.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
+  showcasePanel.focus();
+  history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(projectSlug));
+}
+function closeProject(updateURL=true){
+  showcase.classList.remove("open");showcase.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");
+  if(updateURL&&location.hash.startsWith("#pack/"))history.replaceState(null,"",location.pathname+location.search+"#projects");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function openImage(index){
+  if(!gallery.length)return;
+  galleryIndex=(index+gallery.length)%gallery.length;
+  const item=gallery[galleryIndex];lightboxImage.src=item.url;lightboxImage.alt=item.title;
+  caption.textContent=(galleryIndex+1)+" / "+gallery.length+" · "+item.title;
+  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
+}
+function closeImage(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");lightboxImage.removeAttribute("src");}
+function route(){
+  const match=location.hash.match(/^#pack\/(.+)$/);if(!match)return;
+  let target;try{target=decodeURIComponent(match[1]);}catch{return;}
+  const project=projects.find(item=>slug(item)===target);if(project)openProject(project);
+}
 
-async function fetchProject(id){var r=await fetch("https://api.modrinth.com/v2/project/"+encodeURIComponent(id),{headers:{Accept:"application/json"},cache:"no-store"});if(!r.ok)throw Error("Modrinth project "+id+" HTTP "+r.status);return await r.json()}
-async function load(){
- statusLine.textContent="Connecting to Modrinth…";
- try{
-  var res=await fetch(CONFIG.api,{headers:{Accept:"application/json"},cache:"no-store"});
-  if(!res.ok)throw Error("Modrinth HTTP "+res.status);
-  var data=await res.json();
-  if(!Array.isArray(data))throw Error("Unexpected Modrinth response");
-  projects=data.filter(function(p){return p&&p.title&&p.status==="approved"});
-  if(!projects.length)throw Error("No approved projects in profile response");
-  render();
-  statusLine.textContent="Live Modrinth data · "+projects.length+" "+(projects.length===1?"project":"projects")+" · Stats refresh when this page loads";
- }catch(e){
-  console.warn("Modrinth project list failed; loading published project details directly:",e);
-  var ids=Object.keys(CONFIG.featured);
-  var results=await Promise.allSettled(ids.map(fetchProject));
-  projects=results.filter(function(x){return x.status==="fulfilled"&&x.value&&x.value.status==="approved"}).map(function(x){return x.value});
-  if(projects.length){render();statusLine.textContent="Live Modrinth project data · "+projects.length+" published projects"}
-  else statusLine.textContent="Modrinth is temporarily unavailable. Please refresh to retry.";
- }
-}
-function markdown(source){var h=esc(source);h=h.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)(?:\s+"([^"]*)")?\)/g,function(_,alt,url,title){var src=safeURL(url);if(!src)return alt;return '<figure class="description-media"><img src="'+esc(src)+'" alt="'+alt+'"'+(title?' title="'+title+'"':"")+' loading="lazy" decoding="async"></figure>'});h=h.replace(/^### (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h2>$1</h2>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/^\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>.*<\/li>\s*)+/gs,function(m){return"<ul>"+m+"</ul>"}).replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");return"<p>"+h+"</p>"}
-async function openProject(p){if(!p)return;lastFocus=document.activeElement;try{if(!p.body||!Array.isArray(p.gallery)){var detail=await fetchProject(p.id);p=Object.assign({},p,detail)}}catch(e){console.warn("Could not refresh full Modrinth project details:",e)}var s=slug(p),icon=safeURL(p.icon_url),url=safeURL(p.project_url)||"https://modrinth.com/project/"+encodeURIComponent(s);gallery=(Array.isArray(p.gallery)?p.gallery:[]).map(function(x){return{url:safeURL(x.url),title:x.title||p.title}}).filter(function(x){return x.url});var galleryHtml=gallery.length?'<h3>Screenshot gallery</h3><div class="gallery">'+gallery.map(function(x,i){return'<img src="'+esc(x.url)+'" alt="'+esc(x.title)+'" loading="lazy" decoding="async" data-image-index="'+i+'">'}).join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';var cf=safeURL(CONFIG.curseForgeLinks[p.id]||CONFIG.curseForgeLinks[s]);var buttons='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">DOWNLOAD</span><img src="https://cdn.simpleicons.org/modrinth/1BD96A" alt="" width="19" height="19" loading="lazy"><span>Modrinth</span></a>'+(cf?'<a class="download-button curseforge-download" href="'+esc(cf)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">DOWNLOAD</span><img src="https://cdn.simpleicons.org/curseforge/F16436" alt="" width="19" height="19" loading="lazy"><span>CurseForge</span></a>':"")+"</div>";content.innerHTML='<div class="showcase-head">'+(icon?'<img src="'+esc(icon)+'" alt="" loading="lazy">':"")+'<div><p class="eyebrow">PROJECT SHOWCASE</p><h2 id="showcase-title">'+esc(p.title)+'</h2><p>'+compact(p.downloads)+' downloads · '+esc(versions(p))+'</p></div></div>'+buttons+galleryHtml+'<div class="description">'+markdown(p.body||p.description||"More project details coming soon.")+"</div>"+buttons;showcase.classList.add("open");showcase.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");showcase.querySelector(".close").focus();history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(s))}
-function closeProject(update){showcase.classList.remove("open");showcase.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(update!==false&&location.hash.indexOf("#pack/")===0)history.replaceState(null,"",location.pathname+location.search+"#projects");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-function openImage(i){if(!gallery.length)return;galleryIndex=(i+gallery.length)%gallery.length;var item=gallery[galleryIndex];lightboxImage.src=item.url;lightboxImage.alt=item.title;caption.textContent=(galleryIndex+1)+" / "+gallery.length+" · "+item.title;lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false")}
-function closeImage(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");lightboxImage.removeAttribute("src")}
-function route(){var m=location.hash.match(/^#pack\/(.+)$/);if(!m)return;var s;try{s=decodeURIComponent(m[1])}catch(e){return}var p=projects.find(function(x){return slug(x)===s});if(p)openProject(p)}
-grid.addEventListener("click",function(e){var el=e.target.closest("[data-slug]");if(el)openProject(projects.find(function(p){return slug(p)===el.dataset.slug}))});
-grid.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var el=e.target.closest("[data-slug]");if(el){e.preventDefault();openProject(projects.find(function(p){return slug(p)===el.dataset.slug}))}});
-showcase.addEventListener("click",function(e){if(e.target.matches("[data-close]"))closeProject();var img=e.target.closest("[data-image-index]");if(img)openImage(Number(img.dataset.imageIndex))});
-lightbox.addEventListener("click",function(e){if(e.target.matches("[data-lightbox-close]"))closeImage();if(e.target.closest(".prev"))openImage(galleryIndex-1);if(e.target.closest(".next"))openImage(galleryIndex+1)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(lightbox.classList.contains("open"))closeImage();else if(showcase.classList.contains("open"))closeProject()}if(lightbox.classList.contains("open")&&e.key==="ArrowRight")openImage(galleryIndex+1);if(lightbox.classList.contains("open")&&e.key==="ArrowLeft")openImage(galleryIndex-1)});
-window.addEventListener("hashchange",function(){if(location.hash.indexOf("#pack/")!==0&&showcase.classList.contains("open"))closeProject(false);else route()});
-Promise.all([loadProfile(),load()]).then(route);
+grid.addEventListener("click",event=>{
+  const cardElement=event.target.closest("[data-slug]");if(!cardElement)return;
+  openProject(projects.find(project=>slug(project)===cardElement.dataset.slug));
+});
+grid.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"&&event.key!==" ")return;
+  const cardElement=event.target.closest("[data-slug]");if(!cardElement)return;
+  event.preventDefault();openProject(projects.find(project=>slug(project)===cardElement.dataset.slug));
+});
+searchInput.addEventListener("input",renderProjects);
+sortSelect.addEventListener("change",renderProjects);
+$$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+  activeFilter=button.dataset.filter;
+  $$("[data-filter]").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+  renderProjects();
+}));
+$("#project-search").addEventListener("keydown",event=>{if(event.key==="Escape"){searchInput.value="";renderProjects();}});
+document.addEventListener("keydown",event=>{
+  if(event.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)&&!event.ctrlKey&&!event.metaKey){event.preventDefault();searchInput.focus();}
+  if(event.key==="Escape"){
+    if(lightbox.classList.contains("open"))closeImage();
+    else if(showcase.classList.contains("open"))closeProject();
+  }
+  if(lightbox.classList.contains("open")&&event.key==="ArrowRight")openImage(galleryIndex+1);
+  if(lightbox.classList.contains("open")&&event.key==="ArrowLeft")openImage(galleryIndex-1);
+});
+showcase.addEventListener("click",event=>{
+  if(event.target.matches("[data-close]"))closeProject();
+  const image=event.target.closest("[data-image-index]");if(image)openImage(Number(image.dataset.imageIndex));
+});
+lightbox.addEventListener("click",event=>{
+  if(event.target.matches("[data-lightbox-close]"))closeImage();
+  if(event.target.closest(".prev"))openImage(galleryIndex-1);
+  if(event.target.closest(".next"))openImage(galleryIndex+1);
+});
+window.addEventListener("hashchange",()=>{
+  if(!location.hash.startsWith("#pack/")&&showcase.classList.contains("open"))closeProject(false);
+  else route();
+});
+Promise.all([loadProfile(),loadProjects()]).then(route);
