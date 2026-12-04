@@ -50,3 +50,36 @@
 .project-tag{padding:4px 7px;border:1px solid #34d39920;border-radius:7px;background:#10b98112;color:#b6e8cc;font-size:8px;line-height:1.4}
 @media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.project-card,.card-cover img{transition:none!important}}
+
+/* Portfolio refresh: compact cards, clear profile navigation and rich Modrinth descriptions */
+.profile-link{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:50%;overflow:hidden;flex:0 0 38px}
+.profile-link img{width:100%;height:100%;object-fit:cover}
+.creator-avatar-link{display:block;flex:0 0 54px;border-radius:50%;overflow:hidden}
+.creator-avatar-link img{display:block;border-radius:50%}
+.nav-cta{display:inline-flex;align-items:center;gap:7px}
+.project-card{min-height:0;padding:12px;border-radius:15px}
+.card-cover{height:112px;margin-bottom:11px}
+.project-card h3{font-size:15px}
+.project-card>p{font-size:10px;line-height:1.55;-webkit-line-clamp:2;margin-bottom:9px}
+.project-tags{margin-bottom:8px}
+.stats{font-size:8px;padding-top:8px;gap:8px}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.card-open-label{font-size:9px;font-weight:800;color:var(--mint)}
+.card-download{margin:0;padding:8px 10px;font-size:9px}
+.showcase-panel{max-width:980px}
+.description{font-size:13px;line-height:1.8}
+.description h1,.description h2,.description h3,.description h4{color:var(--text);line-height:1.25;margin:1.35em 0 .55em}
+.description h1{font-size:1.8em}.description h2{font-size:1.5em}.description h3{font-size:1.22em}
+.description img{max-width:100%;height:auto}
+.description figure{margin:18px auto;text-align:center}
+.description figure img{display:block;max-height:620px;object-fit:contain;margin:auto}
+.description table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:16px 0}
+.description th,.description td{border:1px solid var(--line-strong);padding:8px 10px;text-align:left}
+.description th{background:#10291b;color:var(--mint)}
+.description blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid var(--green);background:#ffffff05;color:var(--muted)}
+.description pre{overflow:auto;padding:13px;border:1px solid var(--line);border-radius:10px;background:#020805;color:#d1fae5}
+.description code{padding:2px 5px;border-radius:5px;background:#ffffff0b;color:#a7f3d0}
+.description hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.footer a{color:var(--mint)}
+@media(max-width:650px){.profile-link{width:33px;height:33px;flex-basis:33px}.card-cover{height:105px}.project-card{padding:10px}.card-actions{align-items:stretch;flex-direction:column}.card-download{width:100%}.description{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.profile-link,.creator-avatar-link{transition:none!important}}
