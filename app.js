@@ -115,6 +115,14 @@ async function loadProjects(){
     if(!Array.isArray(data))throw new Error("Unexpected Modrinth response");
     projects=data.filter(project=>project&&project.title&&project.status==="approved");
     if(!projects.length)throw new Error("No published projects in profile response");
+    // Hydrate missing project icons from each project's detail endpoint.
+    const missingIcons=projects.filter(project=>!safeURL(project.icon_url));
+    const iconResults=await Promise.allSettled(missingIcons.map(project=>fetchProject(project.id)));
+    const detailById=new Map(iconResults.filter(result=>result.status==="fulfilled").map(result=>[result.value.id,result.value]));
+    projects=projects.map(project=>{
+      const detail=detailById.get(project.id);
+      return detail?Object.assign({},detail,project,{icon_url:safeURL(project.icon_url)||safeURL(detail.icon_url)}):project;
+    });
     renderProjects();
     statusLine.textContent="Live Modrinth data · "+projects.length+" published projects · refreshed on page load";
   }catch(error){
@@ -229,4 +237,18 @@ window.addEventListener("hashchange",()=>{
   if(!location.hash.startsWith("#pack/")&&showcase.classList.contains("open"))closeProject(false);
   else route();
 });
+function initBrandLogos(){
+  const fallback="https://raw.githubusercontent.com/GAMEMASTER4X/GAMEMASTER4X.github.io/main/assets/images/gamemaster4x-logo.webp";
+  $("[data-brand-logo]").forEach(image=>{
+    image.addEventListener("error",()=>{
+      if(image.dataset.fallbackAttempted!=="true"){
+        image.dataset.fallbackAttempted="true";
+        image.src=fallback;
+      }else{
+        image.hidden=true;
+      }
+    });
+  });
+}
+initBrandLogos();
 Promise.all([loadProfile(),loadProjects()]).then(route);
