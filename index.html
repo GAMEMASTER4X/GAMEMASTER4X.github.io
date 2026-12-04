@@ -43,10 +43,6 @@
     <a class="brand" href="/" aria-label="GAMEMASTER4X home"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"><span>GAMEMASTER<span class="accent">4X</span></span></a>
     <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation">×</button>
   </div>
-  <form class="drawer-search" id="drawer-search-form" role="search">
-    <label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search my projects…" autocomplete="off" aria-label="Search my projects"></label>
-    <button type="submit" aria-label="Show search results">Search</button>
-  </form>
   <p class="drawer-label">EXPLORE PROJECTS</p>
   <nav class="category-list" aria-label="Modrinth project categories">
     <button class="category-item active" type="button" data-filter="all" aria-pressed="true"><span>✦</span> All projects</button>
@@ -71,7 +67,23 @@
     </div>
     <div class="directory-toolbar">
       <p class="status" id="project-status" role="status" aria-live="polite">Loading published projects…</p>
-      <label class="sort-wrap"><span class="sr-only">Sort projects</span><select id="project-sort"><option value="featured">Featured</option><option value="downloads">Most downloaded</option><option value="newest">Recently updated</option><option value="alphabetical">A–Z</option></select></label>
+      <div class="directory-controls">
+        <form class="directory-search" id="project-search-form" role="search">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off" aria-label="Search projects"></label>
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+        <div class="sort-wrap custom-select" id="project-sort-wrap">
+          <button type="button" class="sort-trigger" id="project-sort-trigger" aria-haspopup="listbox" aria-expanded="false">Featured <span aria-hidden="true">⌄</span></button>
+          <div class="sort-options" id="project-sort-options" role="listbox" aria-label="Sort projects" hidden>
+            <button type="button" role="option" aria-selected="true" data-sort="featured">Featured</button>
+            <button type="button" role="option" aria-selected="false" data-sort="downloads">Most Downloads</button>
+            <button type="button" role="option" aria-selected="false" data-sort="followers">Most Followers</button>
+            <button type="button" role="option" aria-selected="false" data-sort="newest">Recently Updated</button>
+            <button type="button" role="option" aria-selected="false" data-sort="oldest">Oldest Updated</button>
+            <button type="button" role="option" aria-selected="false" data-sort="alphabetical">Name A–Z</button>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="project-grid" id="project-grid" aria-live="polite">
       <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
