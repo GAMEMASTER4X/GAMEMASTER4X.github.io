@@ -3,7 +3,7 @@ var CONFIG={api:"https://api.modrinth.com/v2/user/2as4YvSu/projects",profile:"ht
 var grid=document.querySelector("#project-grid"),statusLine=document.querySelector("#project-status"),showcase=document.querySelector("#showcase"),content=document.querySelector("#showcase-content"),lightbox=document.querySelector("#lightbox"),lightboxImage=document.querySelector("#lightbox-image"),caption=document.querySelector("#lightbox-caption");
 var projects=[],gallery=[],galleryIndex=0,lastFocus=null;
 document.querySelector("#year").textContent=String(new Date().getFullYear());
-document.querySelectorAll(".brand-avatar").forEach(function(img){img.addEventListener("load",function(){img.previousElementSibling.style.display="none";});img.addEventListener("error",function(){img.style.display="none";});});
+document.querySelectorAll(".brand-avatar").forEach(function(img){img.addEventListener("load",function(){img.previousElementSibling.style.display="none";});img.addEventListener("error",function(){if(!img.dataset.pngFallback){img.dataset.pngFallback="1";img.src="assets/profile-logo.png";}else{img.style.display="none";}});});
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safeURL(v){try{var u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch(e){return""}}
 function compact(v){return new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(Number(v)||0)}
