@@ -105,23 +105,21 @@ function sortProjects(list){
 }
 function card(project){
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
-  const galleryItems=Array.isArray(project.gallery)?project.gallery:[];
-  const featured=galleryItems.find(item=>item.featured)||galleryItems[0];
+  const items=Array.isArray(project.gallery)?project.gallery:[];
+  const featured=items.find(item=>item.featured)||items[0];
   const cover=featured?safeURL(featured.url):"";
-  const kind=projectType(project);
-  const typeLabel=kind==="font"?"FONT RESOURCE":kind==="resource"?"RESOURCE PACK":String(project.project_type||"MINECRAFT PROJECT").toUpperCase();
   const categories=(project.categories||[]).concat(project.additional_categories||[]).filter(Boolean)
-    .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value))).slice(0,3);
-  const tags=categories.map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
-  const link="https://modrinth.com/project/"+encodeURIComponent(projectSlug);
+    .filter(value=>!/^(8x|16x|32x|48x|64x|128x|256x|512x|1024x)$/i.test(String(value)));
+  const tags=categories.slice(0,3).map(value=>'<span class="project-tag">'+escapeHTML(String(value).replace(/-/g," "))+'</span>').join("");
+  const more=categories.length>3?'<span class="project-tag tag-more">+'+(categories.length-3)+'</span>':"";
+  const creator=escapeHTML(profile&&(profile.username||profile.name)||"GAMEMASTER4X");
   return '<article class="project-card" data-slug="'+escapeHTML(projectSlug)+'" role="group" tabindex="0" aria-label="Open details for '+escapeHTML(project.title)+'">'+
     (cover?'<div class="card-cover"><img src="'+escapeHTML(cover)+'" alt="'+escapeHTML(project.title)+' preview" loading="lazy" decoding="async"></div>':'<div class="card-cover no-image"></div>')+
-    '<div class="card-topline"><span class="card-type">'+typeLabel+'</span>'+(isFeatured(project)?'<span class="featured-label">✦ Featured</span>':'')+'</div>'+
-    '<div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="36" height="36" loading="lazy" decoding="async">':'')+'<h3>'+escapeHTML(project.title)+'</h3></div>'+
-    '<p>'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
-    '<div class="project-tags">'+tags+'</div>'+
-    '<div class="stats"><span>↓ '+compact(project.downloads)+' downloads</span><span>◈ '+escapeHTML(versions(project))+'</span></div>'+
-    '<div class="card-actions"><span class="card-open-label">View details <span aria-hidden="true">↗</span></span><a class="card-download" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer">View on Modrinth <span aria-hidden="true">↗</span></a></div></article>';
+    '<div class="project-card-body"><div class="project-title-row">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" width="42" height="42" loading="lazy" decoding="async">':'')+
+    '<div class="project-title-copy"><h3>'+escapeHTML(project.title)+'</h3><span>by '+creator+'</span></div></div>'+
+    '<p class="project-summary">'+escapeHTML(project.description||"A Minecraft project by GAMEMASTER4X.")+'</p>'+
+    '<div class="project-tags">'+tags+more+'</div>'+
+    '<div class="card-metrics"><span>⇩ '+compact(project.downloads)+'</span><span>♡ '+compact(project.followers)+'</span></div></div></article>';
 }
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
@@ -176,20 +174,49 @@ function markdown(source){
 async function openProject(project){
   if(!project)return;
   lastFocus=document.activeElement;
-  const source=project;
   try{
     if(!project.body||!Array.isArray(project.gallery))project=Object.assign({},project,await fetchProject(project.id));
   }catch(error){console.warn("Could not refresh full Modrinth project details:",error);}
   const projectSlug=slug(project),icon=safeURL(project.icon_url);
   const projectURL=safeURL(project.project_url)||"https://modrinth.com/project/"+encodeURIComponent(projectSlug);
   gallery=(Array.isArray(project.gallery)?project.gallery:[]).map(item=>({url:safeURL(item.url),title:item.title||project.title})).filter(item=>item.url);
-  const galleryHTML=gallery.length?'<h3>Screenshot gallery</h3><div class="gallery">'+gallery.map((item,index)=>'<img src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.title)+'" loading="lazy" decoding="async" data-image-index="'+index+'">').join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';
-  const curseForge=safeURL(CONFIG.curseForgeLinks[project.id]||CONFIG.curseForgeLinks[projectSlug]);
-  const actions='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+escapeHTML(projectURL)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">OPEN / DOWNLOAD</span><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="18" height="18" loading="lazy"><span>Modrinth</span></a>'+(curseForge?'<a class="download-button curseforge-download" href="'+escapeHTML(curseForge)+'" target="_blank" rel="noopener noreferrer"><span class="download-label">ALTERNATIVE</span><img src="https://cdn.simpleicons.org/curseforge/251007" alt="" width="18" height="18" loading="lazy"><span>CurseForge</span></a>':"")+'</div>';
-  content.innerHTML='<div class="showcase-head">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy">':"")+'<div><p class="eyebrow">PROJECT SHOWCASE</p><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+compact(project.downloads)+' downloads · '+escapeHTML(versions(project))+'</p></div></div>'+actions+galleryHTML+'<div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+actions;
+  const categories=(project.categories||[]).concat(project.additional_categories||[]);
+  const gameVersions=Array.isArray(project.game_versions)?project.game_versions:[];
+  const loaders=Array.isArray(project.loaders)?project.loaders:[];
+  const links=[["Report issues",project.issues_url],["View source",project.source_url],["Visit wiki",project.wiki_url],["Community",project.discord_url]].filter(item=>safeURL(item[1]));
+  const compatibility='<section class="project-info-section"><h3>Compatibility</h3><p class="muted">Minecraft: '+escapeHTML(project.project_type||"Java Edition")+'</p><div class="detail-chips">'+gameVersions.map(v=>'<span>'+escapeHTML(v)+'</span>').join("")+'</div>'+(loaders.length?'<p class="muted">Loaders</p><div class="detail-chips">'+loaders.map(v=>'<span>'+escapeHTML(v)+'</span>').join("")+'</div>':"")+'</section>';
+  const linkSection='<section class="project-info-section"><h3>Links</h3>'+(links.length?'<div class="project-link-list">'+links.map(item=>'<a href="'+escapeHTML(safeURL(item[1]))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(item[0])+' ↗</a>').join("")+'</div>':'<p class="muted">No external links provided.</p>')+'</section>';
+  const tagSection='<section class="project-info-section"><h3>Tags</h3><div class="detail-chips">'+categories.map(v=>'<span>'+escapeHTML(String(v).replace(/-/g," "))+'</span>').join("")+'</div></section>';
+  const license=project.license&&(project.license.name||project.license.id)||"Not specified";
+  const dateText=value=>value?new Date(value).toLocaleDateString():"Not specified";
+  const details='<section class="project-info-section"><h3>Details</h3><p>License: '+escapeHTML(license)+'</p><p>Published: '+escapeHTML(dateText(project.published))+'</p><p>Updated: '+escapeHTML(dateText(project.updated))+'</p></section>';
+  const actions='<div class="showcase-actions"><a class="download-button modrinth-download" href="'+escapeHTML(projectURL)+'" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/07110C" alt="" width="18" height="18" loading="lazy"><span>Download on Modrinth</span></a></div>';
+  const tabs='<nav class="project-detail-tabs" role="tablist" aria-label="Project sections"><button type="button" class="active" role="tab" aria-selected="true" data-project-tab="description">Description</button><button type="button" role="tab" aria-selected="false" data-project-tab="gallery">Gallery</button><button type="button" role="tab" aria-selected="false" data-project-tab="changelog">Changelog</button><button type="button" role="tab" aria-selected="false" data-project-tab="versions">Versions</button></nav>';
+  const galleryPanel=gallery.length?'<div class="gallery">'+gallery.map((item,index)=>'<img src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.title)+'" loading="lazy" decoding="async" data-image-index="'+index+'">').join("")+'</div>':'<p class="muted">No screenshots have been added to this project yet.</p>';
+  content.innerHTML='<header class="project-detail-head">'+(icon?'<img src="'+escapeHTML(icon)+'" alt="" loading="lazy">':"")+'<div><h2 id="showcase-title">'+escapeHTML(project.title)+'</h2><p>'+escapeHTML(project.description||"")+'</p><div class="detail-stats"><span>⇩ '+compact(project.downloads)+' downloads</span><span>♡ '+compact(project.followers)+' followers</span></div></div></header>'+actions+tabs+
+    '<div class="project-tab-panel" data-tab-panel="description"><div class="description">'+markdown(project.body||project.description||"More project details coming soon.")+'</div>'+compatibility+linkSection+tagSection+'<section class="project-info-section"><h3>Creators</h3><p>'+escapeHTML(profile&&(profile.username||profile.name)||"GAMEMASTER4X")+'</p></section>'+details+'</div>'+
+    '<div class="project-tab-panel" data-tab-panel="gallery" hidden>'+galleryPanel+'</div>'+
+    '<div class="project-tab-panel" data-tab-panel="changelog" hidden><p class="muted">Loading latest changelog…</p></div>'+
+    '<div class="project-tab-panel" data-tab-panel="versions" hidden><p class="muted">Loading available versions…</p></div>';
   showcase.classList.add("open");showcase.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
   showcasePanel.focus();
   history.replaceState(null,"",location.pathname+location.search+"#pack/"+encodeURIComponent(projectSlug));
+  let fetchedVersions=null;
+  const versionURL="https://api.modrinth.com/v2/project/"+encodeURIComponent(project.id)+"/version";
+  content.querySelectorAll("[data-project-tab]").forEach(button=>button.addEventListener("click",async()=>{
+    const name=button.dataset.projectTab;
+    content.querySelectorAll("[data-project-tab]").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));});
+    content.querySelectorAll("[data-tab-panel]").forEach(panel=>{panel.hidden=panel.dataset.tabPanel!==name;});
+    if((name==="changelog"||name==="versions")&&fetchedVersions===null){
+      fetchedVersions=[];
+      try{const data=await fetchJSON(versionURL,8000);fetchedVersions=Array.isArray(data)?data:[];}catch(error){console.warn("Project versions could not be loaded:",error);}
+      const versionPanel=content.querySelector('[data-tab-panel="versions"]');
+      versionPanel.innerHTML=fetchedVersions.length?'<div class="version-list">'+fetchedVersions.map(v=>'<article><strong>'+escapeHTML(v.name||v.version_number||"Version")+'</strong><p>'+escapeHTML((v.game_versions||[]).join(", "))+' · '+escapeHTML((v.loaders||[]).join(", "))+'</p><small>'+escapeHTML(v.version_number||"")+'</small></article>').join("")+'</div>':'<p class="muted">No versions are available right now.</p>';
+      const changelogPanel=content.querySelector('[data-tab-panel="changelog"]');
+      const notes=fetchedVersions.filter(v=>String(v.changelog||"").trim());
+      changelogPanel.innerHTML=notes.length?notes.map(v=>'<article class="changelog-entry"><h3>'+escapeHTML(v.name||v.version_number||"Update")+'</h3><div class="description">'+markdown(v.changelog)+'</div></article>').join(""):'<p class="muted">No changelog entries are available.</p>';
+    }
+  }));
 }
 function closeProject(updateURL=true){
   showcase.classList.remove("open");showcase.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");
