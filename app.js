@@ -37,9 +37,20 @@ function versions(project){
   return list.length?list.slice(0,3).join(", ")+(list.length>3?" +"+(list.length-3):""):"Versions not listed";
 }
 function setAvatars(url){
-  if(!url)return;
+  const fallback="/assets/images/gamemaster4x-logo.webp";
+  const source=safeURL(url)||fallback;
   ["#header-avatar","#footer-avatar","#hero-avatar","#hero-art-avatar"].forEach(selector=>{
-    const img=$(selector);if(img)img.src=url;
+    const img=$(selector);
+    if(!img)return;
+    img.onerror=()=>{
+      if(img.dataset.fallbackAttempted!=="true"){
+        img.dataset.fallbackAttempted="true";
+        img.src=fallback;
+      }else{
+        img.hidden=true;
+      }
+    };
+    img.src=source;
   });
 }
 function renderProfileStats(){
