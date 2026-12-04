@@ -193,6 +193,8 @@
 .footer-official strong{color:var(--mint)}
 .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 20px}
 .footer-links a{color:var(--muted);font-size:11px}
+.footer-links .footer-social-link{display:inline-flex;align-items:center;gap:7px}
+.footer-links .footer-social-link img{width:16px;height:16px;object-fit:contain}
 .footer-links a:hover{color:var(--mint)}
 .footer-disclaimer{max-width:680px;margin:4px 0;color:var(--soft);font-size:10px;line-height:1.6}
 .footer-copyright{color:var(--soft);font-size:10px}
