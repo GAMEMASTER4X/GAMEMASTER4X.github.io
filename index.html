@@ -46,6 +46,7 @@
   </div>
   <p class="drawer-label">EXPLORE PROJECTS</p>
   <nav class="category-list" aria-label="Modrinth project categories">
+    <a class="category-item drawer-home-item" href="/" aria-label="Go to homepage"><span>⌂</span> Home</a>
     <button class="category-item active" type="button" data-filter="all" aria-pressed="true"><span>✦</span> All projects</button>
     <button class="category-item" type="button" data-filter="mod" aria-pressed="false"><span>⚙</span> Mods</button>
     <button class="category-item" type="button" data-filter="shader" aria-pressed="false"><span>◉</span> Shaders</button>
@@ -66,6 +67,15 @@
       <div><p class="eyebrow"><span class="pulse"></span> GAMEMASTER4X / PROJECT LIBRARY</p><h1>Explore my projects<span class="accent">.</span></h1><p class="section-subtitle">Minecraft creations, synced live from Modrinth.</p></div>
       <a class="all-projects" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/a7f3d0" alt="" width="16" height="16"> Modrinth profile ↗</a>
     </div>
+    <nav class="home-category-bar" aria-label="Filter projects by category">
+      <button type="button" class="home-category-chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="home-category-chip" data-filter="mod" aria-pressed="false">Mods</button>
+      <button type="button" class="home-category-chip" data-filter="shader" aria-pressed="false">Shaders</button>
+      <button type="button" class="home-category-chip" data-filter="resourcepack" aria-pressed="false">Resource Packs</button>
+      <button type="button" class="home-category-chip" data-filter="modpack" aria-pressed="false">Modpacks</button>
+      <button type="button" class="home-category-chip" data-filter="datapack" aria-pressed="false">Data Packs</button>
+      <button type="button" class="home-category-chip" data-filter="plugin" aria-pressed="false">Plugins</button>
+    </nav>
     <div class="directory-toolbar">
       <p class="status" id="project-status" role="status" aria-live="polite">Loading published projects…</p>
       <div class="directory-controls">
@@ -103,11 +113,12 @@
   <a class="brand footer-brand" href="/about/" aria-label="Open creator profile"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"><span>GAMEMASTER<span class="accent">4X</span></span></a>
   <p class="footer-official">Official website of <strong>GAMEMASTER4X</strong>.</p>
   <nav class="footer-links" aria-label="Legal and site links">
-    <a class="footer-home-link" href="/#main">Home</a><a href="/about/">About</a><a href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer">Contact / GitHub</a><a class="footer-youtube" href="https://youtube.com/@gamemaster4xofficial?si=kKjQQTUtjVEqHmjR" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/youtube/a7f3d0" alt="" width="16" height="16"> YouTube</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a>
+    <a href="/about/">About</a><a href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer">Contact / GitHub</a><a class="footer-youtube" href="https://youtube.com/@gamemaster4xofficial?si=kKjQQTUtjVEqHmjR" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/youtube/a7f3d0" alt="" width="16" height="16"> YouTube</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a>
   </nav>
   <p class="footer-disclaimer">GAMEMASTER4X is an independent creator website. Not affiliated with or endorsed by Mojang Studios, Microsoft, or Modrinth. Minecraft is a trademark of Mojang Studios.</p>
   <span class="footer-copyright">© <span id="year">2026</span> GAMEMASTER4X · All rights reserved.</span>
 </footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
 <section class="showcase" id="showcase" aria-hidden="true" aria-label="Project details">
   <button class="backdrop" type="button" data-close aria-label="Close project details"></button>
   <div class="showcase-panel" role="dialog" aria-modal="true" aria-labelledby="showcase-title" tabindex="-1"><div id="showcase-content"></div></div>
