@@ -9,7 +9,7 @@ const icon=(n,c="")=>'<svg class="icon '+c+'" viewBox="0 0 24 24" width="24" hei
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),view=$("#app-view"),toast=$("#toast");
 const s={profile:null,activeProfile:null,projects:[],creators:new Map(),creatorProjects:new Map(),projectCreators:new Map(),versions:new Map(),versionPending:new Map(),tab:"overview",channel:"all",game:"all",snapshots:false,supportExpanded:false,files:new Set(),pills:new Set(),gallery:[],galleryIndex:0,route:"home",search:"",generation:0};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const url=v=>{try{let u=new URL(v,location.href);return["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
+const url=v=>{if(!v)return"";try{let u=new URL(v,location.href);return["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
 const fmt=v=>new Intl.NumberFormat("en",{notation:Number(v)>999?"compact":"standard",maximumFractionDigits:1}).format(Number(v)||0);
 const date=v=>{let d=new Date(v);return v&&!isNaN(d)?d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—"};
 const cacheRead=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
