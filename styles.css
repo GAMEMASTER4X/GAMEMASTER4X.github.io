@@ -107,3 +107,7 @@ body{background:var(--canvas);transition:none}
 .lightbox-close svg,.lightbox-arrow svg{width:20px;height:20px;stroke-width:1.85}
 .theme-symbol{width:17px;height:17px;display:grid;place-items:center}
 .theme-symbol svg{width:17px;height:17px;stroke-width:1.85}
+
+/* Lucide uses its standard 24px grid and the requested stroke weight */
+.lucide{width:24px;height:24px;stroke-width:1.85}
+.side-nav svg,.mobile-dock svg,.mobile-search svg,.feed-search svg,.lightbox-close svg,.lightbox-arrow svg,.theme-symbol svg{width:24px;height:24px;stroke-width:1.85}
