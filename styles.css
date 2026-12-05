@@ -63,3 +63,6 @@
 .info-card .support-list{display:block;max-height:2.8em;overflow:hidden;line-height:1.4;transition:max-height .24s ease}
 .info-card .support-list.expanded{max-height:30em}
 @media(prefers-reduced-motion:reduce){.info-card .support-list{transition:none}}
+
+.creator-link{display:inline-flex;align-items:center;gap:5px}
+.creator-card-avatar{width:18px;height:18px;flex:0 0 18px;display:block;object-fit:cover;border-radius:50%;background:var(--soft)}
