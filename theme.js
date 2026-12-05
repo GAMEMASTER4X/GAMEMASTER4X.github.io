@@ -19,6 +19,8 @@ function closeNavigation(){
   if(toggle)toggle.setAttribute("aria-expanded","false");
  });
  document.body.classList.remove("drawer-open");
+ var activeToggle=document.getElementById("menu-toggle")||document.getElementById("profile-menu-toggle");
+ if(activeToggle&&window.innerWidth<1000)activeToggle.focus();
 }
 function apply(theme){currentTheme=theme==="light"?"light":"dark";root.setAttribute("data-theme",currentTheme);root.setAttribute("data-theme-preference",preference);root.style.colorScheme=currentTheme;setMetaColor(currentTheme);updateControls();}
 function resolve(){apply(preference==="system"?systemTheme():preference);}
