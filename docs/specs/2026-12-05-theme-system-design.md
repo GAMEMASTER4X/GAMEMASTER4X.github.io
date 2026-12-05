@@ -1,43 +1,59 @@
-# Theme System & Emerald Transition Design
+# GAMEMASTER4X Theme Redesign — White UI First
 
-## Goal
-Give every public page of GAMEMASTER4X a polished Light and Dark appearance, with System Default as the initial behavior, a persistent manual override, and a short cinematic transition when the resolved theme changes.
+## Reference set
+The user supplied `ui reference.zip` containing:
+1. `light_ui_design_reference.jpg` — primary reference. Its visual structure includes a fixed left navigation rail, top utility/search area, a prominent welcome/summary panel, a central listings area, and a right-side quick-actions/supporting rail.
+2. `light_ui_design_reference_2.jpg` — secondary reference. It contributes a minimal icon-rail sensibility, translucent/frosted cards, restrained borders, soft shadows, and spacious layout.
+3. `theme_change_animation_reference.jpg` — an educational raster-versus-vector graphic. It is not an animation sequence. Keep it as a possible future motion-design reference only; do not animate it or implement a theme transition from it now.
 
-## Approved visual direction
-- **Dark — Emerald Night:** retain the site's forest-green foundation, with deeper layered surfaces, readable mint text, emerald accents, subtle glass surfaces, and controlled ambient glow.
-- **Light — Emerald Frost:** use a soft ivory base rather than stark white, pale green-tinted surfaces, restrained green gradients, clear borders, gentle shadows, and emerald accents. It must feel intentionally designed rather than a recolored Dark theme.
-- **Transition — A + B:** a circular emerald reveal expands from the activation point while a soft cinematic light sweep crosses the viewport. Theme colors interpolate beneath the overlay. Keep the effect brief and avoid blocking interaction longer than necessary.
+## Current phase: White UI
+Recreate the primary reference information architecture as closely as practical, adapted to the real GAMEMASTER4X creator portfolio:
+- Persistent desktop left sidebar.
+- Hamburger-triggered navigation drawer on mobile.
+- Top header/utility region.
+- Large welcome panel introducing GAMEMASTER4X.
+- Compact quick-navigation cards.
+- Main live project listing area.
+- Right-side quick links and creator information rail.
+- Soft frosted surfaces, gentle depth, rounded cards, clean typography, and deliberate whitespace.
+
+### GAMEMASTER4X color adaptation
+Preserve the site's forest/emerald identity rather than copying the reference brand:
+- Soft cool-white / pale mint page surfaces.
+- Deep forest-green text.
+- Emerald active states and selected controls.
+- Subtle pale-green gradients.
+- Thin low-contrast green borders and restrained shadows.
+- Keep external platform marks in their authentic brand colors.
+
+The layout should feel intentionally designed and close to the reference, not merely the previous dark theme with colors inverted.
 
 ## Theme behavior
-1. Supported preferences are `system`, `light`, and `dark`.
-2. On a first visit, use the operating-system color scheme.
-3. A manual Light or Dark choice takes precedence over the system setting and persists across reloads and page navigation.
-4. Choosing System Default removes the manual override and immediately follows the current OS preference; later OS preference changes are reflected while System Default is active.
-5. The preference is shared by the homepage, project-detail view, About/profile page, and other first-party pages that use the site's shared visual identity.
-6. The drawer exposes a clearly labeled theme section with three accessible choices: System Default, Light, Dark. The current choice is visibly and programmatically selected.
-7. Avoid a light/dark flash on load: resolve the stored preference and OS setting before the first visible paint where practical. If storage is unavailable, fall back safely to System Default without breaking the page.
+- Supported preferences remain System Default, Light, and Dark.
+- First visit follows the operating-system preference.
+- Manual Light/Dark choices persist locally.
+- System Default follows OS changes while selected.
+- Selecting a theme closes the active mobile navigation drawer immediately.
+- The theme selector should be a compact, polished segmented control.
+- Theme changes are immediate in this phase: no circular reveal, light sweep, overlay, pixel effect, or other theme animation.
 
-## Architecture
-- Define semantic theme tokens for page background, layered surfaces, text, muted text, borders, accent, shadows, and overlays. Dark and Light themes override tokens rather than duplicating entire component styles.
-- Keep the theme preference logic in a small shared controller that resolves system preference, reads/writes the manual preference, updates the document theme attributes and color-scheme, and listens to OS preference changes only in System Default mode.
-- Add the same theme control to the homepage drawer and About/profile drawer. Project detail content inherits the active document theme.
-- Implement the circular reveal and light sweep as a single decorative overlay layer. It must be non-interactive, cleaned up after each transition, and disabled or reduced to a simple immediate theme change when `prefers-reduced-motion: reduce` is active.
-- Update hard-coded dark-only colors in shared layouts and page-specific About styles where they affect legibility or theme identity. Preserve brand/platform colors such as the official orange CurseForge mark and green Modrinth mark.
+## Later phases
+1. Review and approve the completed White UI.
+2. Redesign the Dark UI with the same level of reference fidelity.
+3. Only after both themes are approved, design and implement a separate theme-transition animation.
 
-## Accessibility and resilience
-- Use native buttons with accessible names and `aria-pressed` or an equivalent selected state.
-- Maintain visible focus indicators and sufficient text/control contrast in both themes.
-- Do not rely on animation to communicate the selected theme.
-- Respect reduced motion, missing local storage, unavailable `matchMedia`, and live system-theme changes.
-- Do not alter Modrinth API behavior, project sorting/filtering, navigation, or project-detail functionality.
+## Out of scope now
+- Dark UI redesign.
+- Any theme-change animation.
+- Using the raster/vector explainer as animated content.
+- Changes to Modrinth API behavior, project metadata, filters, sorting, or project detail functionality.
+- Unverified project stats, announcements, or external links.
 
-## Scope
-Included: homepage, drawer, project detail overlay, About/profile page, shared theme tokens, preference persistence, system preference synchronization, and the A+B transition.
-Excluded: redesigning page content, changing project data/API behavior, adding new pages, and changing external platform branding.
-
-## Verification
-- Static checks: JavaScript syntax, inline script parsing, HTML structure, CSS brace balance, duplicate IDs, and theme-control IDs/labels.
-- Behavior checks: first visit follows system; manual Light/Dark survives reload; System Default follows OS changes; selected control state matches effective preference; About and project-detail views use the same theme.
-- Visual checks: homepage, drawer, project detail, and About page at narrow mobile and desktop widths in both themes; confirm contrast, no horizontal overflow, and no initial flash.
-- Motion checks: A+B effect on theme changes; reduced-motion mode switches without the cinematic animation.
-- Be transparent about verification limits: static checks do not prove live browser behavior or real-device visual quality.
+## Acceptance criteria
+- Desktop navigation remains visible as a permanent sidebar.
+- Mobile navigation remains drawer-based and closes after theme selection.
+- White UI layout follows the supplied reference hierarchy.
+- GAMEMASTER4X colors and identity are retained.
+- Homepage, project detail view, and creator profile are legible and coherent in Light mode.
+- Theme changes contain no animation.
+- README and implementation plan accurately describe the current phase.
