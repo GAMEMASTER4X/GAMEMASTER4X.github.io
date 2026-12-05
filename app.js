@@ -1,6 +1,6 @@
 "use strict";
 const CONFIG={
- creator:"GAMEMASTER4X",creatorIds:["2as4YvSu","JwjdPKYA"],
+ creator:"GAMEMASTER4X",creatorIds:["GAMEMASTER4X","2as4YvSu","JwjdPKYA"],
  modrinth:"https://modrinth.com/user/GAMEMASTER4X",
  curseforge:"https://www.curseforge.com/members/gamemaster4x/projects",
  curseforgeLinks:{"PwSV3D5g":"https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus","HWDW2iA3":"https://www.curseforge.com/minecraft/texture-packs/inter-glyphs"},
