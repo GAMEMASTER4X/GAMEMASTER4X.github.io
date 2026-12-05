@@ -1,52 +1,35 @@
 # GAMEMASTER4X Website
 
-Official website and creator portfolio for GAMEMASTER4X.
+Official Minecraft creator portfolio for GAMEMASTER4X.
 
 **Live website:** https://gamemaster4x.github.io/
 
-## Design direction — White UI first
+## Current UI direction
 
-The current redesign is being built in phases using the supplied visual references.
+The homepage uses a compact Emerald Green glass-bento layout:
+- Floating frosted header with the original green GAMEMASTER4X logo and Modrinth / CurseForge links.
+- Compact creator hero with live project count and combined download statistics from Modrinth.
+- Search and sorting directly below the hero.
+- Responsive project cards: three columns on wide screens, two on medium screens, and one full-width card on mobile.
+- High-contrast emerald tags and restrained hover, press, fade-up, and project-detail transitions.
 
-The primary reference guides the page structure:
-- Permanent left navigation sidebar on desktop.
-- Hamburger navigation drawer on mobile.
-- Top header and utility area.
-- Large welcome panel.
-- Compact quick-navigation cards.
-- Main live project listings.
-- Supporting right-side quick-links and creator-information rail.
+The visual system uses a cool misty slate/emerald background, translucent white glass surfaces, deep slate text, and emerald accents. The real creator logo and official platform brand marks are retained.
 
-The secondary reference guides the visual treatment: restrained frosted-glass surfaces, compact controls, rounded cards, gentle shadows, and spacious alignment.
+## Live data integrity
 
-The design is adapted to GAMEMASTER4X: cool-white and pale mint surfaces, forest-green typography, emerald active states, and subtle green accents. External platform marks retain their official brand colors.
+Modrinth remains the source of truth for published projects, project details, downloads, followers, versions, gallery images, and pack information. The redesign changes presentation only; the existing Modrinth API requests, project parsing, search, sorting, version browser, gallery, and detail interactions are preserved.
 
-## Theme preferences
+## Motion and accessibility
 
-The selector provides:
-- **System Default** — follows the device appearance.
-- **Light** — the current White UI design.
-- **Dark** — the existing dark appearance, pending a separate redesign phase.
+Motion uses lightweight transform and opacity transitions, with reduced-motion preferences respected. No theme-switch transition animation is used. Mobile layouts keep project cards full width.
 
-Manual Light/Dark choices are stored locally. System Default follows operating-system changes. Selecting a theme closes the active mobile navigation drawer.
+## Main files
 
-## Animation status
+- `index.html` — homepage structure
+- `styles.css` — shared layout, responsive styles, and glass UI
+- `app.js` — Modrinth data loading, filtering, sorting, project details, versions, and gallery
+- `theme.js`, `theme.css` — System / Light / Dark preference controller and theme tokens
+- `about/index.html` — creator profile
+- `docs/` — design and implementation notes
 
-Theme changes are immediate. No circular reveal, light sweep, overlay, pixel animation, or other theme transition is active. Motion design is deferred until both White and Dark UI designs have been reviewed and approved.
-
-The supplied raster/vector graphic is a future visual reference only; it is not an animation asset.
-
-## Project data and external links
-
-Published project information is loaded from the public Modrinth API. Existing project data remains the source of truth. Quick links must point only to verified project or creator pages; do not invent statistics or announcements.
-
-## Development files
-
-- Shared theme controller: `theme.js`
-- Shared theme styles: `theme.css`
-- Homepage: `index.html`, `styles.css`, `app.js`
-- Creator profile: `about/index.html`
-- Current plan: `docs/plans/2026-12-05-white-ui-plan.md`
-- Design specification: `docs/specs/2026-12-05-theme-system-design.md`
-
-No production merge should occur without explicit approval.
+The visual refresh does not authorize changing live project data or external account information.
