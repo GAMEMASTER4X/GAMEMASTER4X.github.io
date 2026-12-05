@@ -22,6 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"GAMEMASTER4X","url":"https://gamemaster4x.github.io/about/","image":"https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp","description":"Independent Minecraft creator focused on resource packs, font projects, visual design and user interfaces.","jobTitle":"Minecraft Creator and Resource Pack Developer","sameAs":["https://github.com/GAMEMASTER4X","https://modrinth.com/user/2as4YvSu","https://youtube.com/@gamemaster4xofficial","https://discord.gg/VHMw7RskdN"],"knowsAbout":["Minecraft resource packs","Minecraft fonts","Minecraft visual design","User interface design","UI/UX"]}
 </script>
+<script src="/theme.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#050f09;--panel:#0a1a11;--panel2:#0e2418;--line:rgba(167,243,208,.13);--line2:rgba(52,211,153,.34);--text:#effcf4;--muted:#a0b9a9;--soft:#719080;--green:#10b981;--mint:#a7f3d0;--bright:#34d399;--width:1160px;font-family:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 76% 5%,#0d4b3030,transparent 34%),radial-gradient(ellipse at 4% 48%,#04785718,transparent 30%),var(--bg);color:var(--text);line-height:1.6}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.shell{width:min(calc(100% - 42px),var(--width));margin:auto}
@@ -139,6 +140,7 @@ body.drawer-open{overflow:hidden}
 @media(max-width:640px){.back-to-top{right:13px;bottom:max(13px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <header class="profile-topbar shell">
@@ -160,6 +162,14 @@ body.drawer-open{overflow:hidden}
 <a class="category-item" href="/?category=modpack#projects"><span>▦</span> Modpacks</a>
 <a class="category-item" href="/?category=plugin#projects"><span>⌁</span> Plugins</a>
 </nav>
+<section class="theme-appearance" aria-label="Appearance settings">
+<p class="theme-heading">APPEARANCE <small>Choose your theme</small></p>
+<div class="theme-options" role="group" aria-label="Theme preference">
+<button class="theme-choice" type="button" data-theme-choice="system" aria-pressed="true">System</button>
+<button class="theme-choice" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+<button class="theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+</div>
+</section>
 <div class="drawer-bottom"><p>Every project shown here comes from the public GAMEMASTER4X Modrinth profile.</p><a href="/about/">Meet the creator ↗</a><a href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer">Open Modrinth profile ↗</a></div>
 </aside>
 <main class="shell">
