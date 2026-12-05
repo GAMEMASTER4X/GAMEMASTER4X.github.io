@@ -66,3 +66,8 @@
 
 .creator-link{display:inline-flex;align-items:center;gap:5px}
 .creator-card-avatar{width:18px;height:18px;flex:0 0 18px;display:block;object-fit:cover;border-radius:50%;background:var(--soft)}
+
+.hero-monogram{background:transparent;box-shadow:none}
+.hero-logo{width:88px;height:88px;flex-basis:88px;border-radius:18px}
+@media(max-width:899px){.hero-logo{width:56px;height:56px;flex-basis:56px;border-radius:13px}}
+@media(max-width:380px){.hero-logo{width:46px;height:46px;flex-basis:46px;border-radius:11px}}
