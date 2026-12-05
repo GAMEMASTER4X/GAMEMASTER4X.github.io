@@ -53,6 +53,7 @@ function resolve(animate,origin){apply(preference==="system"?systemTheme():prefe
 function choose(value,button){
  if(value!=="system"&&value!=="light"&&value!=="dark")return;
  preference=value;
+ root.setAttribute("data-theme-preference",preference);
  try{if(value==="system")window.localStorage.removeItem(KEY);else window.localStorage.setItem(KEY,value);}catch(error){}
  resolve(true,button? (function(){var rect=button.getBoundingClientRect();return{x:rect.left+rect.width/2,y:rect.top+rect.height/2};})():null);
  updateControls();
