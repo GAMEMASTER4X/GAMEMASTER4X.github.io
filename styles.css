@@ -26,7 +26,7 @@ button:active,.action-button:active,.official-button:active,.platform-link:activ
 @media(max-width:899px){.topbar{position:relative;top:auto}.mobile-dock{padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
 
 /* Solid surfaces and neutral tags */
-.glass,.sidebar,.pack-tabs,.mobile-dock,.lightbox{-webkit-backdrop-filter:none!important}
+.glass,.sidebar,.pack-tabs,.mobile-dock,.lightbox{}
 .glass{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);transition:background-color .18s,border-color .18s}
 body{background:var(--canvas);transition:none}
 .sidebar{background:var(--card);box-shadow:none}
