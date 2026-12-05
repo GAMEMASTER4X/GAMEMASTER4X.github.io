@@ -102,3 +102,6 @@ html.theme-transitioning body,html.theme-transitioning body *{transition-propert
 :root[data-theme="light"] .social{background:#fff;box-shadow:0 8px 22px rgba(35,66,43,.05)}
 :root[data-theme="light"] .social-mark{background:#edf4ec;color:#284332}
 :root[data-theme="light"] .back-to-top{background:rgba(255,255,255,.94);color:#087c55;border-color:#9fc9aa}
+
+:root[data-theme="light"] .gradient{background-image:linear-gradient(105deg,#087c55,#0b9b69 55%,#14532d);}
+:root[data-theme="light"] .hero .gradient{background-image:linear-gradient(105deg,#087c55,#0b9b69 55%,#14532d);}
