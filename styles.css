@@ -71,3 +71,90 @@
 .hero-logo{width:88px;height:88px;flex-basis:88px;border-radius:18px}
 @media(max-width:899px){.hero-logo{width:56px;height:56px;flex-basis:56px;border-radius:13px}}
 @media(max-width:380px){.hero-logo{width:46px;height:46px;flex-basis:46px;border-radius:11px}}
+
+
+/* Pack detail: clean banner above a solid information card */
+.pack-hero{display:block;min-height:0;max-height:none;aspect-ratio:auto;padding:0;overflow:hidden;background:var(--card);color:var(--text)}
+.pack-cover-frame{width:100%;aspect-ratio:16/9;max-height:none;overflow:hidden;background:var(--soft);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+.pack-hero>.pack-cover-frame{position:relative;z-index:auto;min-width:0;color:inherit}
+.pack-cover-image{position:relative;inset:auto;z-index:auto;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;opacity:1}
+.pack-cover-shade{display:none}
+.pack-hero>.pack-hero-content{position:static;z-index:auto;min-width:0;padding:0 24px 22px;color:var(--text)}
+.pack-identity{display:flex;align-items:flex-end;gap:15px;min-width:0;margin-top:-39px;position:relative;z-index:2}
+.pack-icon{width:82px;height:82px;flex:0 0 82px;margin:0;border:3px solid var(--card);border-radius:17px;object-fit:cover;background:var(--soft);box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.pack-identity>div{min-width:0;padding-bottom:3px}
+.pack-identity h2{margin:0;color:var(--text);font-size:clamp(21px,3vw,32px);line-height:1.12;overflow-wrap:anywhere}
+.pack-byline{margin:5px 0 0;color:var(--muted);font-size:11px}
+.pack-byline a{color:var(--accent);font-weight:750;text-decoration:none}
+.pack-byline a:hover{text-decoration:underline;text-underline-offset:3px}
+.pack-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:900px;margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.pack-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;color:var(--text);font-size:10px;font-weight:700}
+.pack-stats span{padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--soft);color:var(--muted)}
+.pack-topline-label{color:var(--muted);font-size:11px;font-weight:700}
+.download-brand-svg{width:18px;height:18px;flex:0 0 18px;object-fit:contain}
+
+/* Creator labels on pack cards are informational, never navigation targets */
+.creator-link{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;margin-top:3px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creator-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.creator-card-avatar{width:18px;height:18px;flex:0 0 18px;display:block;object-fit:cover;border-radius:50%;background:var(--soft)}
+
+/* Theme-aware custom dropdowns */
+.custom-dropdown{position:relative;min-width:0}
+.dropdown-trigger{height:40px;max-width:100%;display:flex;align-items:center;gap:9px;padding:0 11px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.dropdown-trigger>.icon:first-child{width:16px;height:16px;color:var(--accent);flex:0 0 16px}
+.dropdown-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dropdown-chevron{width:15px;height:15px;margin-left:auto;color:var(--muted);transition:transform .18s}
+.custom-dropdown.open .dropdown-chevron{transform:rotate(180deg)}
+.dropdown-menu{display:none;position:absolute;z-index:40;top:calc(100% + 7px);right:0;min-width:100%;width:max-content;max-width:min(290px,calc(100vw - 36px));max-height:min(340px,60vh);overflow:auto;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.custom-dropdown.open .dropdown-menu{display:grid;gap:2px}
+.dropdown-option{width:100%;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:11px;text-align:left;cursor:pointer}
+.dropdown-option:hover,.dropdown-option.active{background:var(--soft);color:var(--text)}
+.dropdown-option-label{display:flex;align-items:center;gap:9px;min-width:0}
+.dropdown-option-label>.icon{width:15px;height:15px;flex:0 0 15px}
+.dropdown-option.active .dropdown-option-label>.icon{color:var(--accent)}
+.dropdown-check{display:flex;color:var(--accent)}
+.dropdown-check>.icon{width:16px;height:16px}
+.project-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.filter-pill{min-height:30px;padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.filter-pill:hover{border-color:var(--accent);color:var(--text)}
+.filter-pill.active{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);color:var(--accent)}
+.feed-toolbar .custom-dropdown{margin-left:auto}
+.feed-toolbar .dropdown-trigger{min-width:190px}
+.versions-toolbar .custom-dropdown{min-width:0}
+.versions-toolbar .dropdown-trigger{width:100%;justify-content:flex-start}
+.versions-toolbar .dropdown-label{flex:1;text-align:left}
+
+/* Header spacing: let search occupy the available desktop width */
+.topbar{justify-content:flex-start}
+.top-search{flex:1 1 auto;width:auto;max-width:none;min-width:0}
+.top-actions{flex:0 0 auto}
+.theme-toggle{gap:8px}
+.theme-toggle .toggle-track{display:none}
+
+/* Inline Minecraft block icons sit on the text baseline */
+.markdown-body .md-inline-image{display:inline-block;vertical-align:middle;margin-right:8px;border-radius:0;image-rendering:pixelated}
+
+/* Responsive pack banner and dropdown controls */
+@media(max-width:899px){
+ .pack-hero>.pack-hero-content{padding:0 15px 16px}
+ .pack-cover-frame{max-height:none}
+ .pack-identity{gap:11px;margin-top:-31px}
+ .pack-icon{width:66px;height:66px;flex-basis:66px;border-radius:14px}
+ .pack-identity h2{font-size:21px}
+ .pack-summary{font-size:11px;margin-top:11px}
+ .pack-stats{gap:5px}
+ .pack-stats span{padding:5px 8px;font-size:9px}
+ .pack-topline-label{display:none}
+ .versions-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .versions-toolbar .feed-search,.versions-toolbar .snapshot-switch{grid-column:1/-1}
+ .versions-toolbar .custom-dropdown{width:100%}
+ .dropdown-trigger{width:100%;min-width:0}
+}
+@media(max-width:380px){
+ .pack-identity{margin-top:-27px}
+ .pack-icon{width:58px;height:58px;flex-basis:58px}
+ .pack-identity h2{font-size:18px}
+ .feed-toolbar .dropdown-trigger{min-width:150px}
+}
+
+.markdown-body p img:not(.md-showcase-image),.markdown-body li img:not(.md-showcase-image){display:inline-block;max-width:64px;max-height:64px;width:auto;height:auto;vertical-align:middle;margin-right:8px;border-radius:0;image-rendering:pixelated;object-fit:contain}
