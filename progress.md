@@ -1,8 +1,14 @@
-Plan: docs/plans/2026-12-05-white-ui-plan.md
+# Progress
 
-Task 1: complete — all theme-change animation and overlay code removed; system/manual preference behavior retained; selecting a theme closes the active navigation drawer.
-Task 2: complete — homepage welcome panel, shortcut cards, project listing + supporting links rail, desktop persistent sidebar, mobile drawer, and White UI token/surface styles added; creator profile and project details receive shared Light styling.
-Task 3: complete — segmented theme selector refined; README, current design spec, and implementation plan updated; earlier animation plan explicitly marked superseded.
-Task 4: complete — JavaScript syntax, inline script parsing, HTML nesting, duplicate IDs, CSS brace balance, animation removal, desktop/mobile layout rules, and drawer-close behavior verified. Theme controller simulation verified initial system selection, manual Light persistence, OS changes ignored during manual override, returning to System Default, live OS following, drawer close, and focus return.
+Plan: Emerald Frost app shell frontend rebuild.
 
-Visual QA limitation: no real browser screenshot or Android device/touch test has been performed. Static checks and controller simulation do not establish final visual quality.
+- Desktop fixed sidebar and static top header implemented.
+- Mobile static brand/theme bar and fixed four-item bottom dock implemented.
+- Light/Dark theme persistence implemented.
+- Hash routes for home, projects, fonts, updates, pack detail and creator profile implemented.
+- Modrinth project/profile/version data integration implemented using plain fetch(url).
+- Dedicated pack overview, gallery/lightbox, versions and changelog implemented.
+- Creator profile with live aggregate project stats implemented.
+- Legacy /about/ page synced to the app shell while retaining existing metadata and Person JSON-LD.
+- Existing sitemap.xml and robots.txt left untouched.
+- Static verification and live browser/device QA still required.
