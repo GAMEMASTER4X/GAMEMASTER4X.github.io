@@ -1,6 +1,6 @@
 "use strict";
-const SOCIAL_LINKS={modrinth:SOCIAL_LINKS.modrinth,curseforge:SOCIAL_LINKS.curseforge,github:"https://github.com/GAMEMASTER4X",youtube:"https://youtube.com/@gamemaster4xofficial"};
-const CONFIG={creator:"GAMEMASTER4X",creatorId:"2as4YvSu",modrinth:"https://modrinth.com/user/2as4YvSu",curseforge:"https://www.curseforge.com/members/gamemaster4x/projects",curseforgeLinks:{"PwSV3D5g":"https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus","HWDW2iA3":"https://www.curseforge.com/minecraft/texture-packs/inter-glyphs"},socialLinks:SOCIAL_LINKS,featured:["PwSV3D5g","HWDW2iA3","2JnxvcRy","QXnuWOoc"]};
+const SOCIAL_LINKS={modrinth:"https://modrinth.com/user/2as4YvSu",curseforge:"https://www.curseforge.com/members/gamemaster4x/projects",github:"https://github.com/GAMEMASTER4X",youtube:"https://youtube.com/@gamemaster4xofficial"};
+const CONFIG={creator:"GAMEMASTER4X",creatorId:"2as4YvSu",modrinth:SOCIAL_LINKS.modrinth,curseforge:SOCIAL_LINKS.curseforge,curseforgeLinks:{"PwSV3D5g":"https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus","HWDW2iA3":"https://www.curseforge.com/minecraft/texture-packs/inter-glyphs"},socialLinks:SOCIAL_LINKS,featured:["PwSV3D5g","HWDW2iA3","2JnxvcRy","QXnuWOoc"]};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const view=$("#app-view"),toast=$("#toast"),year=$("#year");if(year)year.textContent=String(new Date().getFullYear());
 let projects=[],creator=null,versionsCache=new Map(),latestVersionCache=new Map(),latestVersionPending=new Set(),activeTab="overview",activeVersionFilter="all",activeVersionChannel="all",lightboxItems=[],lightboxIndex=0,toastTimer=null,searchTerm="",currentRoute="home",touchStartX=0;
