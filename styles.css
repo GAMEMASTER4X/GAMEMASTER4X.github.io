@@ -75,7 +75,7 @@
 
 /* Pack detail: clean banner above a solid information card */
 .pack-hero{display:block;min-height:0;max-height:none;aspect-ratio:auto;padding:0;overflow:hidden;background:var(--card);color:var(--text)}
-.pack-cover-frame{width:100%;aspect-ratio:16/9;max-height:420px;overflow:hidden;background:var(--soft);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+.pack-cover-frame{width:100%;aspect-ratio:16/9;max-height:none;overflow:hidden;background:var(--soft);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
 .pack-hero>.pack-cover-frame{position:relative;z-index:auto;min-width:0;color:inherit}
 .pack-cover-image{position:relative;inset:auto;z-index:auto;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;opacity:1}
 .pack-cover-shade{display:none}
