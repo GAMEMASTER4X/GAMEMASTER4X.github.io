@@ -30,3 +30,5 @@
 @media(max-width:899px){.project-grid,.home-main-column>.section-card:first-child .project-grid{grid-template-columns:minmax(0,1fr)}}
 
 @media(min-width:900px){#pack-info{position:sticky;top:70px;align-self:start}}@media(max-width:899px){#pack-info{position:static;order:2}}
+
+.markdown-body .md-showcase-image{display:block;max-width:100%;height:auto;border-radius:12px;image-rendering:auto}
