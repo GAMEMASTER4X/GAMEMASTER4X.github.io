@@ -95,6 +95,7 @@ function card(project){
     '<div class="project-tags">'+tags+more+'</div>'+
     '<div class="card-metrics">'+metricMarkup(project.downloads,"downloads")+metricMarkup(project.followers,"followers","",projectURL)+'</div></div></article>';
 }
+function updateHeroStats(){const count=$("#hero-project-count"),downloads=$("#hero-download-count");if(count)count.textContent=compact(projects.length);if(downloads)downloads.textContent=compact(projects.reduce((sum,project)=>sum+(Number(project.downloads)||0),0));}
 function renderProjects(){
   const query=searchInput.value.trim().toLowerCase();
   const terms=query.split(/\s+/).filter(Boolean);
@@ -105,7 +106,7 @@ function renderProjects(){
     return matchesText&&matchesType;
   });
   const sorted=sortProjects(filtered);
-  grid.innerHTML=sorted.map(card).join("");
+  grid.innerHTML=sorted.map((project,index)=>card(project).replace('class="project-card"','class="project-card" style="--card-index:'+index+'"')).join("");
   const empty=$("#empty-state"),title=$("#empty-title"),copy=$("#empty-copy"),link=$("#empty-link");
   if(empty){
     empty.hidden=sorted.length!==0;
@@ -131,6 +132,7 @@ async function loadProjects(){
     available.forEach(project=>{if(!unique.has(project.id))unique.set(project.id,project);});
     projects=Array.from(unique.values());
     if(!projects.length)throw new Error("No published projects in creator profiles");
+    updateHeroStats();
     renderProjects();
     statusLine.textContent="Live Modrinth data · "+projects.length+" published projects · refreshed on page load";
   }catch(error){
@@ -138,6 +140,7 @@ async function loadProjects(){
     const results=await Promise.allSettled(CONFIG.featured.map(id=>fetchProject(id)));
     projects=results.filter(result=>result.status==="fulfilled"&&result.value&&result.value.status==="approved").map(result=>result.value);
     if(projects.length){
+      updateHeroStats();
       renderProjects();
       statusLine.textContent="Live project details · "+projects.length+" projects · profile list temporarily unavailable";
     }else{
