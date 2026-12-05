@@ -156,3 +156,5 @@
  .pack-identity h2{font-size:18px}
  .feed-toolbar .dropdown-trigger{min-width:150px}
 }
+
+.markdown-body p img:not(.md-showcase-image),.markdown-body li img:not(.md-showcase-image){display:inline-block;max-width:64px;max-height:64px;width:auto;height:auto;vertical-align:middle;margin-right:8px;border-radius:0;image-rendering:pixelated;object-fit:contain}
