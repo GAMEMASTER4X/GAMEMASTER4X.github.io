@@ -38,3 +38,22 @@
 .mobile-logo{width:39px;height:39px;display:block;object-fit:contain;border-radius:10px;background:var(--card)}
 .mobile-dock .active{color:#059669;background:rgba(16,185,129,.14)}
 @media(max-width:899px){.mobile-logo{width:33px;height:33px;border-radius:10px}.mobile-dock{inset:auto 14px max(12px,env(safe-area-inset-bottom));border-radius:22px}}
+
+
+/* Creator branding, live platform marks, and compact creator layouts */
+.sidebar-logo{width:38px;height:38px;display:block;object-fit:contain;border-radius:10px;flex:0 0 38px}
+.sidebar-social-logo{width:21px;height:21px;display:block;object-fit:contain}
+.platform-brand{width:22px;height:22px;display:block;flex:0 0 22px;object-fit:contain}
+.github-mark{color:var(--text)}
+.platform-link{display:flex;align-items:center;gap:10px}
+.platform-link>span{flex:1}
+.hero-logo{width:72px;height:72px;display:block;flex:0 0 72px;object-fit:contain;border-radius:17px;background:var(--card)}
+.latest-icon{width:38px;height:38px;flex:0 0 38px;display:block;object-fit:cover;border-radius:10px}
+.creator-mini-avatar{width:34px;height:34px;flex:0 0 34px;display:block;object-fit:cover;border-radius:50%;background:var(--soft)}
+.creator-mini>b{display:none}
+.pack-hero{isolation:isolate}
+.pack-cover-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:.58}
+.pack-cover-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#07120ee8,#07120e88)}
+.profile-grid{align-items:start}
+@media(max-width:899px){.stats-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat-card{min-width:0;padding:10px 7px}.stat-card b{font-size:clamp(14px,4vw,18px);line-height:1.15;overflow-wrap:anywhere}.stat-card span{font-size:clamp(8px,2.35vw,10px);line-height:1.25}.profile-grid{grid-template-columns:1fr}}
+@media(max-width:380px){.stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}.stats-row .stat-card:last-child{grid-column:auto}.stat-card{padding:9px 5px}.stat-card b{font-size:14px}.stat-card span{font-size:8px}}
