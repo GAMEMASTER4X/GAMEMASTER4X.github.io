@@ -1,98 +1,14 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07110c">
-<meta name="description" content="GAMEMASTER4X — independent Minecraft developer, UI/UX designer, and creator of Fresh Vanilla Plus and other projects.">
-<meta name="keywords" content="GAMEMASTER4X, Fresh Vanilla Plus, Inter-Glyphs, Minecraft resource packs, Minecraft UI, UI UX design">
-<meta name="author" content="GAMEMASTER4X">
-<meta name="googlebot" content="index,follow,max-image-preview:large">
-<meta property="og:image" content="https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp">
-<meta name="twitter:image" content="https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://gamemaster4x.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="GAMEMASTER4X">
-<meta property="og:title" content="GAMEMASTER4X — Minecraft Developer & Creator">
-<meta property="og:description" content="Minecraft resource packs, interface design, and independent projects.">
-<meta property="og:url" content="https://gamemaster4x.github.io/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GAMEMASTER4X — Minecraft Developer & Creator">
-<meta name="twitter:description" content="Minecraft resource packs, interface design, and independent projects.">
-<link rel="preconnect" href="https://api.modrinth.com">
-<link rel="preconnect" href="https://cdn.modrinth.com" crossorigin>
-<script src="/theme.js"></script>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="/theme.css">
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script>
-<script src="app.js" defer></script>
-<title>GAMEMASTER4X — Minecraft Developer & Resource Pack Creator</title>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
-<header class="site-header"><a class="brand" href="/" aria-label="GAMEMASTER4X home"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" alt="" width="38" height="38"><span>GAMEMASTER<span class="accent">4X</span></span></a><nav class="platform-links" aria-label="Creator platforms"><a class="platform-pill" href="https://modrinth.com/user/2as4YvSu" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" alt="" width="17" height="17"> Modrinth <span>↗</span></a><a class="platform-pill curseforge-pill" href="https://www.curseforge.com/minecraft/texture-packs/fresh-vanilla-plus" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/curseforge/F16436" alt="" width="17" height="17"> CurseForge <span>↗</span></a></nav></header>
-<main id="main">
-<section class="dashboard-welcome wrap" aria-labelledby="dashboard-welcome-title"><div class="dashboard-welcome-copy"><p class="eyebrow"><span class="pulse"></span> INDEPENDENT MINECRAFT CREATOR</p><h1 id="dashboard-welcome-title">Crafting better <span class="gradient">Minecraft</span> experiences.</h1><p>Resource packs, visual experiments, fonts and creator tools — thoughtfully made by GAMEMASTER4X.</p><div class="hero-live-stats" aria-live="polite"><span><strong id="hero-project-count">—</strong> Projects</span><i></i><span><strong id="hero-download-count">—</strong> Total downloads</span></div></div><div class="dashboard-welcome-mark"><img src="/assets/images/gamemaster4x-logo.webp" alt="GAMEMASTER4X logo"></div></section>
-
-  <section class="projects directory wrap dashboard-directory" id="projects">
-    <div class="section-heading bento-section-heading">
-      <div><p class="eyebrow"><span class="pulse"></span> GAMEMASTER4X / PROJECT LIBRARY</p><h1>Explore my projects<span class="accent">.</span></h1><p class="section-subtitle">Minecraft creations, synced live from Modrinth.</p></div>
-      
-    </div>
-
-    <div class="directory-toolbar">
-      <p class="status" id="project-status" role="status" aria-live="polite">Loading published projects…</p>
-      <div class="directory-controls">
-        <form class="directory-search" id="project-search-form" role="search">
-          <label class="search-box"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off" aria-label="Search projects"></label>
-          <button type="submit" class="search-submit">Search</button>
-        </form>
-        <div class="sort-wrap custom-select" id="project-sort-wrap">
-          <button type="button" class="sort-trigger" id="project-sort-trigger" aria-haspopup="listbox" aria-expanded="false">Featured <span aria-hidden="true">⌄</span></button>
-          <div class="sort-options" id="project-sort-options" role="listbox" aria-label="Sort projects" hidden>
-            <button type="button" role="option" aria-selected="true" data-sort="featured">Featured</button>
-            <button type="button" role="option" aria-selected="false" data-sort="downloads">Most Downloads</button>
-            <button type="button" role="option" aria-selected="false" data-sort="followers">Most Followers</button>
-            <button type="button" role="option" aria-selected="false" data-sort="newest">Recently Updated</button>
-            <button type="button" role="option" aria-selected="false" data-sort="oldest">Oldest Updated</button>
-            <button type="button" role="option" aria-selected="false" data-sort="alphabetical">Name A–Z</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="project-grid" id="project-grid" aria-live="polite">
-      <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-      <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-      <article class="project-card skeleton"><div class="skeleton-cover"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article>
-    </div>
-
-    <div class="empty-state" id="empty-state" hidden>
-      <div class="empty-icon" aria-hidden="true">✦</div>
-      <h2 id="empty-title">Nothing in this slot just yet.</h2>
-      <p id="empty-copy">This shelf is waiting for its first project.</p>
-      <a class="button ghost" id="empty-link" href="https://modrinth.com/discover" target="_blank" rel="noopener noreferrer">Explore Modrinth ↗</a>
-    </div>
-  </section>
-</main>
-<footer class="footer wrap">
-  <a class="brand footer-brand" href="/about/" aria-label="Open creator profile"><img class="brand-logo" src="/assets/images/gamemaster4x-logo.webp" alt="" width="34" height="34"><span>GAMEMASTER<span class="accent">4X</span></span></a>
-  <p class="footer-official">Official website of <strong>GAMEMASTER4X</strong>.</p>
-  <nav class="footer-links" aria-label="Legal and site links">
-    <a href="/about/">About</a><a class="footer-social-link" href="https://github.com/GAMEMASTER4X" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/github/F0F6FC" alt="" width="16" height="16"> GitHub</a><a class="footer-social-link" href="https://youtube.com/@gamemaster4xofficial?si=kKjQQTUtjVEqHmjR" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="" width="16" height="16"> YouTube</a><a class="footer-social-link" href="https://discord.gg/VHMw7RskdN" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="" width="16" height="16"> Discord</a><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a>
-  </nav>
-  <p class="footer-disclaimer">GAMEMASTER4X is an independent creator website. Not affiliated with or endorsed by Mojang Studios, Microsoft, or Modrinth. Minecraft is a trademark of Mojang Studios.</p>
-  <span class="footer-copyright">© <span id="year">2026</span> GAMEMASTER4X · All rights reserved.</span>
-</footer>
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
-<section class="showcase" id="showcase" aria-hidden="true" aria-label="Project details">
-  <button class="backdrop" type="button" data-close aria-label="Close project details"></button>
-  <div class="showcase-panel" role="dialog" aria-modal="true" aria-labelledby="showcase-title" tabindex="-1"><div id="showcase-content"></div></div>
-</section>
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-  <button class="close lightbox-close" type="button" data-lightbox-close aria-label="Close image">×</button><button class="lightbox-arrow prev" type="button" aria-label="Previous image">‹</button><img id="lightbox-image" alt=""><button class="lightbox-arrow next" type="button" aria-label="Next image">›</button><p id="lightbox-caption"></p>
-</div>
-</body>
-</html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f14">
+<meta name="description" content="GAMEMASTER4X — independent Minecraft creator building resource packs, custom GUIs, fonts and clean visual experiences."><meta name="keywords" content="GAMEMASTER4X, Minecraft resource packs, Minecraft UI, fonts, UI UX design"><meta name="author" content="GAMEMASTER4X"><meta name="googlebot" content="index,follow,max-image-preview:large"><meta property="og:image" content="https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp"><meta name="twitter:image" content="https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp"><meta name="robots" content="index,follow"><link rel="canonical" href="https://gamemaster4x.github.io/"><meta property="og:type" content="website"><meta property="og:site_name" content="GAMEMASTER4X"><meta property="og:title" content="GAMEMASTER4X — Minecraft Developer & Creator"><meta property="og:description" content="Minecraft resource packs, interface design, fonts and independent projects."><meta property="og:url" content="https://gamemaster4x.github.io/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="GAMEMASTER4X — Minecraft Developer & Creator"><meta name="twitter:description" content="Minecraft resource packs, interface design and independent projects.">
+<link rel="preconnect" href="https://api.modrinth.com"><link rel="preconnect" href="https://cdn.modrinth.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"GAMEMASTER4X","url":"https://gamemaster4x.github.io/","image":"https://gamemaster4x.github.io/assets/images/gamemaster4x-logo.webp","description":"Independent Minecraft creator focused on resource packs, custom GUIs, fonts and clean visual experiences.","jobTitle":"Minecraft Creator and UI/UX Designer","sameAs":["https://github.com/GAMEMASTER4X","https://modrinth.com/user/GAMEMASTER4X","https://youtube.com/@gamemaster4xofficial","https://discord.gg/VHMw7RskdN"],"knowsAbout":["Minecraft resource packs","Minecraft fonts","Custom GUI design","User interface design","UI/UX"]}</script>
+<script src="/theme.js"></script><link rel="stylesheet" href="/styles.css"><script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script><script src="/app.js" defer></script><title>GAMEMASTER4X — Minecraft Creator & Resource Packs</title></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar"><a class="sidebar-brand" href="#home"><img src="/assets/images/gamemaster4x-logo.webp" alt="GAMEMASTER4X logo"><span>GAMEMASTER4X</span></a><div class="sidebar-caption">WORKSPACE</div><nav class="side-nav"><a href="#home" data-nav="home"><b>⌂</b>Home</a><a href="#projects" data-nav="projects"><b>▦</b>Projects</a><a href="#fonts" data-nav="fonts"><b>Aa</b>Fonts &amp; UI</a><a href="#updates" data-nav="updates"><b>↗</b>Updates</a><a href="#profile" data-nav="profile"><i><img src="/assets/images/gamemaster4x-logo.webp" alt=""></i>Creator Profile</a></nav><div class="sidebar-bottom"><div class="sidebar-caption">FIND ME</div><div class="social-row"><a href="https://modrinth.com/user/GAMEMASTER4X" aria-label="Modrinth"><img src="https://cdn.simpleicons.org/modrinth/1BD96A" alt=""></a><a href="https://github.com/GAMEMASTER4X" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/94A3B8" alt=""></a><a href="https://youtube.com/@gamemaster4xofficial" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt=""></a></div><p>Independent Minecraft creator</p></div></aside>
+<header class="topbar"><a class="mobile-brand" href="#home"><img src="/assets/images/gamemaster4x-logo.webp" alt=""><strong>GAMEMASTER4X</strong></a><form class="top-search" id="global-search"><span>⌕</span><input id="global-search-input" type="search" placeholder="Search packs, fonts, UI..." aria-label="Search packs, fonts and UI"><kbd>/</kbd></form><div class="top-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-symbol">☼</span><span class="theme-label">Light</span><span class="toggle-track"><i></i></span></button><a class="official-button" href="https://modrinth.com/user/GAMEMASTER4X" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/modrinth/ffffff" alt="">Official Modrinth ↗</a></div></header>
+<main id="main" class="app-main"><div id="app-view"><div class="loading-state">Loading creator workspace…</div></div></main>
+<nav class="mobile-dock" aria-label="Mobile navigation"><a href="#home" data-dock="home"><b>⌂</b><small>Home</small></a><a href="#projects" data-dock="projects"><b>▦</b><small>Projects</small></a><button id="dock-search" type="button"><b>⌕</b><small>Search</small></button><a href="#profile" data-dock="profile"><i><img src="/assets/images/gamemaster4x-logo.webp" alt=""></i><small>Profile</small></a></nav>
+<div class="toast" id="toast" role="status"></div><div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true"><button class="lightbox-close" type="button">×</button><button class="lightbox-arrow lightbox-prev" type="button">‹</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-arrow lightbox-next" type="button">›</button></div>
+<footer class="site-footer"><span>© <span id="year">2026</span> GAMEMASTER4X</span><span>Independent creator · Not affiliated with Mojang Studios</span><div><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></div></footer></body></html>
