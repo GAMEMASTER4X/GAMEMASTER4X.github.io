@@ -8,38 +8,46 @@ Official Minecraft creator portfolio and project hub.
 
 The site is a responsive hash-routed frontend served by GitHub Pages.
 
-- `#home` — creator hero, live aggregate stats, featured projects, official platforms and latest updated release.
+- `#home` — creator hero, live aggregate stats, featured packs, official platforms and latest release.
 - `#projects` — searchable and sortable published project feed.
 - `#fonts` — font, typography and UI-focused project feed.
 - `#updates` — projects ordered by their latest Modrinth update.
-- `#pack/<slug>` — dedicated project page with overview, gallery/lightbox, versions, changelog and download actions.
-- `#profile` — live creator profile, impact stats, skills, platform links and all published projects.
+- `#pack/<slug>` — dedicated project page with overview, gallery/lightbox, version/channel/game-version filters, downloadable files and changelog.
+- `#profile` — live creator profile, avatar, followers, project statistics and official platforms.
 
-The legacy `/about/` URL is retained and serves the same creator hub while preserving its existing profile metadata and Person JSON-LD.
+The legacy `/about/` URL shares the same app shell and opens the creator page while preserving its canonical metadata.
 
-## Design system
+## Design and performance
 
-- Emerald Frost Light and Dark themes, persisted in `localStorage`.
-- Desktop app shell with a 250px fixed left sidebar and one theme toggle in the top header.
-- Mobile static top bar and fixed four-item bottom dock; no hamburger navigation.
-- Frosted bento cards, high-contrast emerald tags, responsive project cards and reduced-motion support.
-- Lightweight transform/opacity interactions and gallery lightbox.
+- Desktop layout starts at **900px**, with a fixed 240px sidebar and a static main-column header.
+- Mobile uses a static top bar, always-accessible search fields and a four-item Home / Packs / Search / Creator dock.
+- Solid Light and Dark surfaces; no backdrop blur on cards, navigation, panels or the gallery overlay.
+- Neutral slate project tags, restrained emerald primary actions and active navigation.
+- Lucide icons are loaded from the official Lucide distribution.
+- Motion is limited to short transform, opacity, border-color and background-color transitions.
+- Theme defaults to the operating-system preference; a saved manual choice overrides it.
 
 ## Modrinth data integrity
 
-Modrinth is the source of truth for creator profile information, published projects, project icons, gallery images, downloads, followers, versions and changelogs. Browser requests use plain `fetch(url)` with no custom `User-Agent` header. The frontend only formats API data for display.
+The **main creator account ID is `2as4YvSu`**.
 
-The creator project feed checks the public username and the previously used account IDs, then deduplicates projects by Modrinth project ID. CurseForge links are configured in `CONFIG.curseforgeLinks`; the action is hidden when a project has no mapping.
+- Profile: `https://api.modrinth.com/v2/user/2as4YvSu`
+- Projects: `https://api.modrinth.com/v2/user/2as4YvSu/projects`
+- Profile link: `https://modrinth.com/user/2as4YvSu`
+
+Browser requests use plain `fetch(url)` with no custom `User-Agent`. The site does not aggregate secondary Modrinth accounts. Project card version labels are loaded on demand, and the full version history is available only on each pack detail page.
+
+Official platforms: Modrinth, CurseForge, GitHub and YouTube. Edit the `SOCIAL_LINKS` object at the top of `app.js` to change the GitHub and YouTube links. CurseForge project actions appear only where a verified project mapping exists in `CONFIG.curseforgeLinks`.
 
 ## Main files
 
-- `index.html` — app shell and homepage SEO metadata
+- `index.html` — app shell, SEO metadata and Lucide distribution
 - `app.js` — routing, Modrinth data, project cards, pack detail and creator profile
-- `styles.css` — responsive Emerald Frost design system
-- `theme.js` — persisted Light/Dark switch
-- `about/index.html` — legacy profile URL with preserved SEO metadata and JSON-LD
-- `sitemap.xml`, `robots.txt` — existing search indexing files (retained)
+- `styles.css` — responsive solid-surface design system
+- `theme.js` — system-default and persisted Light/Dark theme logic
+- `about/index.html` — creator route with its own canonical metadata
+- `sitemap.xml`, `robots.txt` — search indexing files
 
-## Notes
+## Verification
 
-No real browser or Android device QA is claimed by static checks alone. Validate live API availability and touch/visual behavior on target devices before considering a release fully production-verified.
+Static syntax and source checks can be run without a browser. Real browser rendering, live API behavior and Android touch/scroll QA must still be checked on target devices; no device-level 60 FPS result is claimed by static checks alone.
