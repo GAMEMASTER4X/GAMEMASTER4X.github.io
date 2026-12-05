@@ -22,7 +22,9 @@
 <meta name="twitter:description" content="Minecraft resource packs, interface design, and independent projects.">
 <link rel="preconnect" href="https://api.modrinth.com">
 <link rel="preconnect" href="https://cdn.modrinth.com" crossorigin>
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/theme.css">
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script>
 <script src="app.js" defer></script>
@@ -55,6 +57,14 @@
     <button class="category-item" type="button" data-filter="modpack" aria-pressed="false"><span>▦</span> Modpacks</button>
     <button class="category-item" type="button" data-filter="plugin" aria-pressed="false"><span>⌁</span> Plugins</button>
   </nav>
+  <section class="theme-appearance" aria-label="Appearance settings">
+    <p class="theme-heading">APPEARANCE <small>Choose your theme</small></p>
+    <div class="theme-options" role="group" aria-label="Theme preference">
+      <button class="theme-choice" type="button" data-theme-choice="system" aria-pressed="true">System</button>
+      <button class="theme-choice" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button class="theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </section>
   <div class="drawer-bottom">
     <p>Every project shown here comes from the public GAMEMASTER4X Modrinth profile.</p>
     <a href="/about/">Meet the creator <span>↗</span></a>
