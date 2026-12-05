@@ -1,8 +1,8 @@
-Plan: docs/plans/2026-12-05-theme-system-plan.md
+Plan: docs/plans/2026-12-05-white-ui-plan.md
 
-Task 1: complete — shared theme controller and Emerald Night / Emerald Frost tokens added.
-Task 2: complete — homepage theme controls and light-surface overrides added.
-Task 3: complete — About/Profile uses the same controller and controls with page-specific light-surface overrides.
-Task 4: complete — JavaScript syntax, inline script syntax, HTML tag nesting, duplicate IDs, CSS brace balance, theme controls, reduced-motion, preference persistence, system preference updates, and A+B animation source checks verified. Runtime simulation verified system default, manual override persistence, and returning to system-follow behavior.
+Task 1: in progress — transition overlay and animation logic removed; theme selection closes navigation; system/manual preference behavior retained.
+Task 2: in progress — homepage dashboard layout and White UI tokens added; permanent desktop sidebar and mobile drawer styles added; creator profile White UI overrides included.
+Task 3: in progress — segmented selector retained and refined; README/spec/plan being updated to White UI-first scope.
+Task 4: pending — run static and simulated behavior verification; browser/device visual QA not yet performed.
 
-Visual QA limitation: no real browser or Android device rendering test was performed. Static checks and controller simulation do not establish final visual quality or touch behavior.
+Reference analysis: primary dashboard layout + secondary frosted compact UI. Raster/vector explainer deferred; no animation implementation.
