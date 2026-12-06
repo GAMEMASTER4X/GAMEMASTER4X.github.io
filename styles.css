@@ -25,7 +25,7 @@
 
 .pack-hero{aspect-ratio:16/9;max-height:420px}.download-brand{width:17px;height:17px;object-fit:contain;flex:0 0 17px}.markdown-body p:has(>.md-inline-image:only-child)>.md-inline-image{display:block;max-width:100%;max-height:520px;border-radius:12px;image-rendering:auto}
 
-@media(max-width:899px){.project-grid,.home-main-column>.section-card:first-child .project-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:899px){.project-grid{grid-template-columns:minmax(0,1fr)}}
 
 @media(min-width:900px){#pack-info{position:sticky;top:70px;align-self:start}}@media(max-width:899px){#pack-info{position:static;order:2}}
 
