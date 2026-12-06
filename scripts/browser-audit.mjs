@@ -60,7 +60,7 @@ async function auditVersionChannelButtons(page, theme, width) {
   };
 
   try {
-    for (const channel of ["release", "beta", "alpha"]) {
+    for (const channel of ["beta", "alpha", "release"]) {
       const button = page.locator("#__version-channel-audit-fixture .channel-" + channel);
       const base = await button.evaluate(element => {
         const style = getComputedStyle(element);
