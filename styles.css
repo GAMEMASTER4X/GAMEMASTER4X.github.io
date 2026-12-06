@@ -868,3 +868,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Dark channel badges use pale text against their tinted semantic surfaces for readable contrast. */
 :root:not([data-theme=light]) .channel-badge.channel-beta{color:#FDE68A}
 :root:not([data-theme=light]) .channel-badge.channel-alpha{color:#FECACA}
+
+/* Semantic beta/alpha download buttons keep their established white labels on dark channel colors. */
+.button.primary.version-download.channel-beta,
+.button.primary.version-download.channel-alpha{color:#FFFFFF}
