@@ -40,6 +40,20 @@ test("all static app ID lookups exist in the shell or generated app markup", () 
   for (const id of queriedIds) assert.ok(shellIds.has(id) || generatedIds.has(id), "unmatched app ID lookup #" + id);
 });
 
+test("all generated app classes resolve to a CSS selector or a documented parent style", () => {
+  const classes = new Set();
+  for (const match of app.matchAll(/class\\s*=\\s*["']([^"']+)["']/g)) {
+    for (const name of match[1].split(/\\s+/)) if (name && !name.includes("${")) classes.add(name);
+  }
+  for (const match of app.matchAll(/classList\\.(?:add|remove|toggle)\\(([^)]*)\\)/g)) {
+    for (const name of match[1].matchAll(/["']([^"']+)["']/g)) classes.add(name[1]);
+  }
+  for (const match of app.matchAll(/liveImg\\([\\s\\S]{0,220}?,\\s*["']([^"']+)["']/g)) if (match[1]) classes.add(match[1]);
+  const parentStyled = new Set(["lightbox-next", "lightbox-prev"]);
+  const missing = [...classes].filter(name => name !== "channel-" && !parentStyled.has(name) && !css.includes("." + name));
+  assert.deepEqual(missing, []);
+});
+
 test("Release, Beta and Alpha dynamic channel classes all have styling", () => {
   for (const channel of ["release", "beta", "alpha"]) {
     assert.ok(css.includes(".channel-" + channel), "missing channel styling: " + channel);
@@ -48,7 +62,7 @@ test("Release, Beta and Alpha dynamic channel classes all have styling", () => {
 });
 
 test("legacy orphan selectors and the unreferenced theme stylesheet are removed", async () => {
-  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","pack-topline-label","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","snapshot-switch","sort-select","toggle-track"]) {
+  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","sort-select","toggle-track"]) {
     assert.ok(!css.includes("." + name), "orphan CSS selector remains: ." + name);
   }
   for (const path of ["../index.html","../about/index.html","../app.js","../README.md"]) {
