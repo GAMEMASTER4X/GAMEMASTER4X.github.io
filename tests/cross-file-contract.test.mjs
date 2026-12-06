@@ -157,3 +157,45 @@ test("primary emerald calls-to-action use layered edge depth and retain a presse
   assert.match(css, /\.download-actions \.button\.primary:active,\s*\.official-button:active,\s*\.creator-modrinth-button:active\s*\{[^}]*translateY\(3px\)/);
   assert.match(css, /\.download-actions \.button\.is-rippling:after\s*\{[^}]*download-ripple/);
 });
+
+
+test("home pack cards follow the reference portfolio structure and show readable metadata", async () => {
+  const [app, css] = await Promise.all(["../app.js", "../styles.css"].map(path => readFile(new URL(path, import.meta.url), "utf8")));
+  const card = app.slice(app.indexOf("function card("), app.indexOf("function grid("));
+  assert.ok(card.indexOf("project-cover") < card.indexOf("project-body"), "cover must appear above card content");
+  assert.match(card, /project-desc/);
+  assert.match(card, /Latest Stable MC/);
+  assert.match(card, /Resource Pack/);
+  assert.match(card, /data-count-up/);
+  assert.match(card, /View Pack/);
+  assert.doesNotMatch(card, /project-icon/);
+  assert.match(css, /\.featured-section \.project-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
+  assert.match(css, /\.project-desc\{[^}]*font-size:12px[^}]*font-weight:550/);
+});
+
+test("creator Published Projects wrapper has no enclosing panel", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.profile-projects\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none[^}]*padding:0/);
+});
+
+test("UI icon primitive uses a consistent Lucide-like outline stroke", async () => {
+  const [app, css] = await Promise.all(["../app.js", "../styles.css"].map(path => readFile(new URL(path, import.meta.url), "utf8")));
+  assert.match(app, /stroke-width="2"/);
+  assert.match(css, /\.icon\{[^}]*stroke-width:2[^}]*stroke-linecap:round[^}]*stroke-linejoin:round/);
+});
+
+test("pack icon uses a compact solid depth edge instead of a wide floating shadow", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const match = css.match(/\.pack-icon\{([^}]*)\}/);
+  assert.ok(match, "pack icon rule must exist");
+  assert.match(match[1], /box-shadow:0 2px 0 var\(--border\),0 5px 9px rgba\(/);
+  assert.doesNotMatch(match[1], /0 16px 30px|0 27px 46px/);
+});
+
+test("reference green is available as the primary accent in both themes", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  const dark = css.match(/:root\s*\{([^}]+)\}/)?.[1] || "";
+  const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1] || "";
+  assert.match(dark, /--accent:#00AF5C/);
+  assert.match(light, /--accent:#00AF5C/);
+});
