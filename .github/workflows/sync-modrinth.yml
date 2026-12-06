@@ -4,7 +4,7 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'audit/**']
     paths:
       - 'scripts/sync-modrinth.mjs'
       - '.github/workflows/sync-modrinth.yml'
@@ -12,16 +12,20 @@ on:
     paths:
       - 'app.js'
       - 'scripts/**'
+      - 'data/modrinth-sync.json'
       - 'tests/**'
       - '.github/workflows/sync-modrinth.yml'
 permissions:
   contents: read
+# Audit branches validate only; the data-writing job is restricted to main.
 concurrency:
   group: modrinth-sync
   cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +38,7 @@ jobs:
           node --test tests/*.test.mjs
   sync:
     needs: validate
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
