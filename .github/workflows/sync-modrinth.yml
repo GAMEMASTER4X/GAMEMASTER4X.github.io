@@ -1,7 +1,12 @@
 name: Sync Modrinth creator data
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-modrinth.mjs"
+      - ".github/workflows/sync-modrinth.yml"
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
