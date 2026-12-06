@@ -1,0 +1,67 @@
+name: Cross-file integration audit
+on:
+  push:
+    branches: [main, 'audit/**']
+    paths:
+      - 'app.js'
+      - 'styles.css'
+      - 'theme.js'
+      - 'index.html'
+      - 'about/index.html'
+      - 'privacy/index.html'
+      - 'terms/index.html'
+      - 'scripts/browser-audit.mjs'
+      - 'tests/**'
+      - '.github/workflows/integration-audit.yml'
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'styles.css'
+      - 'theme.js'
+      - 'index.html'
+      - 'about/index.html'
+      - 'privacy/index.html'
+      - 'terms/index.html'
+      - 'scripts/browser-audit.mjs'
+      - 'tests/**'
+      - '.github/workflows/integration-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cross-file-audit-\${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate frontend and sync script syntax
+        run: |
+          node --check app.js
+          node --check theme.js
+          node --check scripts/sync-modrinth.mjs
+          node --check scripts/browser-audit.mjs
+      - name: Run all regression and integration tests
+        run: node --test tests/*.test.mjs
+  browser-audit:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install isolated browser audit dependencies
+        run: npm install --no-save --no-package-lock playwright @axe-core/playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Audit routes, themes and target viewports
+        run: node scripts/browser-audit.mjs
