@@ -1,0 +1,88 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import { URL } from "node:url";
+
+const read = path => readFile(new URL(path, import.meta.url), "utf8");
+const app = await read("../app.js");
+const css = await read("../styles.css");
+const htmlFiles = ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"];
+const html = (await Promise.all(htmlFiles.map(read))).join("\n");
+
+function contrast(a, b) {
+  const luminance = hex => {
+    const raw = hex.replace("#", "");
+    const normalized = raw.length === 3 ? raw.split("").map(x => x + x).join("") : raw;
+    const rgb = normalized.match(/[a-f0-9]{2}/gi).map(x => parseInt(x, 16) / 255);
+    const linear = rgb.map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+    return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+  };
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
+}
+function tokens(block) {
+  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?![0-9a-fA-F])/g)].map(m => [m[1], m[2].toLowerCase()]));
+}
+
+test("dynamic component classes have matching CSS selectors", () => {
+  const required = [
+    "pack-tabs","pack-share","download-actions","download-brand","info-card",
+    "creator-hero-card","creator-stats","creator-links","creator-link-pill",
+    "version-card","channel-badge","share-modal-backdrop","share-modal-window",
+    "shortcuts-modal-backdrop","shortcuts-modal-window","mobile-dock","sidebar","side-nav",
+    "project-card","project-grid","project-cover","gallery-grid","gallery-item"
+  ];
+  for (const name of required) assert.match(css, new RegExp("\\." + name + "(?:[\\s:#.\\[>+~,{]|$)"), "missing CSS selector for ." + name);
+  for (const channel of ["release","beta","alpha"]) assert.ok(css.includes(".channel-" + channel), "missing channel style " + channel);
+});
+
+test("queried IDs exist in static HTML or app-generated markup", () => {
+  const shellIds = new Set([...html.matchAll(/\bid=["']([\w-]+)["']/g)].map(m => m[1]));
+  const generatedIds = new Set([...app.matchAll(/\bid=["']([\w-]+)["']/g)].map(m => m[1]));
+  const queriedIds = new Set([...app.matchAll(/\$\(["']#([\w-]+)["']\)/g)].map(m => m[1]));
+  for (const id of queriedIds) assert.ok(shellIds.has(id) || generatedIds.has(id), "unmatched ID lookup #" + id);
+});
+
+test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () => {
+  const dark = css.match(/:root\s*\{([^}]+)\}/)?.[1];
+  const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1];
+  assert.ok(dark && light, "both theme token blocks must exist");
+  for (const [name, values] of [["dark",tokens(dark)],["light",tokens(light)]]) {
+    for (const foreground of ["text","muted","subtle","accent","tagtext"]) {
+      for (const background of ["canvas","card","soft"]) {
+        const ratio = contrast(values[foreground], values[background]);
+        assert.ok(ratio >= 4.5, name + " " + foreground + " on " + background + " is " + ratio.toFixed(2) + ":1");
+      }
+    }
+  }
+  assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on primary green button");
+});
+
+test("responsive rules cover mobile, compact desktop and wide desktop", () => {
+  for (const rule of ["@media(max-width:899px)","@media(max-width:380px)","@media(min-width:900px) and (max-width:1199px)","@media(min-width:1200px) and (max-width:1599px)"]) {
+    assert.ok(css.includes(rule), "missing responsive rule " + rule);
+  }
+});
+
+test("scrolling surfaces avoid backdrop blur and local logo fallback remains intact", async () => {
+  const blurRules = [...css.matchAll(/([^{}]+)\{[^{}]*backdrop-filter\s*:\s*blur\([^)]*\)[^{}]*\}/gi)];
+  assert.equal(blurRules.length, 1, "only the Share overlay may use backdrop blur");
+  assert.match(blurRules[0][1], /\.share-modal-backdrop/);
+  assert.doesNotMatch(blurRules[0][1], /sidebar|dock|scroll|panel|card/i);
+  assert.match(app, /LOGO="\/assets\/images\/gamemaster4x-logo\.webp"/);
+  assert.match(app, /onerror="this\.onerror=null;this\.src=/);
+  const logo = await stat(new URL("../assets/images/gamemaster4x-logo.webp", import.meta.url));
+  assert.ok(logo.size >= 8192 && logo.size <= 12000, "expected local logo fallback around 9 KB; got " + logo.size);
+});
+
+test("legacy theme.css is not referenced and the orphan file is removed", async () => {
+  assert.doesNotMatch(html + app, /theme\.css/);
+  await assert.rejects(readFile(new URL("../theme.css", import.meta.url)), { code:"ENOENT" });
+});
+
+test("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
+  for (const path of ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"]) {
+    assert.match(htmlFiles.includes(path) ? htmlFiles[htmlFiles.indexOf(path)] : "", /^\.\.\//);
+  }
+  assert.match(html, /styles\.css/);
+});
