@@ -6,7 +6,6 @@ import { URL } from "node:url";
 const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 const shell = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const about = await readFile(new URL("../about/index.html", import.meta.url), "utf8");
 
 function contrast(a, b) {
   const luminance = hex => {
@@ -20,7 +19,7 @@ function contrast(a, b) {
   return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
 }
 function vars(block) {
-  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map(m => [m[1], m[2].toLowerCase()]));
+  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})(?![0-9a-fA-F])/g)].map(m => [m[1], m[2].toLowerCase()]));
 }
 
 test("Pack Detail, Creator, Share, Shortcuts, Dock and Sidebar classes have matching CSS selectors", () => {
@@ -41,17 +40,16 @@ test("all static app ID lookups exist in the shell or generated app markup", () 
   for (const id of queriedIds) assert.ok(shellIds.has(id) || generatedIds.has(id), "unmatched app ID lookup #" + id);
 });
 
-test("all generated app classes resolve to a CSS selector or a documented parent style", () => {
+test("all generated app classes resolve to a CSS selector", () => {
   const classes = new Set();
   for (const match of app.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
-    for (const name of match[1].split(/\s+/)) if (name && !name.includes("${")) classes.add(name);
+    for (const name of match[1].split(/\s+/)) if (name && !name.includes("$" + "{")) classes.add(name);
   }
-  for (const match of app.matchAll(/classList\.(?:add|remove|toggle)\\(([^)]*)\\)/g)) {
+  for (const match of app.matchAll(/classList\.(?:add|remove|toggle)\(([^)]*)\)/g)) {
     for (const name of match[1].matchAll(/["']([^"']+)["']/g)) classes.add(name[1]);
   }
-  for (const match of app.matchAll(/liveImg\([\\s\\S]{0,220}?,\s*["']([^"']+)["']/g)) if (match[1]) classes.add(match[1]);
-  const parentStyled = new Set(["lightbox-next", "lightbox-prev"]);
-  const missing = [...classes].filter(name => name !== "channel-" && !parentStyled.has(name) && !css.includes("." + name));
+  for (const match of app.matchAll(/liveImg\([^,]+,\s*["']([^"']+)["']/g)) if (match[1]) classes.add(match[1]);
+  const missing = [...classes].filter(name => name !== "channel-" && !css.includes("." + name));
   assert.deepEqual(missing, []);
 });
 
@@ -63,7 +61,7 @@ test("Release, Beta and Alpha dynamic channel classes all have styling", () => {
 });
 
 test("legacy orphan selectors and the unreferenced theme stylesheet are removed", async () => {
-  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","pack-topline-label","snapshot-switch","sort-select","toggle-track","stat-live-label"]) {
+  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","pack-topline-label","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","snapshot-switch","sort-select","toggle-track","stat-live-label"]) {
     assert.ok(!css.includes("." + name), "orphan CSS selector remains: ." + name);
   }
   for (const path of ["../index.html","../about/index.html","../app.js","../README.md"]) {
