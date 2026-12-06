@@ -77,7 +77,7 @@ try {
         const state = await page.evaluate(() => {
           const doc = document.documentElement;
           const duplicateIds = [...document.querySelectorAll("[id]")].map(x => x.id).filter((id, i, all) => all.indexOf(id) !== i);
-          const brokenImages = [...document.images].filter(img => img.complete && img.naturalWidth === 0).map(img => img.currentSrc || img.src);
+          const brokenImages = [...document.images].filter(img => img.getAttribute("src")?.trim() && img.complete && img.naturalWidth === 0).map(img => img.currentSrc || img.src);
           const clippedHeadings = [...document.querySelectorAll("h1,h2,h3")].filter(el => {
             const r = el.getBoundingClientRect(), style = getComputedStyle(el);
             return r.width > 0 && style.display !== "none" && el.scrollWidth > el.clientWidth + 2;
@@ -106,6 +106,13 @@ try {
         }
         checks++;
       }
+      await page.locator('[data-tab="versions"]').click();
+      await page.locator("#pack-info .info-card").waitFor({ timeout:5000 });
+      await page.locator(".version-card").first().waitFor({ timeout:5000 });
+      const badgeKinds = await page.locator(".channel-badge").evaluateAll(nodes => nodes.map(node => node.textContent.trim()));
+      if (!badgeKinds.includes("release") || !badgeKinds.includes("beta")) throw new Error(theme + " " + width + ": Release/Beta version badges did not render");
+      const versionContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+      if (versionContrast.violations.length) throw new Error(theme + " " + width + ": version badge contrast violation");
       await page.locator("#share").click();
       await page.locator(".share-modal-window").waitFor({ timeout:5000 });
       const shareContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
