@@ -88,9 +88,21 @@ try {
             const r = el.getBoundingClientRect(), style = getComputedStyle(el);
             return r.width > 0 && style.display !== "none" && !(style.textOverflow === "ellipsis" && style.overflowX === "hidden") && el.scrollWidth > el.clientWidth + 2;
           }).map(el => el.textContent.trim().slice(0,80));
+          const textBlocks = [...document.querySelectorAll("h1,h2,h3,h4,p,small,dt,dd,li")].filter(el => {
+            const r = el.getBoundingClientRect(), style = getComputedStyle(el);
+            return el.textContent.trim() && r.width > 1 && r.height > 1 && style.display !== "none" && style.visibility !== "hidden" && !["absolute","fixed"].includes(style.position);
+          });
+          const overlappingText = [];
+          for (let i=0;i<textBlocks.length;i++) for (let j=i+1;j<textBlocks.length;j++) {
+            const a=textBlocks[i], b=textBlocks[j];
+            if (a.parentElement!==b.parentElement) continue;
+            const x=a.getBoundingClientRect(), y=b.getBoundingClientRect();
+            const w=Math.min(x.right,y.right)-Math.max(x.left,y.left), h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);
+            if (w>2 && h>2) overlappingText.push(a.textContent.trim().slice(0,35)+" <> "+b.textContent.trim().slice(0,35));
+          }
           return {
             width: innerWidth, scrollWidth: Math.max(doc.scrollWidth, document.body.scrollWidth),
-            duplicateIds, brokenImages, clippedHeadings,
+            duplicateIds, brokenImages, clippedHeadings, overlappingText,
             cssRules: [...document.styleSheets].filter(s => s.href?.includes("/styles.css")).map(s => { try { return s.cssRules.length; } catch(e) { return -1; } })
           };
         });
@@ -104,6 +116,7 @@ try {
         if (state.duplicateIds.length) throw new Error(theme + " " + width + " " + hash + ": duplicate IDs " + state.duplicateIds.join(","));
         if (state.brokenImages.length) throw new Error(theme + " " + width + " " + hash + ": broken images " + state.brokenImages.join(","));
         if (state.clippedHeadings.length) throw new Error(theme + " " + width + " " + hash + ": clipped headings " + state.clippedHeadings.join(" | "));
+        if (state.overlappingText.length) throw new Error(theme + " " + width + " " + hash + ": overlapping text " + state.overlappingText.join(" | "));
         if (!state.cssRules.length || state.cssRules[0] < 1) throw new Error("styles.css did not parse in browser");
         const contrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         if (contrast.violations.length) {
@@ -139,7 +152,7 @@ try {
     await context.close();
   }
   if (errors.length) throw new Error("Browser console/page errors:\n" + errors.join("\n"));
-  console.log("Browser integration audit passed: " + checks + " route/theme/viewport combinations; no overflow, duplicate IDs, broken images, clipped headings, contrast violations, CSS parse failures or console warnings/errors.");
+  console.log("Browser integration audit passed: " + checks + " route/theme/viewport combinations; no overflow, duplicate IDs, broken images, clipped or overlapping text, contrast violations, CSS parse failures or console warnings/errors.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
