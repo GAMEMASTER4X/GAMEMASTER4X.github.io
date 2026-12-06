@@ -46,9 +46,9 @@ async function auditVersionChannelButtons(page, theme, width) {
   await page.evaluate(() => {
     const host = document.createElement("div");
     host.id = "__version-channel-audit-fixture";
-    host.style.cssText = "position:fixed;z-index:2147483647;top:8px;left:8px;display:flex;gap:8px;padding:8px;background:var(--card)";
+    host.style.cssText = "position:fixed;z-index:2147483647;top:8px;left:8px;width:calc(100vw - 16px);display:flex;gap:4px;padding:4px;background:var(--card)";
     host.innerHTML = ["release", "beta", "alpha"].map(channel => `
-      <a class="button primary version-download channel-${channel}" href="#channel-audit">${channel}</a>
+      <a class="button primary version-download channel-${channel}" style="flex:1 1 0;width:auto;min-width:0;margin:0;padding:8px 4px" href="#channel-audit">${channel}</a>
     `).join("");
     document.body.appendChild(host);
   });
