@@ -616,6 +616,7 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 :root[data-theme=light] .pack-tabs{background:var(--card)}
 :root[data-theme=light] .button.secondary,:root[data-theme=light] .icon-button{background:var(--soft)}
 :root[data-theme=light] .official-button,:root[data-theme=light] .button.primary,:root[data-theme=light] .creator-modrinth-button{background:var(--download);border-color:var(--download);color:#fff}
+:root[data-theme=light] .button.primary.creator-modrinth-button{color:#062F1B}
 :root[data-theme=light] .download-actions .button.primary{background:var(--download);border-color:var(--download);box-shadow:0 3px 0 var(--download-edge),0 6px 14px rgba(0,130,69,.22)}
 :root[data-theme=light] .creator-cover-strip{background:linear-gradient(112deg,#047857 0%,#0F766E 52%,#10B981 100%)}
 :root[data-theme=light] .creator-cover-glow{opacity:.48}
