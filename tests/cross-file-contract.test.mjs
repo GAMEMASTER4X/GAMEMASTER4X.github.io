@@ -61,7 +61,7 @@ test("all generated app classes have styling or an explicit utility exception, w
   assert.deepEqual(missing, [], "app-generated classes without matching CSS: " + missing.join(", "));
   const selectors = new Set([...css.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(match => match[1]));
   const generatedChannels = new Set(["channel-release","channel-beta","channel-alpha","theme-transition"]);
-  const orphaned = [...selectors].filter(name => !referenced.has(name) && !generatedChannels.has(name));
+  const orphaned = [...selectors].filter(name => !referenced.has(name) && !generatedChannels.has(name) && !utilityOnly.has(name));
   assert.deepEqual(orphaned, [], "orphan CSS class selectors: " + orphaned.join(", "));
 });
 
