@@ -159,6 +159,8 @@ async function creator(id, { fetchImpl, sleepImpl, throttle, previous, logger })
   if (!Array.isArray(rawProjects)) throw new Error("Invalid Modrinth project list for " + id);
   const previousProjects = new Map((previous?.projects || []).map(project => [project.id, project]));
   const projects = await Promise.all(rawProjects.map(async project => {
+    // Fetch the version endpoint for every project, regardless of its creator ID.
+    // Empty responses are saved as empty arrays; the frontend retries those live on demand.
     let versions;
     try {
       versions = await api("/project/" + encodeURIComponent(project.id) + "/version", { fetchImpl, sleepImpl, throttle });
