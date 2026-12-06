@@ -7,11 +7,12 @@ const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 const shell = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const about = await readFile(new URL("../about/index.html", import.meta.url), "utf8");
-const markup = shell + "\n" + about + "\n" + app;
 
 function contrast(a, b) {
   const luminance = hex => {
-    const rgb = hex.match(/[a-f0-9]{2}/gi).map(x => parseInt(x, 16) / 255);
+    const raw = hex.replace("#", "");
+    const normalized = raw.length === 3 ? raw.split("").map(x => x + x).join("") : raw;
+    const rgb = normalized.match(/[a-f0-9]{2}/gi).map(x => parseInt(x, 16) / 255);
     const linear = rgb.map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
     return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
   };
@@ -42,13 +43,13 @@ test("all static app ID lookups exist in the shell or generated app markup", () 
 
 test("all generated app classes resolve to a CSS selector or a documented parent style", () => {
   const classes = new Set();
-  for (const match of app.matchAll(/class\\s*=\\s*["']([^"']+)["']/g)) {
-    for (const name of match[1].split(/\\s+/)) if (name && !name.includes("${")) classes.add(name);
+  for (const match of app.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
+    for (const name of match[1].split(/\s+/)) if (name && !name.includes("${")) classes.add(name);
   }
-  for (const match of app.matchAll(/classList\\.(?:add|remove|toggle)\\(([^)]*)\\)/g)) {
+  for (const match of app.matchAll(/classList\.(?:add|remove|toggle)\\(([^)]*)\\)/g)) {
     for (const name of match[1].matchAll(/["']([^"']+)["']/g)) classes.add(name[1]);
   }
-  for (const match of app.matchAll(/liveImg\\([\\s\\S]{0,220}?,\\s*["']([^"']+)["']/g)) if (match[1]) classes.add(match[1]);
+  for (const match of app.matchAll(/liveImg\([\\s\\S]{0,220}?,\s*["']([^"']+)["']/g)) if (match[1]) classes.add(match[1]);
   const parentStyled = new Set(["lightbox-next", "lightbox-prev"]);
   const missing = [...classes].filter(name => name !== "channel-" && !parentStyled.has(name) && !css.includes("." + name));
   assert.deepEqual(missing, []);
@@ -62,7 +63,7 @@ test("Release, Beta and Alpha dynamic channel classes all have styling", () => {
 });
 
 test("legacy orphan selectors and the unreferenced theme stylesheet are removed", async () => {
-  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","sort-select","toggle-track"]) {
+  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","pack-topline-label","snapshot-switch","sort-select","toggle-track","stat-live-label"]) {
     assert.ok(!css.includes("." + name), "orphan CSS selector remains: ." + name);
   }
   for (const path of ["../index.html","../about/index.html","../app.js","../README.md"]) {
