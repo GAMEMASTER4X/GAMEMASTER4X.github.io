@@ -897,3 +897,9 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 :root[data-theme=light] .share-copy-row .button.primary:hover,
 :root[data-theme=light] .share-copy-row .button.primary:focus-visible,
 :root[data-theme=light] .share-copy-row .button.copied{color:#062F1B}
+
+/* ID-level override wins over the generic light-theme primary-button white label rule. */
+:root[data-theme=light] #share-copy,
+:root[data-theme=light] #share-copy:hover,
+:root[data-theme=light] #share-copy:focus-visible,
+:root[data-theme=light] #share-copy.copied{color:#062F1B}

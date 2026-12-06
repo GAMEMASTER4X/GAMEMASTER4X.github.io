@@ -81,7 +81,7 @@ import { readFile } from "node:fs/promises";
 test("light-theme Modrinth and Share actions use AA-safe labels on reference emerald", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /:root\[data-theme=light\] \.official-button,[\s\S]*?color:#062F1B/);
-  assert.match(css, /:root\[data-theme=light\] \.share-copy-row \.button\.primary,[\s\S]*?\.share-copy-row \.button\.copied\{color:#062F1B\}/);
+  assert.match(css, /:root\[data-theme=light\] #share-copy,[\s\S]*?#share-copy\.copied\{color:#062F1B\}/);
   const luminance = hex => {
     const values = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
     const linear = values.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
