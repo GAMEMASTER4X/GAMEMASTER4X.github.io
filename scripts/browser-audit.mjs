@@ -129,7 +129,11 @@ try {
       if (shareContrast.violations.length) throw new Error(theme + " " + width + ": Share modal contrast violation");
       await page.locator(".share-modal-close").click();
       if (width >= 900) {
-        await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", shiftKey:true, bubbles:true })));
+        await page.evaluate(() => {
+          const nativeMatchMedia = window.matchMedia.bind(window);
+          window.matchMedia = query => query.includes("(hover: hover) and (pointer: fine)") ? { matches:true, media:query } : nativeMatchMedia(query);
+          document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", shiftKey:true, bubbles:true }));
+        });
         await page.locator(".shortcuts-modal-window").waitFor({ timeout:5000 });
         const shortcutContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         if (shortcutContrast.violations.length) throw new Error(theme + " " + width + ": Shortcuts modal contrast violation");
