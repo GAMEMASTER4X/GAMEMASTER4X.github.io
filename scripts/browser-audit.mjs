@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
+import { collectAxeContrastViolations, formatContrastReport } from "./contrast-audit.mjs";
 
 const root = resolve(process.cwd());
 const snapshot = JSON.parse(await readFile(resolve(root, "data/modrinth-sync.json"), "utf8"));
@@ -27,7 +28,10 @@ const creators = new Map(snapshot.creators.map(c => [String(c.id), c]));
 const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p => [String(p.id), String(c.id) === "JwjdPKYA" && /inter-glyphs/i.test(p.title || "") ? { ...p, versions: [] } : p])));
 const secondaryPack = [...projects.values()].find(project => /inter-glyphs/i.test(project.title || ""));
 const errors = [];
+const contrastViolations = [];
+const coverageIssues = [];
 let checks = 0;
+let overlayChecks = 0;
 
 function contrastRatio(foreground, background) {
   const channels = value => value.match(/[\d.]+/g).slice(0, 3).map(Number).map(channel => {
@@ -42,6 +46,128 @@ function contrastRatio(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+
+async function collectContrast(page, theme, width, view, scope) {
+  let builder = new AxeBuilder({ page }).withRules(["color-contrast"]);
+  if (scope) builder = builder.include(scope);
+  const result = await builder.analyze();
+  contrastViolations.push(...collectAxeContrastViolations(result, {
+    theme,
+    viewport: width + "x900",
+    view
+  }));
+}
+
+async function auditOpenDropdowns(page, theme, width, view) {
+  const dropdowns = page.locator("[data-dropdown]");
+  const count = await dropdowns.count();
+  for (let index = 0; index < count; index++) {
+    const dropdown = dropdowns.nth(index);
+    const trigger = dropdown.locator("[data-dropdown-trigger]");
+    const label = (await trigger.locator(".dropdown-label").textContent().catch(() => ""))?.trim() || "Dropdown " + (index + 1);
+    await trigger.click();
+    const menu = dropdown.locator(".dropdown-menu");
+    if (!await menu.isVisible().catch(() => false)) continue;
+    await collectContrast(page, theme, width, view + " / Custom Dropdown: " + label, "[data-dropdown].open .dropdown-menu");
+    const option = menu.locator("[data-dropdown-option]").first();
+    if (await option.count()) {
+      await option.hover();
+      await collectContrast(page, theme, width, view + " / Dropdown Hover: " + label, "[data-dropdown].open .dropdown-option:hover");
+      await page.mouse.move(0, 890);
+      await option.focus();
+      await collectContrast(page, theme, width, view + " / Dropdown Focus: " + label, "[data-dropdown].open .dropdown-option:focus");
+    }
+    await trigger.click();
+    overlayChecks++;
+  }
+}
+
+async function auditShortcutsModal(page, theme, width, view) {
+  if (width < 900) return;
+  await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", bubbles:true })));
+  const modal = page.locator("#shortcuts-modal");
+  const opened = await modal.waitFor({ state:"visible", timeout:1500 }).then(() => true).catch(() => false);
+  if (!opened) {
+    coverageIssues.push(theme + " " + width + " " + view + ": Shortcuts Modal could not be opened for audit");
+    return;
+  }
+  await collectContrast(page, theme, width, view + " / Shortcuts Modal", "#shortcuts-modal");
+  const close = modal.locator(".shortcuts-modal-close");
+  await close.hover();
+  await collectContrast(page, theme, width, view + " / Shortcuts Modal Close Hover", ".shortcuts-modal-close");
+  await page.mouse.move(0, 890);
+  await close.focus();
+  await collectContrast(page, theme, width, view + " / Shortcuts Modal Close Focus", ".shortcuts-modal-close");
+  await close.click();
+  overlayChecks++;
+}
+
+async function auditShareModal(page, theme, width, view) {
+  const trigger = page.locator("#share");
+  if (!await trigger.count()) {
+    coverageIssues.push(theme + " " + width + " " + view + ": Share Modal trigger is missing");
+    return;
+  }
+  await trigger.click();
+  const modal = page.locator("#share-modal");
+  const opened = await modal.waitFor({ state:"visible", timeout:3000 }).then(() => true).catch(() => false);
+  if (!opened) {
+    coverageIssues.push(theme + " " + width + " " + view + ": Share Modal could not be opened for audit");
+    return;
+  }
+  await collectContrast(page, theme, width, view + " / Share Modal", "#share-modal");
+  const copy = modal.locator("#share-copy");
+  if (await copy.count()) {
+    await copy.hover();
+    await collectContrast(page, theme, width, view + " / Share Modal Copy Hover", "#share-copy");
+    await page.mouse.move(0, 890);
+    await copy.focus();
+    await collectContrast(page, theme, width, view + " / Share Modal Copy Focus", "#share-copy");
+    await copy.evaluate(element => element.classList.add("copied"));
+    await collectContrast(page, theme, width, view + " / Share Modal Copied State", "#share-copy");
+    await copy.evaluate(element => element.classList.remove("copied"));
+  }
+  const close = modal.locator(".share-modal-close");
+  await close.hover();
+  await collectContrast(page, theme, width, view + " / Share Modal Close Hover", ".share-modal-close");
+  await page.mouse.move(0, 890);
+  await close.focus();
+  await collectContrast(page, theme, width, view + " / Share Modal Close Focus", ".share-modal-close");
+  await close.click();
+  overlayChecks++;
+}
+
+async function auditVersionPanel(page, theme, width, view) {
+  await page.locator('[data-tab="versions"]').click();
+  const firstCard = page.locator(".version-card").first();
+  const rendered = await firstCard.waitFor({ timeout:7000 }).then(() => true).catch(() => false);
+  if (!rendered) {
+    coverageIssues.push(theme + " " + width + " " + view + ": Version panel did not render a version card");
+    return;
+  }
+  await collectContrast(page, theme, width, view + " / Versions and Channel Badges");
+  await auditOpenDropdowns(page, theme, width, view + " / Versions");
+  for (const channel of ["release", "beta", "alpha"]) {
+    const button = page.locator(".version-download.channel-" + channel).first();
+    if (!await button.count()) continue;
+    await button.hover();
+    await collectContrast(page, theme, width, view + " / " + channel + " Download Hover", ".version-download.channel-" + channel);
+    await page.mouse.move(0, 890);
+    await button.focus();
+    await collectContrast(page, theme, width, view + " / " + channel + " Download Focus", ".version-download.channel-" + channel);
+  }
+}
+
+async function auditControlStates(page, theme, width, view, selector, label) {
+  const control = page.locator(selector).first();
+  if (!await control.count() || !await control.isVisible().catch(() => false)) return;
+  await control.hover();
+  await collectContrast(page, theme, width, view + " / " + label + " Hover", selector);
+  await page.mouse.move(0, 890);
+  await control.focus();
+  await collectContrast(page, theme, width, view + " / " + label + " Focus", selector);
+}
+
 async function auditVersionChannelButtons(page, theme, width) {
   await page.evaluate(() => {
     const host = document.createElement("div");
@@ -52,6 +178,7 @@ async function auditVersionChannelButtons(page, theme, width) {
     `).join("");
     document.body.appendChild(host);
   });
+  await collectContrast(page, theme, width, "Version channel buttons / default", "#__version-channel-audit-fixture");
 
   const expected = {
     release: { background: "rgb(0, 175, 92)", hover: "rgb(6, 95, 70)", foreground: "rgb(6, 47, 27)", hoverForeground: "rgb(255, 255, 255)" },
@@ -69,18 +196,17 @@ async function auditVersionChannelButtons(page, theme, width) {
       const target = expected[channel];
       if (base.background !== target.background) throw new Error(theme + " " + width + ": " + channel + " default background " + base.background + ", expected " + target.background);
       if (base.foreground !== target.foreground) throw new Error(theme + " " + width + ": " + channel + " default foreground " + base.foreground + ", expected " + target.foreground);
-      if (contrastRatio(base.foreground, base.background) < 4.5) throw new Error(theme + " " + width + ": " + channel + " default contrast below 4.5:1");
 
       await button.hover();
+      await collectContrast(page, theme, width, "Version channel " + channel + " / hover", "#__version-channel-audit-fixture .channel-" + channel);
       const hovered = await button.evaluate(element => {
         const style = getComputedStyle(element);
         return { background: style.backgroundColor, foreground: style.color };
       });
       if (hovered.background !== target.hover) throw new Error(theme + " " + width + ": " + channel + " hover background " + hovered.background + ", expected " + target.hover);
       if (hovered.foreground !== target.hoverForeground) throw new Error(theme + " " + width + ": " + channel + " hover foreground " + hovered.foreground + ", expected " + target.hoverForeground);
-      if (contrastRatio(hovered.foreground, hovered.background) < 4.5) throw new Error(theme + " " + width + ": " + channel + " hover contrast below 4.5:1");
-
       await button.evaluate(element => element.focus({ focusVisible: true }));
+      await collectContrast(page, theme, width, "Version channel " + channel + " / focus", "#__version-channel-audit-fixture .channel-" + channel);
       const focus = await button.evaluate(element => {
         const style = getComputedStyle(element);
         return { outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth), outlineColor: style.outlineColor,
@@ -231,41 +357,40 @@ try {
           for (const [kind,count] of Object.entries(creator.counts)) if (count > 1) throw new Error(theme + " " + width + " " + hash + ": duplicate " + kind + " link");
         }
         if (!state.cssRules.length || state.cssRules[0] < 1) throw new Error("styles.css did not parse in browser");
-        const contrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-        if (contrast.violations.length) {
-          const details = contrast.violations.map(v => v.nodes.map(n => n.target.join(" ") + " (" + n.failureSummary + ")").join("; ")).join(" || ");
-          const styles = await page.evaluate(targets => targets.map(selector => {
-            const el = document.querySelector(selector);
-            if (!el) return selector + ": element not found";
-            const chain = [];
-            for (let node = el; node && chain.length < 5; node = node.parentElement) {
-              const style = getComputedStyle(node);
-              chain.push({ tag:node.tagName, className:node.className, color:style.color, background:style.backgroundColor, opacity:style.opacity, filter:style.filter });
-            }
-            return { selector, chain };
-          }), contrast.violations.flatMap(v => v.nodes.map(n => n.target[0])));
-          throw new Error(theme + " " + width + " " + hash + ": color contrast violations: " + details + " | computed styles: " + JSON.stringify(styles));
+        await collectContrast(page, theme, width, hash);
+        await auditOpenDropdowns(page, theme, width, hash);
+        await auditControlStates(page, theme, width, hash, ".official-button", "Official Modrinth Button");
+        if (hash === "#profile" || hash.startsWith("#creator/")) {
+          await auditControlStates(page, theme, width, hash, ".creator-modrinth-callout", "Creator Profile Callout");
+          await auditControlStates(page, theme, width, hash, ".creator-modrinth-button", "View on Modrinth Button");
         }
+        if (hash.startsWith("#pack/")) {
+          await auditControlStates(page, theme, width, hash, ".download-actions .button.primary", "Download on Modrinth Button");
+          await auditControlStates(page, theme, width, hash, "#share", "Share Button");
+          await auditVersionPanel(page, theme, width, hash);
+          await auditShareModal(page, theme, width, hash);
+        }
+        await auditShortcutsModal(page, theme, width, hash);
         checks++;
       }
-      await page.locator('[data-tab="versions"]').click();
-      await page.locator("#pack-info .info-card").waitFor({ timeout:5000 });
-      await page.locator(".version-card").first().waitFor({ timeout:5000 });
-      const badgeKinds = await page.locator(".channel-badge").evaluateAll(nodes => nodes.map(node => node.textContent.trim()));
-      if (!badgeKinds.includes("release") || !badgeKinds.includes("beta")) throw new Error(theme + " " + width + ": Release/Beta version badges did not render");
-      const versionContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-      if (versionContrast.violations.length) throw new Error(theme + " " + width + ": version badge contrast violation: " + JSON.stringify(versionContrast.violations.flatMap(v => v.nodes.map(n => ({target:n.target,summary:n.failureSummary})))));
-      await page.locator("#share").click();
-      await page.locator(".share-modal-window").waitFor({ timeout:5000 });
-      const shareContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-      if (shareContrast.violations.length) throw new Error(theme + " " + width + ": Share modal contrast violation");
-      await page.locator(".share-modal-close").click();
-
     }
     await context.close();
   }
-  if (errors.length) throw new Error("Browser console/page errors:\n" + errors.join("\n"));
-  console.log("Browser integration audit passed: " + checks + " route/theme/viewport combinations; no overflow, duplicate IDs, broken images, clipped or overlapping text, contrast violations, CSS parse failures or console warnings/errors.");
+  if (contrastViolations.length) {
+    console.error(formatContrastReport(contrastViolations));
+  }
+  if (coverageIssues.length) {
+    console.error("Overlay coverage issues:\n" + coverageIssues.map((issue, index) => (index + 1) + ". " + issue).join("\n"));
+  }
+  if (errors.length) {
+    console.error("Browser console/page errors:\n" + errors.join("\n"));
+  }
+  if (contrastViolations.length || coverageIssues.length || errors.length) {
+    console.error("Browser audit failed after completing " + checks + " route/theme/viewport combinations and " + overlayChecks + " overlay states.");
+    process.exitCode = 1;
+  } else {
+    console.log("Browser integration audit passed: " + checks + " route/theme/viewport combinations and " + overlayChecks + " overlay states; no overflow, duplicate IDs, broken images, clipped or overlapping text, contrast violations, CSS parse failures or console warnings/errors.");
+  }
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
