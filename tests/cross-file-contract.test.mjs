@@ -7,7 +7,8 @@ const read = path => readFile(new URL(path, import.meta.url), "utf8");
 const app = await read("../app.js");
 const css = await read("../styles.css");
 const htmlFiles = ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"];
-const html = (await Promise.all(htmlFiles.map(read))).join("\n");
+const html = (await Promise.all(htmlFiles.map(read))).join("
+");
 
 function contrast(a, b) {
   const luminance = hex => {
@@ -45,9 +46,12 @@ test("queried IDs exist in static HTML or app-generated markup", () => {
 
 
 test("all generated app classes have styling or an explicit utility exception, with no orphan CSS classes", () => {
-  const sources = app + "\n" + html;
-  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("\n");
-  const allCss = css + "\n" + inlineCss;
+  const sources = app + "
+" + html;
+  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("
+");
+  const allCss = css + "
+" + inlineCss;
   const referenced = new Set();
   for (const match of sources.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
     for (const name of match[1].split(/\s+/)) if (name && !name.includes("${")) referenced.add(name);
@@ -82,7 +86,18 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
   if (name === "light") assert.equal(values.card, "#ffffff");
 });
 
-test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {\n  const light = css.match(/:root\\[data-theme=light\\]\\s*\\{([^}]+)\\}/)?.[1];\n  assert.ok(light);\n  const values = tokens(light);\n  assert.equal(values.canvas, "#f0f8ff");\n  assert.equal(values.card, "#ffffff");\n  assert.equal(values.accent, "#047857");\n  assert.match(css, /--download-edge:#059669/);\n  assert.match(css, /html\\.theme-transition body/);\n});\n\ntest("responsive rules cover mobile, compact desktop and wide desktop", () => {
+test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {
+  const light = css.match(/:root\\[data-theme=light\\]\\s*\\{([^}]+)\\}/)?.[1];
+  assert.ok(light);
+  const values = tokens(light);
+  assert.equal(values.canvas, "#f0f8ff");
+  assert.equal(values.card, "#ffffff");
+  assert.equal(values.accent, "#047857");
+  assert.match(css, /--download-edge:#059669/);
+  assert.match(css, /html\\.theme-transition body/);
+});
+
+test("responsive rules cover mobile, compact desktop and wide desktop", () => {
   for (const rule of ["@media(max-width:899px)","@media(max-width:380px)","@media(min-width:900px) and (max-width:1199px)","@media(min-width:1200px) and (max-width:1599px)"]) {
     assert.ok(css.includes(rule), "missing responsive rule " + rule);
   }
@@ -104,7 +119,16 @@ test("legacy theme.css is not referenced and the orphan file is removed", async 
   await assert.rejects(readFile(new URL("../theme.css", import.meta.url)), { code:"ENOENT" });
 });
 
-test("legal pages expose the shared theme toggle and both theme palettes", () => {\n  for (const path of ["../privacy/index.html","../terms/index.html"]) {\n    const page = htmlFiles[htmlFiles.indexOf(path)];\n    assert.ok(page);\n  }\n  assert.match(html, /id="theme-toggle"/);\n  assert.match(html, /data-theme=light/);\n});\n\ntest("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
+test("legal pages expose the shared theme toggle and both theme palettes", () => {
+  for (const path of ["../privacy/index.html","../terms/index.html"]) {
+    const page = htmlFiles[htmlFiles.indexOf(path)];
+    assert.ok(page);
+  }
+  assert.match(html, /id="theme-toggle"/);
+  assert.match(html, /data-theme=light/);
+});
+
+test("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
   for (const path of ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"]) {
     assert.match(htmlFiles.includes(path) ? htmlFiles[htmlFiles.indexOf(path)] : "", /^\.\.\//);
   }
