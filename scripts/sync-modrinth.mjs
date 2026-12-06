@@ -9,7 +9,7 @@ export const IDS = ["2as4YvSu", "JwjdPKYA", "aiGzqKMW"];
 export const PROFILE_FIELDS = ["id", "username", "name", "avatar_url", "bio", "followers", "created", "role"];
 export const PROJECT_FIELDS = ["id", "slug", "title", "description", "body", "icon_url", "gallery", "downloads", "updated", "published", "categories", "additional_categories", "game_versions", "loaders", "project_type", "license", "discord_url", "source_url", "wiki_url", "issues_url"];
 const OUT = resolve("data/modrinth-sync.json");
-const REQUEST_GAP_MS = 150;
+const REQUEST_GAP_MS = 250;
 const MAX_ATTEMPTS = 4;
 
 function wait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
