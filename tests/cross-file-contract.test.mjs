@@ -154,8 +154,6 @@ test("primary emerald calls-to-action use layered edge depth and retain a presse
   assert.match(css, /--download-depth:\s*#[0-9a-fA-F]{6}/);
   assert.match(css, /--download-outline:\s*[^;]+/);
   assert.match(css, /\.download-actions \.button\.primary,\s*\.official-button,\s*\.creator-modrinth-button\s*\{[^}]*box-shadow:[^}]*var\(--download-depth\)[^}]*inset/s);
-  assert.match(css, /\.download-actions \.button\.primary:active\s*\{[^}]*translateY\(3px\)/);
-  assert.match(css, /\.official-button:active\s*\{[^}]*translateY\(3px\)/);
-  assert.match(css, /\.creator-modrinth-button:active\s*\{[^}]*translateY\(3px\)/);
+  assert.match(css, /\.download-actions \.button\.primary:active,\s*\.official-button:active,\s*\.creator-modrinth-button:active\s*\{[^}]*translateY\(3px\)/);
   assert.match(css, /\.download-actions \.button\.is-rippling:after\s*\{[^}]*download-ripple/);
 });
