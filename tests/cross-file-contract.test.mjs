@@ -77,10 +77,12 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
       }
     }
   }
-  assert.ok(contrast("#ffffff","#046c50") >= 4.5, "white text on primary green button");
+  assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on accessible emerald button");
+  assert.equal(values.canvas, name === "light" ? "#f0f8ff" : "#0b1117");
+  if (name === "light") assert.equal(values.card, "#ffffff");
 });
 
-test("responsive rules cover mobile, compact desktop and wide desktop", () => {
+test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {\n  const light = css.match(/:root\\[data-theme=light\\]\\s*\\{([^}]+)\\}/)?.[1];\n  assert.ok(light);\n  const values = tokens(light);\n  assert.equal(values.canvas, "#f0f8ff");\n  assert.equal(values.card, "#ffffff");\n  assert.equal(values.accent, "#047857");\n  assert.match(css, /--download-edge:#059669/);\n  assert.match(css, /html\\.theme-transition body/);\n});\n\ntest("responsive rules cover mobile, compact desktop and wide desktop", () => {
   for (const rule of ["@media(max-width:899px)","@media(max-width:380px)","@media(min-width:900px) and (max-width:1199px)","@media(min-width:1200px) and (max-width:1599px)"]) {
     assert.ok(css.includes(rule), "missing responsive rule " + rule);
   }
@@ -102,7 +104,7 @@ test("legacy theme.css is not referenced and the orphan file is removed", async 
   await assert.rejects(readFile(new URL("../theme.css", import.meta.url)), { code:"ENOENT" });
 });
 
-test("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
+test("legal pages expose the shared theme toggle and both theme palettes", () => {\n  for (const path of ["../privacy/index.html","../terms/index.html"]) {\n    const page = htmlFiles[htmlFiles.indexOf(path)];\n    assert.ok(page);\n  }\n  assert.match(html, /id="theme-toggle"/);\n  assert.match(html, /data-theme=light/);\n});\n\ntest("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
   for (const path of ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"]) {
     assert.match(htmlFiles.includes(path) ? htmlFiles[htmlFiles.indexOf(path)] : "", /^\.\.\//);
   }
