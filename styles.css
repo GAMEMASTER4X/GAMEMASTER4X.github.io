@@ -36,7 +36,7 @@
 
 /* Real creator mark and floating mobile navigation */
 .mobile-logo{width:39px;height:39px;display:block;object-fit:contain;border-radius:10px;background:var(--card)}
-.mobile-dock .active{color:#059669;background:rgba(16,185,129,.14)}
+
 @media(max-width:899px){.mobile-logo{width:33px;height:33px;border-radius:10px}.mobile-dock{inset:auto 14px max(12px,env(safe-area-inset-bottom));border-radius:22px}}
 
 
