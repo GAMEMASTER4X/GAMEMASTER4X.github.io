@@ -531,3 +531,8 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 }
 
 .creator-link[data-creator-id]{cursor:pointer}.creator-link[data-creator-id]:hover .creator-name{color:var(--accent)}
+
+.download-actions .button.primary:before{content:"";position:absolute;z-index:0;top:50%;left:50%;width:175%;height:175%;pointer-events:none;transform:translate(-50%,-50%);opacity:.42;animation:download-panel-spin 4.5s linear infinite;background:linear-gradient(135deg,rgba(110,231,183,.42) 0%,rgba(16,185,129,.08) 50%,rgba(52,211,153,.32) 100%)}
+.download-actions .button.primary:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transform:scale(.15);background:radial-gradient(circle at var(--ripple-x,50%) var(--ripple-y,50%),rgba(255,255,255,.48),rgba(255,255,255,.12) 22%,transparent 58%)}
+@keyframes download-panel-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes download-ripple{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1.8)}}
