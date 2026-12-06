@@ -103,7 +103,7 @@
 .project-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
 .filter-pill{min-height:30px;padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
 .filter-pill:hover{border-color:var(--accent);color:var(--text)}
-.filter-pill.active{border-color:rgba(0,175,92,.45);background:rgba(0,175,92,.12);color:var(--accent)}
+.filter-pill.active{border-color:rgba(0,175,92,.45);background:rgba(0,175,92,.12);color:var(--accent-text)}
 .feed-toolbar .custom-dropdown{margin-left:auto}
 .feed-toolbar .dropdown-trigger{min-width:190px}
 .versions-toolbar .custom-dropdown{min-width:0}
