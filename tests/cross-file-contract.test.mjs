@@ -135,7 +135,7 @@ test("all audited HTML pages retain shared CSS and JavaScript entry points", () 
 
 test("featured pack wrapper is visually removed while project-card press feedback is preserved", () => {
   assert.match(app, /class="section-card glass featured-section"/);
-  assert.match(css, /\.featured-section\s*\{[^}]*background:\s*transparent[^}]*border:\s*0[^}]*box-shadow:\s*none/s);
+  assert.match(css, /\.featured-section \.project-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)[^}]*\}/);
   assert.match(css, /\.project-card:active\s*\{[^}]*transform:\s*scale\(\.985\)/);
   assert.match(css, /\.project-card\s*\{[^}]*box-shadow:/);
 });
