@@ -56,11 +56,11 @@ test("all generated app classes have styling or an explicit utility exception, w
     for (const name of match[1].matchAll(/["']([^"']+)["']/g)) referenced.add(name[1]);
   }
   for (const match of app.matchAll(/liveImg\([^,]+,\s*["']([^"']+)["']/g)) if (match[1]) referenced.add(match[1]);
-  const utilityOnly = new Set(["channel-","stat-count","download-label","project-cover-image","gallery-image","theme-label","theme-symbol","lightbox-next","lightbox-prev"]);
+  const utilityOnly = new Set(["channel-","stat-count","download-label","project-cover-image","gallery-image","theme-label","theme-symbol","theme-transition","lightbox-next","lightbox-prev"]);
   const missing = [...referenced].filter(name => !utilityOnly.has(name) && !allCss.includes("." + name));
   assert.deepEqual(missing, [], "app-generated classes without matching CSS: " + missing.join(", "));
   const selectors = new Set([...css.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(match => match[1]));
-  const generatedChannels = new Set(["channel-release","channel-beta","channel-alpha"]);
+  const generatedChannels = new Set(["channel-release","channel-beta","channel-alpha","theme-transition"]);
   const orphaned = [...selectors].filter(name => !referenced.has(name) && !generatedChannels.has(name));
   assert.deepEqual(orphaned, [], "orphan CSS class selectors: " + orphaned.join(", "));
 });
@@ -76,8 +76,21 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
         assert.ok(ratio >= 4.5, name + " " + foreground + " on " + background + " is " + ratio.toFixed(2) + ":1");
       }
     }
+    assert.equal(values.canvas, name === "light" ? "#f0f8ff" : "#0b1117");
+    if (name === "light") assert.equal(values.card, "#ffffff");
   }
-  assert.ok(contrast("#ffffff","#046c50") >= 4.5, "white text on primary green button");
+  assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on accessible emerald button");
+});
+
+test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {
+  const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1];
+  assert.ok(light);
+  const values = tokens(light);
+  assert.equal(values.canvas, "#f0f8ff");
+  assert.equal(values.card, "#ffffff");
+  assert.equal(values.accent, "#047857");
+  assert.match(css, /--download-edge:#059669/);
+  assert.match(css, /html\.theme-transition body/);
 });
 
 test("responsive rules cover mobile, compact desktop and wide desktop", () => {
@@ -100,6 +113,16 @@ test("scrolling surfaces avoid backdrop blur and local logo fallback remains int
 test("legacy theme.css is not referenced and the orphan file is removed", async () => {
   assert.doesNotMatch(html + app, /theme\.css/);
   await assert.rejects(readFile(new URL("../theme.css", import.meta.url)), { code:"ENOENT" });
+});
+
+test("legal pages expose the shared theme toggle and both theme palettes", () => {
+  for (const path of ["../privacy/index.html","../terms/index.html"]) {
+    const page = htmlFiles[htmlFiles.indexOf(path)];
+    assert.ok(page);
+  }
+  assert.ok((html.match(/id="theme-toggle"/g) || []).length >= 2);
+  assert.ok((html.match(/src="\/theme\.js"/g) || []).length >= 2);
+  assert.match(html, /data-theme=light/);
 });
 
 test("all audited HTML pages retain shared CSS and JavaScript entry points", () => {
