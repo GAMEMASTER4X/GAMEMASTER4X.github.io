@@ -402,3 +402,7 @@
  .button.primary:active,.button.curseforge:active,.version-download:active{transform:none!important}
  .cta-ripple{display:none!important}
 }
+
+.platform-link[href*="modrinth.com"]{position:relative;box-shadow:0 3px 0 var(--border);transition:transform .12s ease,box-shadow .12s ease,border-color .18s,background-color .18s}
+.platform-link[href*="modrinth.com"]:active{transform:translateY(2px);box-shadow:0 1px 0 var(--border)}
+@media(prefers-reduced-motion:reduce){.platform-link[href*="modrinth.com"]{transition:none!important}.platform-link[href*="modrinth.com"]:active{transform:none!important}}
