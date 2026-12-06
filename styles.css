@@ -852,3 +852,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Match the primary button specificity so creator CTA labels retain AA contrast on bright green. */
 .button.primary.creator-modrinth-button{color:#062F1B}
 .button.primary.creator-modrinth-button:active{color:#062F1B}
+
+/* Large accent headings use the contrast-safe companion in light mode. */
+.home-hero h1 span,
+.latest-release>b{color:var(--accent-text)}
