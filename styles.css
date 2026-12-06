@@ -615,7 +615,7 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 :root[data-theme=light] .creator-link-pill{background:var(--card)}
 :root[data-theme=light] .pack-tabs{background:var(--card)}
 :root[data-theme=light] .button.secondary,:root[data-theme=light] .icon-button{background:var(--soft)}
-:root[data-theme=light] .official-button,:root[data-theme=light] .button.primary,:root[data-theme=light] .creator-modrinth-button{background:var(--download);border-color:var(--download);color:#fff}
+:root[data-theme=light] .official-button,:root[data-theme=light] .button.primary:not(.channel-beta):not(.channel-alpha),:root[data-theme=light] .creator-modrinth-button{background:var(--download);border-color:var(--download);color:#fff}
 :root[data-theme=light] .button.primary.creator-modrinth-button{color:#062F1B}
 :root[data-theme=light] .download-actions .button.primary{background:var(--download);border-color:var(--download);box-shadow:0 3px 0 var(--download-edge),0 6px 14px rgba(0,130,69,.22)}
 :root[data-theme=light] .creator-cover-strip{background:linear-gradient(112deg,#047857 0%,#0F766E 52%,#10B981 100%)}
@@ -862,9 +862,13 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 .button.primary.version-download{color:#062F1B}
 .button.primary.version-download:active{color:#062F1B}
 
-/* Force AA label contrast on light-theme release downloads; this selector outranks generic theme CTA colors. */
-:root[data-theme=light] .button.primary.version-download.channel-release{color:#062F1B!important}
-:root[data-theme=light] .button.primary.version-download.channel-release:active{color:#062F1B!important}
+/* Keep Release labels dark on emerald, but switch to white over its darker hover/pressed surface. */
+:root[data-theme=light] .button.primary.version-download.channel-release{color:#062F1B}
+.button.primary.version-download.channel-release:hover,
+.button.primary.version-download.channel-release:active{color:#FFFFFF}
+
+/* The keyboard focus ring must contrast against both light and dark card surfaces. */
+.version-download:focus-visible{outline-color:var(--accent-text)}
 
 /* Version badges use a contrast-safe emerald label against their tinted surfaces. */
 :root[data-theme=light] .channel-badge.channel-release{color:var(--accent-text)}
