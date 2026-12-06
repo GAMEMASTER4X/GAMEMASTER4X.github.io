@@ -15,6 +15,139 @@
       },
       "projects": [
         {
+          "id": "2JnxvcRy",
+          "slug": "intercraft-ui-the-ultimate-modern-font-for-minecraft",
+          "title": "InterCraft UI: The Ultimate Modern Font for Minecraft",
+          "description": "Replaces the default Minecraft font with the clean, modern, and highly readable 'Inter' .ttf font. Fully compatible with Minecraft versions 1.21.5 to 26.3+.",
+          "body": "# ⚙️ Options Menu Preview \n![⚙️ Options Menu Preview: High-readability Inter font rendering smoothly on buttons and in-game UI text.](https://cdn.modrinth.com/data/cached_images/e55c2eaf30d33ae5a0ac1cd39dbe697b54b52ba4.jpeg)\n# 💬 Chat Preview \n\n![💬 Chat Preview](https://cdn.modrinth.com/data/cached_images/6d7de6b79f08fcb8683a8289665d48ee5e379b21.jpeg)\n\n# 🌟 InterCraft UI - The Ultimate Modern Font Resource Pack\n\nTired of the old, pixelated default Minecraft text? **InterCraft UI** is here to completely overhaul your in-game typography! This resource pack integrates the highly acclaimed, premium-looking **'Inter' TrueType Font (.ttf)** directly into Minecraft, giving your game a sleek, professional, and ultra-modern look.\n\n---\n\n### 🎮 What Inside the Pack? (Features & Changes)\nUnlike basic font packs, this pack uses an official **high-resolution .ttf file** to replace the entire font engine. It changes **EVERYTHING** inside the game UI:\n* 💬 **In-Game Chat:** Maximum readability during intense multiplayer or PvP sessions. No more blurry letters!\n* ⚙️ **Settings & Options Menu:** Perfectly aligned, clean, and minimalist UI rendering.\n* 🎒 **Inventory & Item Names:** Crystal-clear item descriptions and names, making advanced crafting easier.\n* 📊 **Scoreboards & Tab List:** Sharp text presentation across all multiplayer servers.\n\n---\n\n### ⚙️ Compatibility & Supported Versions\nThis pack is built on modern tech and is highly optimized using TrueType Font formatting to ensure 0% game lag.\n\n* 🛠️ **Supported Minecraft Versions:** Fully compatible from **Minecraft 1.21.5 up to 26.3+** (and upcoming Java editions).\n* 🌍 **Language Support:** Complete support for **English (Standard ABCD)** and all Latin-based characters.\n* 🚀 **Performance:** Works perfectly alongside performance mods like **Fabric API, Sodium, and Iris.** (OptiFine is not required).\n\n---\n\n### 🛠️ How to Install\n1. Download the **InterCraft UI** .zip file from Modrinth.\n2. Open Minecraft and go to `Options` > `Resource Packs` > `Open Pack Folder`.\n3. Drag and drop the downloaded file into the folder.\n4. Activate the pack in-game and enjoy the clean modern typography!\n\n---\n\n**📜 Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1). Developed and packaged beautifully for the Minecraft community.\n",
+          "icon_url": "https://cdn.modrinth.com/data/2JnxvcRy/cf7fe975ee14e18ddd16ce9e8a315ce1b254c3ce_96.webp",
+          "gallery": [
+            {
+              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4.jpeg",
+              "featured": false,
+              "title": "Chat Preview",
+              "description": "💬 High-Definition Multiplayer Chat Preview: Experience flawless readability with the Inter .ttf font pack during active gameplay. Sharp letters, perfectly scaled, and anti-aliased for everyday text rendering.\n",
+              "created": "2026-06-10T02:30:38.884171Z",
+              "ordering": 0
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706.jpeg",
+              "featured": false,
+              "title": "Modern Options UI",
+              "description": "Modern Options UI: Clear, crisp, and high-readability text rendering using the Inter .ttf font, perfectly showcased in the Minecraft options menu for versions 1.21.5+.",
+              "created": "2026-06-10T02:28:55.186261Z",
+              "ordering": 1
+            }
+          ],
+          "downloads": 397,
+          "updated": "2026-10-06T16:36:58.805464Z",
+          "published": "2026-06-10T02:20:44.004413Z",
+          "categories": [
+            "fonts",
+            "themed"
+          ],
+          "additional_categories": [],
+          "game_versions": [
+            "1.21.10",
+            "1.21.11",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.9",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "minecraft"
+          ],
+          "project_type": "resourcepack",
+          "license": {
+            "id": "LicenseRef-All-Rights-Reserved",
+            "name": "",
+            "url": null
+          },
+          "discord_url": "https://discord.gg/VAZt7CHAHQ",
+          "source_url": null,
+          "wiki_url": null,
+          "issues_url": null,
+          "owner_id": "2as4YvSu",
+          "versions": [
+            {
+              "id": "YjsGDS7e",
+              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.2",
+              "version_number": "1.2",
+              "version_type": "release",
+              "downloads": 134,
+              "date_published": "2026-10-06T16:36:58.805464Z",
+              "game_versions": [
+                "1.21.11",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "- **🚀 InterCraft UI - Modern Font (v2.0 Update) 🚀**\n\nThe ultimate typography upgrade for Minecraft gets even better! **Version 2.0** brings enhanced optimization, smoother rendering, and updated version compatibility for the premium **Inter TrueType Font (.ttf)** pack.\n\n### 🌟 What's New in v2.0?\n- 🔄 **Expanded Compatibility:** Fully tested and updated to support all versions from **Minecraft 1.21.11 up to 26.3+**.\n- 🛠️ **Font Alignment Fixes:** Tweaked internal `.ttf` properties for even better character spacing in multi-line chats.\n- ⚡ **Performance Boost:** Micro-optimizations to ensure 0% impact on your FPS, keeping your gameplay smooth.\n- 📖 **Server Chat Enhancements:** Readability improved for heavily formatted color codes on multiplayer servers.\n\n---\n\n### ⚙️ Technical Details & Compatibility:\n- 🎮 **Supported Game Versions:** Optimized for **Minecraft 1.21.11 to 26.3+** (Java Edition).\n- 🌍 **Language:** English & standard Latin ABCD characters.\n- 📦 **File Format:** High-definition `.ttf` text engine replacement.\n- 🚀 **Mod Compatibility:** Works flawlessly with Fabric, Forge, NeoForge, Sodium, and Iris.\n\n*Note: If you are playing on older versions like 1.21.5, please download the previous v1.0 release from the Versions tab.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1).\n",
+              "primary_file": {
+                "filename": "InterCraft UI 1.2.zip",
+                "size": 217352,
+                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip"
+              },
+              "files": [
+                {
+                  "filename": "InterCraft UI 1.2.zip",
+                  "size": 217352,
+                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "cDlX0dMF",
+              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.0",
+              "version_number": "1.0",
+              "version_type": "release",
+              "downloads": 12,
+              "date_published": "2026-10-06T16:32:43.884605Z",
+              "game_versions": [
+                "1.21.10",
+                "1.21.11",
+                "1.21.5",
+                "1.21.6",
+                "1.21.7",
+                "1.21.8",
+                "1.21.9"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "- **✨ InterCraft UI - Modern Font (v1.0) ✨**\n\nGive Minecraft a fresh, premium, and modern look with the high-resolution **Inter TrueType Font (.ttf)** family. Completely replaces the pixelated default text with smooth, anti-aliased typography across the entire in-game UI.\n\n### 🔥 Key Enhancements:\n- ✅ **Better Readability:** Perfect for fast-paced multiplayer chat & PvP servers.\n- ✅ **Clean & Minimal Style:** Gives menus and options a sleek, polished look.\n- ✅ **Smooth Text Rendering:** High-definition character rendering without causing any game lag.\n- ✅ **Full UI Compatibility:** Changes text everywhere—Chat, Settings, Inventory, and Tab list.\n\n---\n\n### ⚙️ Technical Details:\n- 🛠️ **Target Versions:** Fully optimized for **Minecraft 1.21.5 up to 26.3+** (Java Edition).\n- 🌍 **Language Support:** English & standard Latin characters (ABCD).\n- 📦 **Format:** Official `.ttf` integrated resource pack.\n\n🎨 *Designed for players who prefer a modern, clean, and highly professional gaming UI.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under the SIL Open Font License 1.1).\n",
+              "primary_file": {
+                "filename": "InterCraft UI 1.0.zip",
+                "size": 217352,
+                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "InterCraft UI 1.0.zip",
+                  "size": 217352,
+                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip",
+                  "primary": true
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "PwSV3D5g",
           "slug": "fresh-vanilla-plus",
           "title": "Fresh Vanilla Plus",
@@ -77,7 +210,7 @@
               "ordering": 5
             }
           ],
-          "downloads": 1446,
+          "downloads": 1448,
           "updated": "2026-11-23T17:48:20.943581Z",
           "published": "2026-05-28T15:14:50.392497Z",
           "categories": [
@@ -182,23 +315,23 @@
               "name": "Fresh Vanilla Plus 5.0 - UI & Texture Big Update",
               "version_number": "5.0_Big-Update",
               "version_type": "release",
-              "downloads": 100,
+              "downloads": 101,
               "date_published": "2026-11-23T17:48:20.943581Z",
               "game_versions": [
-                "26.3",
-                "26.2",
-                "26.1.2",
-                "26.1.1",
-                "26.1",
-                "1.21.11",
                 "1.21.10",
-                "1.21.9",
-                "1.21.8",
-                "1.21.7",
-                "1.21.6",
-                "1.21.5",
-                "1.21.4",
+                "1.21.11",
                 "1.21.3",
+                "1.21.4",
+                "1.21.5",
+                "1.21.6",
+                "1.21.7",
+                "1.21.8",
+                "1.21.9",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3",
                 "26.4-snapshot-1",
                 "26.4-snapshot-10"
               ],
@@ -228,11 +361,14 @@
               "downloads": 155,
               "date_published": "2026-11-10T02:29:51.983143Z",
               "game_versions": [
+                "1.20.3",
                 "1.20.4",
                 "1.20.5",
                 "1.20.6",
                 "1.21",
                 "1.21.1",
+                "1.21.10",
+                "1.21.11",
                 "1.21.2",
                 "1.21.3",
                 "1.21.4",
@@ -241,14 +377,11 @@
                 "1.21.7",
                 "1.21.8",
                 "1.21.9",
-                "1.21.10",
-                "1.21.11",
                 "26.1",
                 "26.1.1",
                 "26.1.2",
                 "26.2",
-                "26.3",
-                "1.20.3"
+                "26.3"
               ],
               "loaders": [
                 "minecraft"
@@ -276,15 +409,15 @@
               "downloads": 17,
               "date_published": "2026-11-09T18:16:21.722921Z",
               "game_versions": [
-                "26.3",
-                "26.2",
-                "26.1.2",
-                "26.1.1",
-                "26.1",
-                "1.21.11",
                 "1.21.10",
+                "1.21.11",
+                "1.21.8",
                 "1.21.9",
-                "1.21.8"
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
               ],
               "loaders": [
                 "minecraft"
@@ -534,139 +667,6 @@
                   "filename": "Fresh_Vanilla_Plus.zip",
                   "size": 5073961,
                   "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/oo0MqcgE/Fresh_Vanilla_Plus.zip",
-                  "primary": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "2JnxvcRy",
-          "slug": "intercraft-ui-the-ultimate-modern-font-for-minecraft",
-          "title": "InterCraft UI: The Ultimate Modern Font for Minecraft",
-          "description": "Replaces the default Minecraft font with the clean, modern, and highly readable 'Inter' .ttf font. Fully compatible with Minecraft versions 1.21.5 to 26.3+.",
-          "body": "# ⚙️ Options Menu Preview \n![⚙️ Options Menu Preview: High-readability Inter font rendering smoothly on buttons and in-game UI text.](https://cdn.modrinth.com/data/cached_images/e55c2eaf30d33ae5a0ac1cd39dbe697b54b52ba4.jpeg)\n# 💬 Chat Preview \n\n![💬 Chat Preview](https://cdn.modrinth.com/data/cached_images/6d7de6b79f08fcb8683a8289665d48ee5e379b21.jpeg)\n\n# 🌟 InterCraft UI - The Ultimate Modern Font Resource Pack\n\nTired of the old, pixelated default Minecraft text? **InterCraft UI** is here to completely overhaul your in-game typography! This resource pack integrates the highly acclaimed, premium-looking **'Inter' TrueType Font (.ttf)** directly into Minecraft, giving your game a sleek, professional, and ultra-modern look.\n\n---\n\n### 🎮 What Inside the Pack? (Features & Changes)\nUnlike basic font packs, this pack uses an official **high-resolution .ttf file** to replace the entire font engine. It changes **EVERYTHING** inside the game UI:\n* 💬 **In-Game Chat:** Maximum readability during intense multiplayer or PvP sessions. No more blurry letters!\n* ⚙️ **Settings & Options Menu:** Perfectly aligned, clean, and minimalist UI rendering.\n* 🎒 **Inventory & Item Names:** Crystal-clear item descriptions and names, making advanced crafting easier.\n* 📊 **Scoreboards & Tab List:** Sharp text presentation across all multiplayer servers.\n\n---\n\n### ⚙️ Compatibility & Supported Versions\nThis pack is built on modern tech and is highly optimized using TrueType Font formatting to ensure 0% game lag.\n\n* 🛠️ **Supported Minecraft Versions:** Fully compatible from **Minecraft 1.21.5 up to 26.3+** (and upcoming Java editions).\n* 🌍 **Language Support:** Complete support for **English (Standard ABCD)** and all Latin-based characters.\n* 🚀 **Performance:** Works perfectly alongside performance mods like **Fabric API, Sodium, and Iris.** (OptiFine is not required).\n\n---\n\n### 🛠️ How to Install\n1. Download the **InterCraft UI** .zip file from Modrinth.\n2. Open Minecraft and go to `Options` > `Resource Packs` > `Open Pack Folder`.\n3. Drag and drop the downloaded file into the folder.\n4. Activate the pack in-game and enjoy the clean modern typography!\n\n---\n\n**📜 Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1). Developed and packaged beautifully for the Minecraft community.\n",
-          "icon_url": "https://cdn.modrinth.com/data/2JnxvcRy/cf7fe975ee14e18ddd16ce9e8a315ce1b254c3ce_96.webp",
-          "gallery": [
-            {
-              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4_350.webp",
-              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4.jpeg",
-              "featured": false,
-              "title": "Chat Preview",
-              "description": "💬 High-Definition Multiplayer Chat Preview: Experience flawless readability with the Inter .ttf font pack during active gameplay. Sharp letters, perfectly scaled, and anti-aliased for everyday text rendering.\n",
-              "created": "2026-06-10T02:30:38.884171Z",
-              "ordering": 0
-            },
-            {
-              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706_350.webp",
-              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706.jpeg",
-              "featured": false,
-              "title": "Modern Options UI",
-              "description": "Modern Options UI: Clear, crisp, and high-readability text rendering using the Inter .ttf font, perfectly showcased in the Minecraft options menu for versions 1.21.5+.",
-              "created": "2026-06-10T02:28:55.186261Z",
-              "ordering": 1
-            }
-          ],
-          "downloads": 397,
-          "updated": "2026-10-06T16:36:58.805464Z",
-          "published": "2026-06-10T02:20:44.004413Z",
-          "categories": [
-            "fonts",
-            "themed"
-          ],
-          "additional_categories": [],
-          "game_versions": [
-            "1.21.10",
-            "1.21.11",
-            "1.21.5",
-            "1.21.6",
-            "1.21.7",
-            "1.21.8",
-            "1.21.9",
-            "26.1",
-            "26.1.1",
-            "26.1.2",
-            "26.2",
-            "26.3"
-          ],
-          "loaders": [
-            "minecraft"
-          ],
-          "project_type": "resourcepack",
-          "license": {
-            "id": "LicenseRef-All-Rights-Reserved",
-            "name": "",
-            "url": null
-          },
-          "discord_url": "https://discord.gg/VAZt7CHAHQ",
-          "source_url": null,
-          "wiki_url": null,
-          "issues_url": null,
-          "owner_id": "2as4YvSu",
-          "versions": [
-            {
-              "id": "YjsGDS7e",
-              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.2",
-              "version_number": "1.2",
-              "version_type": "release",
-              "downloads": 134,
-              "date_published": "2026-10-06T16:36:58.805464Z",
-              "game_versions": [
-                "1.21.11",
-                "26.1",
-                "26.1.1",
-                "26.1.2",
-                "26.2",
-                "26.3"
-              ],
-              "loaders": [
-                "minecraft"
-              ],
-              "changelog": "- **🚀 InterCraft UI - Modern Font (v2.0 Update) 🚀**\n\nThe ultimate typography upgrade for Minecraft gets even better! **Version 2.0** brings enhanced optimization, smoother rendering, and updated version compatibility for the premium **Inter TrueType Font (.ttf)** pack.\n\n### 🌟 What's New in v2.0?\n- 🔄 **Expanded Compatibility:** Fully tested and updated to support all versions from **Minecraft 1.21.11 up to 26.3+**.\n- 🛠️ **Font Alignment Fixes:** Tweaked internal `.ttf` properties for even better character spacing in multi-line chats.\n- ⚡ **Performance Boost:** Micro-optimizations to ensure 0% impact on your FPS, keeping your gameplay smooth.\n- 📖 **Server Chat Enhancements:** Readability improved for heavily formatted color codes on multiplayer servers.\n\n---\n\n### ⚙️ Technical Details & Compatibility:\n- 🎮 **Supported Game Versions:** Optimized for **Minecraft 1.21.11 to 26.3+** (Java Edition).\n- 🌍 **Language:** English & standard Latin ABCD characters.\n- 📦 **File Format:** High-definition `.ttf` text engine replacement.\n- 🚀 **Mod Compatibility:** Works flawlessly with Fabric, Forge, NeoForge, Sodium, and Iris.\n\n*Note: If you are playing on older versions like 1.21.5, please download the previous v1.0 release from the Versions tab.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1).\n",
-              "primary_file": {
-                "filename": "InterCraft UI 1.2.zip",
-                "size": 217352,
-                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip"
-              },
-              "files": [
-                {
-                  "filename": "InterCraft UI 1.2.zip",
-                  "size": 217352,
-                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip",
-                  "primary": true
-                }
-              ]
-            },
-            {
-              "id": "cDlX0dMF",
-              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.0",
-              "version_number": "1.0",
-              "version_type": "release",
-              "downloads": 12,
-              "date_published": "2026-10-06T16:32:43.884605Z",
-              "game_versions": [
-                "1.21.10",
-                "1.21.11",
-                "1.21.5",
-                "1.21.6",
-                "1.21.7",
-                "1.21.8",
-                "1.21.9"
-              ],
-              "loaders": [
-                "minecraft"
-              ],
-              "changelog": "- **✨ InterCraft UI - Modern Font (v1.0) ✨**\n\nGive Minecraft a fresh, premium, and modern look with the high-resolution **Inter TrueType Font (.ttf)** family. Completely replaces the pixelated default text with smooth, anti-aliased typography across the entire in-game UI.\n\n### 🔥 Key Enhancements:\n- ✅ **Better Readability:** Perfect for fast-paced multiplayer chat & PvP servers.\n- ✅ **Clean & Minimal Style:** Gives menus and options a sleek, polished look.\n- ✅ **Smooth Text Rendering:** High-definition character rendering without causing any game lag.\n- ✅ **Full UI Compatibility:** Changes text everywhere—Chat, Settings, Inventory, and Tab list.\n\n---\n\n### ⚙️ Technical Details:\n- 🛠️ **Target Versions:** Fully optimized for **Minecraft 1.21.5 up to 26.3+** (Java Edition).\n- 🌍 **Language Support:** English & standard Latin characters (ABCD).\n- 📦 **Format:** Official `.ttf` integrated resource pack.\n\n🎨 *Designed for players who prefer a modern, clean, and highly professional gaming UI.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under the SIL Open Font License 1.1).\n",
-              "primary_file": {
-                "filename": "InterCraft UI 1.0.zip",
-                "size": 217352,
-                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip"
-              },
-              "files": [
-                {
-                  "filename": "InterCraft UI 1.0.zip",
-                  "size": 217352,
-                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip",
                   "primary": true
                 }
               ]
@@ -935,7 +935,7 @@
               "ordering": 6
             }
           ],
-          "downloads": 203,
+          "downloads": 212,
           "updated": "2026-10-15T09:20:48.860289Z",
           "published": "2026-10-15T08:57:04.794881Z",
           "categories": [
@@ -1014,7 +1014,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.20 to 26.x",
               "version_number": "26.x",
               "version_type": "release",
-              "downloads": 182,
+              "downloads": 184,
               "date_published": "2026-10-15T09:20:48.860289Z",
               "game_versions": [
                 "1.20",
@@ -1065,7 +1065,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.4",
               "version_number": "1.19.4",
               "version_type": "release",
-              "downloads": 3,
+              "downloads": 4,
               "date_published": "2026-10-15T09:18:05.535535Z",
               "game_versions": [
                 "1.19.4"
@@ -1093,7 +1093,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.3",
               "version_number": "1.19.3",
               "version_type": "release",
-              "downloads": 0,
+              "downloads": 1,
               "date_published": "2026-10-15T09:17:05.622116Z",
               "game_versions": [
                 "1.19.3"
@@ -1121,7 +1121,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.2",
               "version_number": "1.19.2",
               "version_type": "release",
-              "downloads": 4,
+              "downloads": 5,
               "date_published": "2026-10-15T09:16:06.251425Z",
               "game_versions": [
                 "1.19",
@@ -1151,7 +1151,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.18",
               "version_number": "1.18",
               "version_type": "release",
-              "downloads": 4,
+              "downloads": 5,
               "date_published": "2026-10-15T09:14:57.834078Z",
               "game_versions": [
                 "1.18",
@@ -1181,7 +1181,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.17",
               "version_number": "1.17",
               "version_type": "release",
-              "downloads": 2,
+              "downloads": 3,
               "date_published": "2026-10-15T09:13:30.197563Z",
               "game_versions": [
                 "1.17",
@@ -1210,7 +1210,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.16.5",
               "version_number": "1.16.5",
               "version_type": "release",
-              "downloads": 2,
+              "downloads": 3,
               "date_published": "2026-10-15T09:12:34.143594Z",
               "game_versions": [
                 "1.16.2",
@@ -1241,7 +1241,7 @@
               "name": "Inter-Glyphs - Inter Font Resource Pack 1.16.1",
               "version_number": "1.16.1",
               "version_type": "release",
-              "downloads": 1,
+              "downloads": 2,
               "date_published": "2026-10-15T09:11:08.019926Z",
               "game_versions": [
                 "1.15",
