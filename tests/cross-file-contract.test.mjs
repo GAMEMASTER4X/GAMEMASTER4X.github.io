@@ -46,7 +46,7 @@ test("queried IDs exist in static HTML or app-generated markup", () => {
 
 test("all generated app classes have styling or an explicit utility exception, with no orphan CSS classes", () => {
   const sources = app + "\n" + html;
-  const inlineCss = [...html.matchAll(/<style[^>]*>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join("\n");
+  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("\n");
   const allCss = css + "\n" + inlineCss;
   const referenced = new Set();
   for (const match of sources.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
