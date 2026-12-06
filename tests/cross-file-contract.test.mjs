@@ -70,7 +70,7 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
   const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1];
   assert.ok(dark && light, "both theme token blocks must exist");
   for (const [name, values] of [["dark",tokens(dark)],["light",tokens(light)]]) {
-    for (const foreground of ["text","muted","subtle","accent","tagtext"]) {
+    for (const foreground of ["text","muted","subtle","accent-text","tagtext"]) {
       for (const background of ["canvas","card","soft"]) {
         const ratio = contrast(values[foreground], values[background]);
         assert.ok(ratio >= 4.5, name + " " + foreground + " on " + background + " is " + ratio.toFixed(2) + ":1");
@@ -79,7 +79,7 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
     assert.equal(values.canvas, name === "light" ? "#f0f8ff" : "#0b1117");
     if (name === "light") assert.equal(values.card, "#ffffff");
   }
-  assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on accessible emerald button");
+  assert.ok(contrast("#062F1B","#00AF5C") >= 4.5, "dark button text on the exact reference green");
 });
 
 test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {
@@ -88,8 +88,9 @@ test("light theme uses Ice White canvas and white panels with an accessible emer
   const values = tokens(light);
   assert.equal(values.canvas, "#f0f8ff");
   assert.equal(values.card, "#ffffff");
-  assert.equal(values.accent, "#047857");
-  assert.match(css, /--download-edge:#059669/);
+  assert.equal(values.accent, "#00af5c");
+  assert.equal(values["accent-text"], "#007a41");
+  assert.match(css, /--download-edge:#008D4B/);
   assert.match(css, /html\.theme-transition body/);
 });
 
