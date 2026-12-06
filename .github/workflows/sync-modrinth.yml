@@ -12,6 +12,7 @@ on:
     paths:
       - 'app.js'
       - 'scripts/**'
+      - 'data/modrinth-sync.json'
       - 'tests/**'
       - '.github/workflows/sync-modrinth.yml'
 permissions:
@@ -22,6 +23,8 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +37,7 @@ jobs:
           node --test tests/*.test.mjs
   sync:
     needs: validate
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
