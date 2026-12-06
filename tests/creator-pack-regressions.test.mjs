@@ -85,9 +85,12 @@ test("creator profile uses avatar color sampling, animated callout and correct p
   assert.match(css, /creator-modrinth-callout/);
 });
 
-test("pack hero icon has a raised surface ring and layered floating shadow", async () => {
+test("pack hero icon keeps its raised ring with a compact, restrained depth edge", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.pack-icon\{border:4px solid var\(--card\);transform:translateY\(-40px\);margin-bottom:-40px;box-shadow:0 2px 0[^}]+,0 7px 14px[^}]+,0 16px 30px[^}]+,0 27px 46px[^}]+\}/);
+  const rules = [...css.matchAll(/\.pack-icon\{([^}]*)\}/g)];
+  const finalRule = rules.at(-1)?.[1] || "";
+  assert.match(finalRule, /box-shadow:0 2px 0 var\(--border\),0 5px 9px rgba\(/);
+  assert.doesNotMatch(finalRule, /0 16px 30px|0 27px 46px/);
 });
 
 test("desktop creator hub label is spaced below the cover edge", async () => {
