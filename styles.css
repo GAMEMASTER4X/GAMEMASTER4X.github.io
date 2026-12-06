@@ -856,3 +856,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Large accent headings use the contrast-safe companion in light mode. */
 .home-hero h1 span,
 .latest-release>b{color:var(--accent-text)}
+
+/* Version download CTAs share the same readable label color as the other bright emerald buttons. */
+.button.primary.version-download{color:#062F1B}
+.button.primary.version-download:active{color:#062F1B}
