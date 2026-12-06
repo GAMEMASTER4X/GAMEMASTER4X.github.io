@@ -166,7 +166,8 @@ test("home pack cards follow the reference portfolio structure and show readable
   assert.ok(card.indexOf("project-cover") < card.indexOf("project-body"), "cover must appear above card content");
   assert.match(card, /project-desc/);
   assert.match(card, /Latest Stable MC/);
-  assert.match(app, /resourcepack:"Resource Pack"/);\n  assert.match(card, /projectTypeLabel\\(p\\.project_type\\)/);
+  assert.match(app, /resourcepack:"Resource Pack"/);
+  assert.ok(card.includes("projectTypeLabel(p.project_type)"));
   assert.match(card, /data-count-up/);
   assert.match(card, /View Pack/);
   assert.doesNotMatch(card, /project-icon/);
@@ -176,7 +177,9 @@ test("home pack cards follow the reference portfolio structure and show readable
 
 test("creator Published Projects wrapper has no enclosing panel", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  assert.match(css, /\.profile-projects\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none[^}]*padding:0/);
+  const profileRules = [...css.matchAll(/\.profile-projects\{([^}]*)\}/g)];
+  const profileRule = profileRules.at(-1)?.[1] || "";
+  assert.ok(profileRule.includes("background:transparent") && profileRule.includes("border:0") && profileRule.includes("box-shadow:none") && profileRule.includes("padding:0"));
 });
 
 test("UI icon primitive uses a consistent Lucide-like outline stroke", async () => {
@@ -187,10 +190,11 @@ test("UI icon primitive uses a consistent Lucide-like outline stroke", async () 
 
 test("pack icon uses a compact solid depth edge instead of a wide floating shadow", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const match = css.match(/\.pack-icon\{([^}]*)\}/);
-  assert.ok(match, "pack icon rule must exist");
-  assert.match(match[1], /box-shadow:0 2px 0 var\(--border\),0 5px 9px rgba\(/);
-  assert.doesNotMatch(match[1], /0 16px 30px|0 27px 46px/);
+  const packIconRules = [...css.matchAll(/\.pack-icon\{([^}]*)\}/g)];
+  const packIconRule = packIconRules.at(-1)?.[1] || "";
+  assert.ok(packIconRule, "pack icon rule must exist");
+  assert.match(packIconRule, /box-shadow:0 2px 0 var\(--border\),0 5px 9px rgba\(/);
+  assert.doesNotMatch(packIconRule, /0 16px 30px|0 27px 46px/);
 });
 
 test("reference green is available as the primary accent in both themes", async () => {
