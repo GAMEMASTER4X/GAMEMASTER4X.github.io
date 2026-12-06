@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate frontend, sync script and regression tests
+        run: |
+          node --check app.js
+          node --check scripts/sync-modrinth.mjs
+          node --test tests/*.test.mjs
       - name: Fetch Modrinth profiles, projects and versions
         run: node scripts/sync-modrinth.mjs
       - name: Commit only actual data changes
