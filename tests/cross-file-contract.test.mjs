@@ -115,3 +115,10 @@ test("featured pack wrapper is visually removed while project-card press feedbac
   assert.match(css, /\.project-card:active\s*\{[^}]*transform:\s*scale\(\.985\)/);
   assert.match(css, /\.project-card\s*\{[^}]*box-shadow:/);
 });
+
+test("View all has a spring press state and project cards keep a neutral hover edge", () => {
+  assert.match(css, /\.featured-section \.text-link:active\s*\{[^}]*transform:\s*scale\(\.95\)/);
+  assert.match(css, /\.featured-section \.text-link\s*\{[^}]*cubic-bezier\(\.34,1\.56,\.64,1\)/);
+  assert.match(css, /\.featured-section \.project-card:hover\s*\{[^}]*border-color:\s*rgba\(100,116,139,\.2\)/);
+  assert.doesNotMatch(css, /\.project-card:hover\s*\{[^}]*border-color:\s*#10b981/);
+});
