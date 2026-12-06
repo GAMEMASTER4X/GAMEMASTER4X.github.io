@@ -585,3 +585,7 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
  .creator-cover-glow{animation:none;opacity:.55}
  .creator-modrinth-callout{transition:none}
 }
+
+
+/* Rounded primary brand mark: preserve the source artwork's own corner treatment. */
+.sidebar-logo,.mobile-logo,.hero-logo{object-fit:cover;border-radius:0;background:transparent}
