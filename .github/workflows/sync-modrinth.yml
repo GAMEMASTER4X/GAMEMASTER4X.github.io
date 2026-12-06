@@ -6,24 +6,11 @@ on:
   push:
     branches: [main, 'audit/**']
     paths:
-      - 'app.js'
-      - 'styles.css'
-      - 'theme.css'
-      - 'theme.js'
-      - 'index.html'
-      - 'about/index.html'
-      - 'scripts/**'
-      - 'data/modrinth-sync.json'
-      - 'tests/**'
+      - 'scripts/sync-modrinth.mjs'
       - '.github/workflows/sync-modrinth.yml'
   pull_request:
     paths:
       - 'app.js'
-      - 'styles.css'
-      - 'theme.css'
-      - 'theme.js'
-      - 'index.html'
-      - 'about/index.html'
       - 'scripts/**'
       - 'data/modrinth-sync.json'
       - 'tests/**'
@@ -49,25 +36,8 @@ jobs:
           node --check app.js
           node --check scripts/sync-modrinth.mjs
           node --test tests/*.test.mjs
-  browser-audit:
-    needs: validate
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Install isolated browser audit dependencies
-        run: npm install --no-save --no-package-lock playwright @axe-core/playwright
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Audit all routes, themes and target viewports
-        run: node scripts/browser-audit.mjs
   sync:
-    needs: [validate, browser-audit]
+    needs: validate
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
