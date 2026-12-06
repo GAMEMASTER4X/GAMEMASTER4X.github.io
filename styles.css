@@ -594,3 +594,10 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 .featured-section .text-link:hover{border-color:rgba(4,108,80,.36);background:rgba(16,185,129,.14);transform:translateY(-1px)}
 .project-card{border-color:rgba(100,116,139,.2);box-shadow:0 2px 5px rgba(15,23,42,.05),0 14px 24px -15px rgba(15,23,42,.24),inset 0 1px 0 rgba(255,255,255,.55)}
 :root:not([data-theme=light]) .project-card{border-color:rgba(148,163,184,.16);box-shadow:0 3px 8px rgba(0,0,0,.22),0 16px 28px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.055)}
+
+
+/* Featured packs: springy press feedback without the green project-card hover edge. */
+.featured-section .text-link{transition:background-color .18s,border-color .18s,transform 220ms cubic-bezier(.34,1.56,.64,1)}
+.featured-section .text-link:active{transform:scale(.95)}
+.featured-section .project-card:hover{border-color:rgba(100,116,139,.2);box-shadow:0 2px 5px rgba(15,23,42,.05),0 14px 24px -15px rgba(15,23,42,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+:root:not([data-theme=light]) .featured-section .project-card:hover{border-color:rgba(148,163,184,.16);box-shadow:0 3px 8px rgba(0,0,0,.22),0 16px 28px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.055)}
