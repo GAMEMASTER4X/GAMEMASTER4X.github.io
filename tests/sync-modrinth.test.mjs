@@ -58,7 +58,7 @@ function mockFetch({ failSecondary = false, failVersion = false, rateLimitOnce =
 test("a failed secondary creator keeps its previous snapshot while healthy IDs refresh", async () => {
   const { fetchImpl, calls } = mockFetch({ failSecondary: true, failVersion: true });
   const previous = { schema_version: 1, creators: [
-    { id: IDS[0], profile: profile(IDS[0]), projects: [project("fresh-project")], links: [] },
+    { id: IDS[0], profile: profile(IDS[0]), projects: [{ ...project("fresh-project"), versions: [{ id: "old-v", name: "Old", version_number: "1", version_type: "release", downloads: 1, date_published: "2025-01-01T00:00:00Z", game_versions: [], loaders: [], changelog: "", primary_file: null, files: [] }] }], links: [] },
     oldSecondary(IDS[1]), oldSecondary(IDS[2])
   ] };
   const snapshot = await buildSnapshot({ fetchImpl, sleepImpl: async () => {}, oldData: previous, logger: quiet, requestGapMs: 0 });
