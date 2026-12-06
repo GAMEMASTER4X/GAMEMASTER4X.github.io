@@ -123,7 +123,8 @@ function link(raw) {
 
 function links(profile,projects) {
   const result = new Map();
-  let hasGithub = false;
+  const seenKinds = new Set();
+  const platformKinds = new Set(["discord", "github", "youtube", "wiki", "modrinth"]);
   const add = (raw, forcedKind = null) => {
     const item = link(raw);
     if (!item) return;
@@ -131,12 +132,12 @@ function links(profile,projects) {
       item.kind = forcedKind;
       item.label = ({ discord: "Discord", github: "GitHub", wiki: "Wiki" })[forcedKind] || item.label;
     }
-    if (item.kind === "github" && hasGithub) return;
+    if (platformKinds.has(item.kind) && seenKinds.has(item.kind)) return;
     const parsed = new URL(item.url);
     const key = (parsed.hostname.toLowerCase() + parsed.pathname.replace(/\/+$/, "")).toLowerCase();
     if (result.has(key)) return;
     result.set(key, item);
-    if (item.kind === "github") hasGithub = true;
+    if (platformKinds.has(item.kind)) seenKinds.add(item.kind);
   };
   for (const part of String(profile?.bio || "").split(/\s+/)) {
     const candidate = part.replace(/^[([<{]+|[)\]}>.,;!?]+$/g, "");
@@ -158,6 +159,8 @@ async function creator(id, { fetchImpl, sleepImpl, throttle, previous, logger })
   if (!Array.isArray(rawProjects)) throw new Error("Invalid Modrinth project list for " + id);
   const previousProjects = new Map((previous?.projects || []).map(project => [project.id, project]));
   const projects = await Promise.all(rawProjects.map(async project => {
+    // Fetch the version endpoint for every project, regardless of its creator ID.
+    // Empty responses are saved as empty arrays; the frontend retries those live on demand.
     let versions;
     try {
       versions = await api("/project/" + encodeURIComponent(project.id) + "/version", { fetchImpl, sleepImpl, throttle });

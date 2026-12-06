@@ -6,6 +6,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 const root = resolve(process.cwd());
 const snapshot = JSON.parse(await readFile(resolve(root, "data/modrinth-sync.json"), "utf8"));
+const fallbackCreator = snapshot.creators.find(creator => String(creator.id) === "JwjdPKYA");
+const fallbackProject = fallbackCreator?.projects?.find(project => /inter-glyphs/i.test(project.title || ""));
+if (fallbackProject) fallbackProject.versions = [];
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jS9sAAAAASUVORK5CYII=", "base64");
 const mime = { ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8", ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml" };
 const server = createServer(async (req, res) => {
@@ -13,7 +16,7 @@ const server = createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
     const file = resolve(root, pathname === "/" ? "index.html" : "." + pathname);
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    const body = await readFile(file);
+    const body = pathname === "/data/modrinth-sync.json" ? Buffer.from(JSON.stringify(snapshot)) : await readFile(file);
     res.writeHead(200, { "content-type": mime[extname(file)] || "application/octet-stream", "cache-control":"no-store" });
     res.end(body);
   } catch { res.writeHead(404).end("Not found"); }
@@ -21,7 +24,8 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:4173";
 const creators = new Map(snapshot.creators.map(c => [String(c.id), c]));
-const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p => [String(p.id), p])));
+const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p => [String(p.id), String(c.id) === "JwjdPKYA" && /inter-glyphs/i.test(p.title || "") ? { ...p, versions: [] } : p])));
+const secondaryPack = [...projects.values()].find(project => /inter-glyphs/i.test(project.title || ""));
 const errors = [];
 let checks = 0;
 const browser = await chromium.launch({ headless: true });
@@ -51,6 +55,11 @@ try {
           value = parts[3] === "projects" ? (creator?.projects || []) : (creator?.profile || null);
         } else if (parts[1] === "project" && parts[3] === "version") {
           value = projects.get(parts[2])?.versions || [];
+          if (String(parts[2]) === String(secondaryPack?.id) && !value.length) value = [{
+            id: "audit-live-fallback", name: "Audit live fallback", version_number: "1.0.0", version_type: "release",
+            downloads: 1, date_published: "2026-12-01T00:00:00Z", game_versions: ["1.21.1"], loaders: ["minecraft"],
+            changelog: "Browser audit fallback fixture", files: [{ filename: "audit-pack.zip", size: 1024, url: "https://cdn.example/audit-pack.zip", primary: true }]
+          }];
         }
         return route.fulfill({ status: value === null ? 404 : 200, contentType:"application/json", body:JSON.stringify(value ?? {error:"fixture missing"}) });
       }
@@ -74,8 +83,10 @@ try {
         ["#projects", ".project-grid"],
         ["#updates", ".project-grid"],
         ["#profile", ".creator-hero-card"],
-        ["#pack/fresh-vanilla-plus", ".pack-hero"]
+        ["#creator/JwjdPKYA", ".creator-hero-card"]
       ];
+      if (secondaryPack) routes.push(["#pack/" + encodeURIComponent(secondaryPack.slug || secondaryPack.id), ".pack-hero"]);
+      routes.push(["#pack/fresh-vanilla-plus", ".pack-hero"]);
       for (const [hash, selector] of routes) {
         await page.evaluate(value => { location.hash = value; }, hash);
         await page.locator(selector).first().waitFor({ timeout:15000 });
@@ -117,6 +128,40 @@ try {
         if (state.brokenImages.length) throw new Error(theme + " " + width + " " + hash + ": broken images " + state.brokenImages.join(","));
         if (state.clippedHeadings.length) throw new Error(theme + " " + width + " " + hash + ": clipped headings " + state.clippedHeadings.join(" | "));
         if (state.overlappingText.length) throw new Error(theme + " " + width + " " + hash + ": overlapping text " + state.overlappingText.join(" | "));
+        if (hash.startsWith("#pack/")) {
+          const info = await page.evaluate(() => {
+            const card = document.querySelector(".info-card"), creator = card?.querySelector(".creator-mini"), grid = card?.querySelector("dl");
+            return { tiles:grid?.children.length || 0, columns:grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0,
+              creatorFirst:!!creator && !!grid && !!(creator.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING) };
+          });
+          const expectedColumns = width < 900 ? 2 : 4;
+          if (info.tiles !== 4 || info.columns !== expectedColumns || !info.creatorFirst)
+            throw new Error(theme + " " + width + " " + hash + ": invalid Project Information layout " + JSON.stringify(info));
+          if (/inter-glyphs/i.test(hash)) {
+            await page.locator('[data-tab="versions"]').click();
+            await page.locator(".version-card").first().waitFor({ timeout:10000 });
+          }
+        }
+        if (hash === "#profile" || hash.startsWith("#creator/")) {
+          const creator = await page.evaluate(() => {
+            const strip = document.querySelector(".creator-cover-strip"), label = document.querySelector(".creator-heading>.eyebrow"), callout = document.querySelector(".creator-modrinth-callout");
+            const counts = { discord:0, github:0, youtube:0, wiki:0, modrinth:0 };
+            for (const link of document.querySelectorAll(".creator-link-pill")) {
+              let host = ""; try { host = new URL(link.href).hostname.toLowerCase(); } catch {}
+              const text = link.textContent.toLowerCase();
+              if (host.includes("discord")) counts.discord++;
+              if (host.includes("github")) counts.github++;
+              if (host.includes("youtube") || host === "youtu.be") counts.youtube++;
+              if (text.includes("wiki")) counts.wiki++;
+              if (host.includes("modrinth")) counts.modrinth++;
+            }
+            const stripBottom = strip?.getBoundingClientRect().bottom ?? 0, labelTop = label?.getBoundingClientRect().top ?? 0;
+            return { callout:!!callout, accent:strip?.style.getPropertyValue("--creator-accent-1") || "", stripBottom, labelTop, counts };
+          });
+          if (!creator.callout) throw new Error(theme + " " + width + " " + hash + ": Modrinth callout missing");
+          if (width >= 900 && creator.labelTop < creator.stripBottom - 1) throw new Error(theme + " " + width + " " + hash + ": CREATOR HUB overlaps cover edge");
+          for (const [kind,count] of Object.entries(creator.counts)) if (count > 1) throw new Error(theme + " " + width + " " + hash + ": duplicate " + kind + " link");
+        }
         if (!state.cssRules.length || state.cssRules[0] < 1) throw new Error("styles.css did not parse in browser");
         const contrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         if (contrast.violations.length) {
