@@ -383,8 +383,10 @@
  .versions-toolbar .dropdown-trigger{width:100%;min-width:0;max-width:100%;gap:6px;padding:0 8px}
  .versions-toolbar .dropdown-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
-.button,.side-nav a,.mobile-dock a,.mobile-dock button,.pack-tabs button,.dropdown-trigger,.theme-toggle,.official-button,.filter-pill,.icon-button,.share-app,.version-expand,.inline-toggle{transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms ease}
-.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-dock button:active,.pack-tabs button:active,.dropdown-trigger:active,.theme-toggle:active,.official-button:active,.filter-pill:active,.icon-button:active,.share-app:active,.version-expand:active,.inline-toggle:active{transform:scale(.95)}
+button,.button,.side-nav a,.mobile-dock a,.mobile-dock button,.sidebar-brand,.mobile-brand,.pack-tabs button,.dropdown-trigger,.theme-toggle,.official-button,.filter-pill,.icon-button,.share-app,.platform-link,.latest-release,.back-link,.text-link,.version-expand,.inline-toggle{transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms ease}
+button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-dock button:active,.sidebar-brand:active,.mobile-brand:active,.pack-tabs button:active,.dropdown-trigger:active,.theme-toggle:active,.official-button:active,.filter-pill:active,.icon-button:active,.share-app:active,.platform-link:active,.latest-release:active,.back-link:active,.text-link:active,.version-expand:active,.inline-toggle:active{transform:scale(.95)}
+.dropdown-option.active .icon,.pack-tabs button.active .icon,.filter-pill.active .icon,.side-nav a.active .icon,.mobile-dock a.active .icon{color:var(--accent)}
+.share-mail-icon{stroke-width:2.1}
 @media(min-width:900px) and (hover:hover) and (pointer:fine){
  .project-card{transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms ease,border-color 140ms ease}
  .project-card:hover{transform:translateY(-4px);border-color:#10b981;box-shadow:0 16px 34px -12px rgba(5,150,105,.28),0 10px 22px rgba(15,23,42,.14)}
