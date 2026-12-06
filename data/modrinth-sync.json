@@ -5,47 +5,1326 @@
       "id": "2as4YvSu",
       "profile": {
         "id": "2as4YvSu",
-        "username": "GAMEMASTER4X",
+        "username": "GAMEMASTER4X-official",
         "name": null,
-        "avatar_url": null,
-        "bio": "",
-        "followers": 0,
-        "created": null,
-        "role": ""
+        "avatar_url": "https://cdn.modrinth.com/data/2as4YvSu/56cc01ec589d897889f44bac710c677663a0063f_96.webp",
+        "bio": "GAMEMASTER4Xofficial\n\nAspiring Developer | Gaming Enthusiast\nLearning, Building & Exploring.",
+        "followers": null,
+        "created": "2026-05-28T14:53:07.915573Z",
+        "role": "developer"
       },
-      "projects": [],
-      "links": []
+      "projects": [
+        {
+          "id": "PwSV3D5g",
+          "slug": "fresh-vanilla-plus",
+          "title": "Fresh Vanilla Plus",
+          "description": "Fresh Vanilla Plus improves vanilla Minecraft with cleaner textures, enhanced visuals, and a lightweight, low-end friendly design.",
+          "body": "# ✨ Fresh Vanilla Plus\n\n**Give Minecraft a fresh new look!**\n\nFresh Vanilla Plus is a lightweight Vanilla+ resource pack that enhances Minecraft with vibrant colours, cleaner textures, realistic details, beautiful animations, and a completely redesigned interface — while preserving the original Minecraft atmosphere.\n\nFrom glowing ores to realistic HD blocks, every detail is designed to make your Minecraft world feel fresher and more immersive.\n\n---\n\n# 🌟 Core Features\n\n**🎨 Vibrant Visuals & Textures**\n\n- Enhanced Saturation: Richer, more vibrant colours for a fresh and lively Minecraft experience.\n- Vibrant Biomes: Custom grass and foliage colormaps for brighter, more colourful environments.\n- HD Textures: Most textures upgraded to 64×64 resolution.\n- Enhanced Item Colours: Improved item colours while retaining the original 16×16 resolution.\n- Better Leaves: Dense, bushy leaves for a more natural environment.\n- 3D-Looking Rails: Enhanced rail designs with a subtle 3D appearance.\n\n---\n\n# 💎 Glowing Ores & Special Effects\n\n- **Glowing Ores:** Ores feature a beautiful visual glow.\n- **Animated Ore Glow:** Animated glowing effects that remain visible during both day and night.\n- **3D Ore Effects:** Selected ores feature additional 3D details.\n- **Ancient Debris Glow:** Ancient Debris also receives a glowing effect.\n\n---\n\n# 🧱 Realistic HD Blocks\n\nSix special blocks feature detailed 256×256 realistic textures:\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/987691eac367aaa4fc8a3a578598bb2d448b337e.png\" width=\"32\" height=\"32\" alt=\"Gold Block\"> **Gold Block**\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/6f2203e5bc23871ebf640b56ae5de3bd8e24af0f.png\" width=\"32\" height=\"32\" alt=\"Diamond Block\"> **Diamond Block**\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/cb5842d6e6e13abc012d5043233c5f6a75d18bc9_0.webp\" width=\"32\" height=\"32\" alt=\"Iron Block\"> **Iron Block**\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/81bdb481309841dd8a3cbf4ee61fe715caf05088_0.webp\" width=\"32\" height=\"32\" alt=\"Lapis Lazuli Block\"> **Lapis Lazuli Block**\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/465aecc4bb664c00c69e677d95ac0d0375f2bd25.png\" width=\"32\" height=\"32\" alt=\"Redstone Block\"> **Redstone Block**\n\n<img src=\"https://cdn.modrinth.com/data/cached_images/2cfdbf3cb1b1ff2b9646a7f44f0fb335691586a1_0.webp\" width=\"32\" height=\"32\" alt=\"Netherite Block\"> **Netherite Block**\n\n---\n\n# 🎬 Enhanced Animations\n\n- **Animated Crops:** Crop leaves gently sway, bringing farmland to life.\n- **Animated Furnace:** A special furnace animation with a more immersive and realistic appearance.\n- **Enhanced Particles:** Improved particle visuals for a better in-game experience.\n\n---\n\n## 🛡️ Enhanced Armor\n\n- **3D Armor Effects:** Improved armor textures with additional 3D details.\n\n---\n\n# 🖥️ Redesigned UI & Font\n\n- **Green Transparent UI:** A completely redesigned interface featuring a green theme and transparent elements.\n- **Custom Modern Font:** A smooth, clean, and modern font for a better reading experience.\n\n---\n\n# 🌍 More Vanilla+ Improvements\n\n- **Realistic Sun & Moon:** Replaces the default square celestial bodies with beautiful, round HD versions.\n- **Clean Pumpkin View:** Removes the distracting pumpkin overlay blur for clearer visibility.\n- **Subtle 3D Textures:** Adds depth and dimension to many textures while maintaining the familiar Vanilla style.\n\nFresh Vanilla Plus brings together visual enhancements, carefully selected details, and useful improvements without losing the charm of Minecraft.\n\n---\n\n## ⚙️ Compatibility & Requirements\n\nSupported Minecraft Versions: Java Edition 1.21.3 – 26.3\n\nImportant:\n\n- Download the latest Release version for the recommended experience.\n- Avoid older releases and Beta versions when downloading the pack.\n- Most visual features work in normal Vanilla Minecraft without additional mods.\n- For certain older pack releases, Fabric API and Sodium are required only to load the custom font. Other visual features do not require these mods.\n\n---\n\n### 🐞 Found an Issue?\n\nIf you encounter any bugs, visual glitches, or unexpected behaviour, please report them through our Discord community.\n\nYour feedback helps improve the pack and make the experience better for everyone.\n\n---\n\nEnjoy a fresher Vanilla Minecraft experience with Fresh Vanilla Plus!",
+          "icon_url": "https://cdn.modrinth.com/data/PwSV3D5g/171ec9b254faaed41dfacce64c3ad0c24f7c4f6e_96.webp",
+          "gallery": [
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/046428dd1c7bacbcec852bf198e5f424834d79b3_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/046428dd1c7bacbcec852bf198e5f424834d79b3.jpeg",
+              "featured": true,
+              "title": "Vibrant Biomes: Vanilla vs Fresh Vanilla Plus",
+              "description": "Side-by-side comparison of the same scene. Fresh Vanilla Plus (left) brings brighter grass and foliage with custom colormaps, while keeping the clean vanilla feel. Vanilla is on the right.",
+              "created": "2026-11-07T06:40:34.386956Z",
+              "ordering": 0
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/bca04a1f97f9c8ce38190c8f5ad7817fc08015bb_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/bca04a1f97f9c8ce38190c8f5ad7817fc08015bb.jpeg",
+              "featured": false,
+              "title": "Items & Blocks: Vanilla vs Fresh Vanilla Plus",
+              "description": "Blocks, tools and food in one spot. Fresh Vanilla Plus (left) brings crisp detail and richer colors to every item. Vanilla (right) feels bland.",
+              "created": "2026-11-07T08:17:58.103378Z",
+              "ordering": 1
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/15d6aff050ec81493242dea3ff06d16c699033c9_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/15d6aff050ec81493242dea3ff06d16c699033c9.jpeg",
+              "featured": false,
+              "title": "Leaves, Reimagined: Vanilla vs Fresh Vanilla Plus",
+              "description": "Look at that tree. With Fresh Vanilla Plus (left), every leaf is full, layered and richly colored, while Vanilla (right) is flat, blocky and dull.",
+              "created": "2026-11-07T08:21:28.872536Z",
+              "ordering": 2
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/526bc8f24d6952b2811fdf7151abc34d16b6cd05_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/526bc8f24d6952b2811fdf7151abc34d16b6cd05.jpeg",
+              "featured": false,
+              "title": "Every Leaf, Every Color: Vanilla vs Fresh Vanilla Plus",
+              "description": "Oak, cherry blossom, autumn and pale trees, all in one frame. With Fresh Vanilla Plus (left), leaves look dense and detailed, and the colors of the flowers, grass and lanterns really pop. Vanilla (right) feels flat and washed out in comparison.",
+              "created": "2026-11-07T06:49:09.375691Z",
+              "ordering": 3
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/437eee245c6e2d262aede9e98105e1bd32752381_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/437eee245c6e2d262aede9e98105e1bd32752381.jpeg",
+              "featured": false,
+              "title": "Realistic Moon: Vanilla vs Fresh Vanilla Plus",
+              "description": "Say goodbye to the square moon. Fresh Vanilla Plus (left) features a beautifully detailed, round moon with realistic lunar craters, while Vanilla (right) keeps its original pixelated square moon.",
+              "created": "2026-11-07T09:00:43.529465Z",
+              "ordering": 4
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/PwSV3D5g/images/d811373b125fe081862a0f06ee1d927cd4d3b49f_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/PwSV3D5g/images/d811373b125fe081862a0f06ee1d927cd4d3b49f.jpeg",
+              "featured": false,
+              "title": "Realistic Sun: Vanilla vs Fresh Vanilla Plus",
+              "description": "Say goodbye to the square sun. Fresh Vanilla Plus (left) brings a soft, glowing, round sun that looks like the real thing, while Vanilla (right) is just a flat white block.",
+              "created": "2026-11-07T08:56:43.573657Z",
+              "ordering": 5
+            }
+          ],
+          "downloads": 1446,
+          "updated": "2026-11-23T17:48:20.943581Z",
+          "published": "2026-05-28T15:14:50.392497Z",
+          "categories": [
+            "gui",
+            "simplistic",
+            "vanilla-like"
+          ],
+          "additional_categories": [
+            "16x",
+            "blocks",
+            "environment",
+            "fonts",
+            "tweaks"
+          ],
+          "game_versions": [
+            "1.20.2-pre1",
+            "1.20.3",
+            "1.20.4",
+            "1.20.5",
+            "1.20.5-pre1",
+            "1.20.5-pre2",
+            "1.20.5-pre3",
+            "1.20.6",
+            "1.21",
+            "1.21.1",
+            "1.21.10",
+            "1.21.11",
+            "1.21.2",
+            "1.21.2-pre1",
+            "1.21.2-pre2",
+            "1.21.3",
+            "1.21.4",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.9",
+            "23w31a",
+            "23w32a",
+            "23w33a",
+            "23w35a",
+            "23w42a",
+            "23w43a",
+            "23w43b",
+            "23w44a",
+            "23w45a",
+            "23w46a",
+            "24w03a",
+            "24w03b",
+            "24w04a",
+            "24w05a",
+            "24w05b",
+            "24w06a",
+            "24w07a",
+            "24w09a",
+            "24w10a",
+            "24w11a",
+            "24w12a",
+            "24w13a",
+            "24w14a",
+            "24w14potato",
+            "24w18a",
+            "24w19a",
+            "24w19b",
+            "24w20a",
+            "24w33a",
+            "24w34a",
+            "24w35a",
+            "24w36a",
+            "24w37a",
+            "24w38a",
+            "24w39a",
+            "24w40a",
+            "24w44a",
+            "24w45a",
+            "24w46a",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3",
+            "26.4-snapshot-1",
+            "26.4-snapshot-10"
+          ],
+          "loaders": [
+            "minecraft"
+          ],
+          "project_type": "resourcepack",
+          "license": {
+            "id": "LicenseRef-All-Rights-Reserved",
+            "name": "",
+            "url": null
+          },
+          "discord_url": "https://discord.gg/VHMw7RskdN",
+          "source_url": null,
+          "wiki_url": null,
+          "issues_url": null,
+          "owner_id": "2as4YvSu",
+          "versions": [
+            {
+              "id": "50n8F6t1",
+              "name": "Fresh Vanilla Plus 5.0 - UI & Texture Big Update",
+              "version_number": "5.0_Big-Update",
+              "version_type": "release",
+              "downloads": 100,
+              "date_published": "2026-11-23T17:48:20.943581Z",
+              "game_versions": [
+                "26.3",
+                "26.2",
+                "26.1.2",
+                "26.1.1",
+                "26.1",
+                "1.21.11",
+                "1.21.10",
+                "1.21.9",
+                "1.21.8",
+                "1.21.7",
+                "1.21.6",
+                "1.21.5",
+                "1.21.4",
+                "1.21.3",
+                "26.4-snapshot-1",
+                "26.4-snapshot-10"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "### A Big Update bringing a fresh new look and improved experience to Minecraft!\n____\n### 🌟 What's New?\n\nThis update includes all the new features mentioned in the main project description:\n\n- 🎨 Enhanced Textures & Vibrant Colours\n- 💎 Realistic 256×256 Special Block Textures\n- ✨ Glowing Ores & Animated Effects\n- 🎬 Improved Animations\n- 🛡️ Enhanced Armor Effects\n- 🖥️ Redesigned Green Transparent UI\n- 🔤 Custom Modern Font\n____\n**📦 Download File**\n\nFile Name:\n\nFresh_Vanilla_Plus_5.0.zip\n\n**Big Update**\n___\nEnjoy the Fresh Vanilla Plus 5.0 Big Update!",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus_5.0.zip",
+                "size": 12824454,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/50n8F6t1/Fresh_Vanilla_Plus_5.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus_5.0.zip",
+                  "size": 12824454,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/50n8F6t1/Fresh_Vanilla_Plus_5.0.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "YKr51mZ3",
+              "name": "Legacy Compatibility Update",
+              "version_number": "4.0.1-Legacy-Update",
+              "version_type": "beta",
+              "downloads": 155,
+              "date_published": "2026-11-10T02:29:51.983143Z",
+              "game_versions": [
+                "1.20.4",
+                "1.20.5",
+                "1.20.6",
+                "1.21",
+                "1.21.1",
+                "1.21.2",
+                "1.21.3",
+                "1.21.4",
+                "1.21.5",
+                "1.21.6",
+                "1.21.7",
+                "1.21.8",
+                "1.21.9",
+                "1.21.10",
+                "1.21.11",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3",
+                "1.20.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "### Fresh Vanilla Plus 4.0.1 — Release\n\n**Legacy Compatibility Update ✨**\n\n- Improved entity textures with enhanced colors 🎨\n- Added a new animated Jack o'Lantern 🎃\n- Added animated ores ⛏️\n- Added animations to all crops 🌾\n- Added subtle glowing effects to torches 🔥\n- Refined texture details and overall visual quality ✨\n- Enjoy a more immersive Minecraft experience 🎮\n\n**Minecraft Compatibility: 1.20 – 26.3**\n\n```\nFile:Fresh_Vanilla_Plus_4.0.1.zip\n```\n",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus_4.0.1.zip",
+                "size": 6801071,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/YKr51mZ3/Fresh_Vanilla_Plus_4.0.1.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus_4.0.1.zip",
+                  "size": 6801071,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/YKr51mZ3/Fresh_Vanilla_Plus_4.0.1.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "KLda9Qiv",
+              "name": "Fresh Vanilla Plus 4.0",
+              "version_number": "4.0-Texture_Update",
+              "version_type": "release",
+              "downloads": 17,
+              "date_published": "2026-11-09T18:16:21.722921Z",
+              "game_versions": [
+                "26.3",
+                "26.2",
+                "26.1.2",
+                "26.1.1",
+                "26.1",
+                "1.21.11",
+                "1.21.10",
+                "1.21.9",
+                "1.21.8"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "_New Texture Update ✨_\n\n### Fresh Vanilla Plus 4.0 — Release\n\n- Improved entity textures with enhanced colors 🎨\n- Added a new animated Jack o'Lantern 🎃\n- Added animated ores ⛏️\n- Added animations to all crops 🌾\n- Added subtle glowing effects to torches 🔥\n- Refined texture details and overall visual quality ✨\n- Enjoy a more immersive Minecraft experience 🎮\n\n**File:** \n```\n\nFresh_Vanilla_Plus_4.0.zip\n```\n",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus_4.0.zip",
+                "size": 6494959,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/KLda9Qiv/Fresh_Vanilla_Plus_4.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus_4.0.zip",
+                  "size": 6494959,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/KLda9Qiv/Fresh_Vanilla_Plus_4.0.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "uSs8te6u",
+              "name": "Fresh Vanilla Plus 3.0",
+              "version_number": "3.0_Texture_Update",
+              "version_type": "release",
+              "downloads": 146,
+              "date_published": "2026-10-28T13:42:50.707010Z",
+              "game_versions": [
+                "1.21.10",
+                "1.21.11",
+                "1.21.8",
+                "1.21.9",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "Fresh Vanilla Plus 3.0 — Release\n\n- Improved vanilla visuals 🎨\n- Round sun & moon textures added ☀️🌙\n- Better leaves and grass colors 🌿\n- Enhanced block textures 🧱\n- New enhanced textures added ✨\n- Clean & smooth UI 💎\n- Low-end device friendly ⚡\n- Better immersive look 🎮\n\nFile: \"Fresh_Vanilla_Plus_3.0.zip\"",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus_3.0.zip",
+                "size": 4573558,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/uSs8te6u/Fresh_Vanilla_Plus_3.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus_3.0.zip",
+                  "size": 4573558,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/uSs8te6u/Fresh_Vanilla_Plus_3.0.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "F7L96lBy",
+              "name": "Fresh Vanilla Plus 2.0",
+              "version_number": "2.0",
+              "version_type": "release",
+              "downloads": 298,
+              "date_published": "2026-09-25T10:04:52.425490Z",
+              "game_versions": [
+                "1.20.2-pre1",
+                "1.20.5-pre1",
+                "1.20.5-pre2",
+                "1.20.5-pre3",
+                "1.21.10",
+                "1.21.11",
+                "1.21.2-pre1",
+                "1.21.2-pre2",
+                "23w31a",
+                "23w32a",
+                "23w33a",
+                "23w35a",
+                "23w42a",
+                "23w43a",
+                "23w43b",
+                "23w44a",
+                "23w45a",
+                "23w46a",
+                "24w03a",
+                "24w03b",
+                "24w04a",
+                "24w05a",
+                "24w05b",
+                "24w06a",
+                "24w07a",
+                "24w09a",
+                "24w10a",
+                "24w11a",
+                "24w12a",
+                "24w13a",
+                "24w14a",
+                "24w14potato",
+                "24w18a",
+                "24w19a",
+                "24w19b",
+                "24w20a",
+                "24w33a",
+                "24w34a",
+                "24w35a",
+                "24w36a",
+                "24w37a",
+                "24w38a",
+                "24w39a",
+                "24w40a",
+                "24w44a",
+                "24w45a",
+                "24w46a",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "**Release Vanilla Plus -  Release**\n- Improved vanilla visuals\n- Round sun & moon texture added ☀️🌙\n- Better leaves and grass colors 🌿\n- Enhanced block textures 🧱\n- Clean & smooth UI ✨\n- Low-end device friendly \n- ⚡Better immersive look 🎮",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus_2.0.zip",
+                "size": 4901570,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/F7L96lBy/Fresh_Vanilla_Plus_2.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus_2.0.zip",
+                  "size": 4901570,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/F7L96lBy/Fresh_Vanilla_Plus_2.0.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "qEkWmL35",
+              "name": "First Release Version",
+              "version_number": "1.0",
+              "version_type": "release",
+              "downloads": 668,
+              "date_published": "2026-06-08T05:51:43.790077Z",
+              "game_versions": [
+                "1.20.2-pre1",
+                "1.20.5-pre1",
+                "1.20.5-pre2",
+                "1.20.5-pre3",
+                "1.21.10",
+                "1.21.11",
+                "1.21.2-pre1",
+                "1.21.2-pre2",
+                "1.21.8",
+                "1.21.9",
+                "23w31a",
+                "23w32a",
+                "23w33a",
+                "23w35a",
+                "23w42a",
+                "23w43a",
+                "23w43b",
+                "23w44a",
+                "23w45a",
+                "23w46a",
+                "24w03a",
+                "24w03b",
+                "24w04a",
+                "24w05a",
+                "24w05b",
+                "24w06a",
+                "24w07a",
+                "24w09a",
+                "24w10a",
+                "24w11a",
+                "24w12a",
+                "24w13a",
+                "24w14a",
+                "24w14potato",
+                "24w18a",
+                "24w19a",
+                "24w19b",
+                "24w20a",
+                "24w33a",
+                "24w34a",
+                "24w35a",
+                "24w36a",
+                "24w37a",
+                "24w38a",
+                "24w39a",
+                "24w40a",
+                "24w44a",
+                "24w45a",
+                "24w46a",
+                "26.1",
+                "26.1.1",
+                "26.1.2"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "**Release Vanilla Plus -  Release**\n- Improved vanilla visuals\n- Round sun & moon texture added ☀️🌙\n- Better leaves and grass colors 🌿\n- Enhanced block textures 🧱\n- Clean & smooth UI ✨\n- Low-end device friendly \n- ⚡Better immersive look 🎮\n- Smoothth FPS experience",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus.zip",
+                "size": 4896119,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/qEkWmL35/Fresh_Vanilla_Plus.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus.zip",
+                  "size": 4896119,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/qEkWmL35/Fresh_Vanilla_Plus.zip",
+                  "primary": true
+                },
+                {
+                  "filename": "Fresh_Vanilla_Plus.zip",
+                  "size": 4891301,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/qEkWmL35/Fresh_Vanilla_Plus.zip",
+                  "primary": false
+                }
+              ]
+            },
+            {
+              "id": "oo0MqcgE",
+              "name": "First Beta Release",
+              "version_number": "1.0-beta",
+              "version_type": "beta",
+              "downloads": 44,
+              "date_published": "2026-05-29T07:44:10.521661Z",
+              "game_versions": [
+                "1.21.10",
+                "1.21.11",
+                "1.21.8",
+                "1.21.9",
+                "26.1",
+                "26.1.1",
+                "26.1.2"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "**Release Vanilla Plus - Beta Release**\n- Improved vanilla visuals\n- Round sun & moon texture added ☀️🌙\n- Better leaves and grass colors 🌿\n- Enhanced block textures 🧱\n- Clean & smooth UI ✨\n- Low-end device friendly \n- ⚡Better immersive look 🎮\n- Smoothth FPS experience",
+              "primary_file": {
+                "filename": "Fresh_Vanilla_Plus.zip",
+                "size": 5073961,
+                "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/oo0MqcgE/Fresh_Vanilla_Plus.zip"
+              },
+              "files": [
+                {
+                  "filename": "Fresh_Vanilla_Plus.zip",
+                  "size": 5073961,
+                  "url": "https://cdn.modrinth.com/data/PwSV3D5g/versions/oo0MqcgE/Fresh_Vanilla_Plus.zip",
+                  "primary": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2JnxvcRy",
+          "slug": "intercraft-ui-the-ultimate-modern-font-for-minecraft",
+          "title": "InterCraft UI: The Ultimate Modern Font for Minecraft",
+          "description": "Replaces the default Minecraft font with the clean, modern, and highly readable 'Inter' .ttf font. Fully compatible with Minecraft versions 1.21.5 to 26.3+.",
+          "body": "# ⚙️ Options Menu Preview \n![⚙️ Options Menu Preview: High-readability Inter font rendering smoothly on buttons and in-game UI text.](https://cdn.modrinth.com/data/cached_images/e55c2eaf30d33ae5a0ac1cd39dbe697b54b52ba4.jpeg)\n# 💬 Chat Preview \n\n![💬 Chat Preview](https://cdn.modrinth.com/data/cached_images/6d7de6b79f08fcb8683a8289665d48ee5e379b21.jpeg)\n\n# 🌟 InterCraft UI - The Ultimate Modern Font Resource Pack\n\nTired of the old, pixelated default Minecraft text? **InterCraft UI** is here to completely overhaul your in-game typography! This resource pack integrates the highly acclaimed, premium-looking **'Inter' TrueType Font (.ttf)** directly into Minecraft, giving your game a sleek, professional, and ultra-modern look.\n\n---\n\n### 🎮 What Inside the Pack? (Features & Changes)\nUnlike basic font packs, this pack uses an official **high-resolution .ttf file** to replace the entire font engine. It changes **EVERYTHING** inside the game UI:\n* 💬 **In-Game Chat:** Maximum readability during intense multiplayer or PvP sessions. No more blurry letters!\n* ⚙️ **Settings & Options Menu:** Perfectly aligned, clean, and minimalist UI rendering.\n* 🎒 **Inventory & Item Names:** Crystal-clear item descriptions and names, making advanced crafting easier.\n* 📊 **Scoreboards & Tab List:** Sharp text presentation across all multiplayer servers.\n\n---\n\n### ⚙️ Compatibility & Supported Versions\nThis pack is built on modern tech and is highly optimized using TrueType Font formatting to ensure 0% game lag.\n\n* 🛠️ **Supported Minecraft Versions:** Fully compatible from **Minecraft 1.21.5 up to 26.3+** (and upcoming Java editions).\n* 🌍 **Language Support:** Complete support for **English (Standard ABCD)** and all Latin-based characters.\n* 🚀 **Performance:** Works perfectly alongside performance mods like **Fabric API, Sodium, and Iris.** (OptiFine is not required).\n\n---\n\n### 🛠️ How to Install\n1. Download the **InterCraft UI** .zip file from Modrinth.\n2. Open Minecraft and go to `Options` > `Resource Packs` > `Open Pack Folder`.\n3. Drag and drop the downloaded file into the folder.\n4. Activate the pack in-game and enjoy the clean modern typography!\n\n---\n\n**📜 Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1). Developed and packaged beautifully for the Minecraft community.\n",
+          "icon_url": "https://cdn.modrinth.com/data/2JnxvcRy/cf7fe975ee14e18ddd16ce9e8a315ce1b254c3ce_96.webp",
+          "gallery": [
+            {
+              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/e072fa9169a32bb74917224ff23861393cbfc8c4.jpeg",
+              "featured": false,
+              "title": "Chat Preview",
+              "description": "💬 High-Definition Multiplayer Chat Preview: Experience flawless readability with the Inter .ttf font pack during active gameplay. Sharp letters, perfectly scaled, and anti-aliased for everyday text rendering.\n",
+              "created": "2026-06-10T02:30:38.884171Z",
+              "ordering": 0
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/2JnxvcRy/images/94a038c2aec4962c492346a5da6d197a04bdb706.jpeg",
+              "featured": false,
+              "title": "Modern Options UI",
+              "description": "Modern Options UI: Clear, crisp, and high-readability text rendering using the Inter .ttf font, perfectly showcased in the Minecraft options menu for versions 1.21.5+.",
+              "created": "2026-06-10T02:28:55.186261Z",
+              "ordering": 1
+            }
+          ],
+          "downloads": 397,
+          "updated": "2026-10-06T16:36:58.805464Z",
+          "published": "2026-06-10T02:20:44.004413Z",
+          "categories": [
+            "fonts",
+            "themed"
+          ],
+          "additional_categories": [],
+          "game_versions": [
+            "1.21.10",
+            "1.21.11",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.9",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "minecraft"
+          ],
+          "project_type": "resourcepack",
+          "license": {
+            "id": "LicenseRef-All-Rights-Reserved",
+            "name": "",
+            "url": null
+          },
+          "discord_url": "https://discord.gg/VAZt7CHAHQ",
+          "source_url": null,
+          "wiki_url": null,
+          "issues_url": null,
+          "owner_id": "2as4YvSu",
+          "versions": [
+            {
+              "id": "YjsGDS7e",
+              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.2",
+              "version_number": "1.2",
+              "version_type": "release",
+              "downloads": 134,
+              "date_published": "2026-10-06T16:36:58.805464Z",
+              "game_versions": [
+                "1.21.11",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "- **🚀 InterCraft UI - Modern Font (v2.0 Update) 🚀**\n\nThe ultimate typography upgrade for Minecraft gets even better! **Version 2.0** brings enhanced optimization, smoother rendering, and updated version compatibility for the premium **Inter TrueType Font (.ttf)** pack.\n\n### 🌟 What's New in v2.0?\n- 🔄 **Expanded Compatibility:** Fully tested and updated to support all versions from **Minecraft 1.21.11 up to 26.3+**.\n- 🛠️ **Font Alignment Fixes:** Tweaked internal `.ttf` properties for even better character spacing in multi-line chats.\n- ⚡ **Performance Boost:** Micro-optimizations to ensure 0% impact on your FPS, keeping your gameplay smooth.\n- 📖 **Server Chat Enhancements:** Readability improved for heavily formatted color codes on multiplayer servers.\n\n---\n\n### ⚙️ Technical Details & Compatibility:\n- 🎮 **Supported Game Versions:** Optimized for **Minecraft 1.21.11 to 26.3+** (Java Edition).\n- 🌍 **Language:** English & standard Latin ABCD characters.\n- 📦 **File Format:** High-definition `.ttf` text engine replacement.\n- 🚀 **Mod Compatibility:** Works flawlessly with Fabric, Forge, NeoForge, Sodium, and Iris.\n\n*Note: If you are playing on older versions like 1.21.5, please download the previous v1.0 release from the Versions tab.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under SIL Open Font License 1.1).\n",
+              "primary_file": {
+                "filename": "InterCraft UI 1.2.zip",
+                "size": 217352,
+                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip"
+              },
+              "files": [
+                {
+                  "filename": "InterCraft UI 1.2.zip",
+                  "size": 217352,
+                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/YjsGDS7e/InterCraft%20UI%201.2.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "cDlX0dMF",
+              "name": "InterCraft UI: The Ultimate Modern Font for Minecraft 1.0",
+              "version_number": "1.0",
+              "version_type": "release",
+              "downloads": 12,
+              "date_published": "2026-10-06T16:32:43.884605Z",
+              "game_versions": [
+                "1.21.10",
+                "1.21.11",
+                "1.21.5",
+                "1.21.6",
+                "1.21.7",
+                "1.21.8",
+                "1.21.9"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "- **✨ InterCraft UI - Modern Font (v1.0) ✨**\n\nGive Minecraft a fresh, premium, and modern look with the high-resolution **Inter TrueType Font (.ttf)** family. Completely replaces the pixelated default text with smooth, anti-aliased typography across the entire in-game UI.\n\n### 🔥 Key Enhancements:\n- ✅ **Better Readability:** Perfect for fast-paced multiplayer chat & PvP servers.\n- ✅ **Clean & Minimal Style:** Gives menus and options a sleek, polished look.\n- ✅ **Smooth Text Rendering:** High-definition character rendering without causing any game lag.\n- ✅ **Full UI Compatibility:** Changes text everywhere—Chat, Settings, Inventory, and Tab list.\n\n---\n\n### ⚙️ Technical Details:\n- 🛠️ **Target Versions:** Fully optimized for **Minecraft 1.21.5 up to 26.3+** (Java Edition).\n- 🌍 **Language Support:** English & standard Latin characters (ABCD).\n- 📦 **Format:** Official `.ttf` integrated resource pack.\n\n🎨 *Designed for players who prefer a modern, clean, and highly professional gaming UI.*\n\n**Credits:** Font used: 'Inter' designed by Rasmus Andersson (Licensed under the SIL Open Font License 1.1).\n",
+              "primary_file": {
+                "filename": "InterCraft UI 1.0.zip",
+                "size": 217352,
+                "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip"
+              },
+              "files": [
+                {
+                  "filename": "InterCraft UI 1.0.zip",
+                  "size": 217352,
+                  "url": "https://cdn.modrinth.com/data/2JnxvcRy/versions/cDlX0dMF/InterCraft%20UI%201.0.zip",
+                  "primary": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QXnuWOoc",
+          "slug": "aquirescififont",
+          "title": "AQUIRE Sci-Fi Font",
+          "description": "Bold futuristic Aquire Bold font resource pack for Minecraft menus, chat and UI. For 1.21.8 to 26.3. Requires Fabric API, Sodium and Iris.",
+          "body": "## 🚀 AQUIRE Sci-Fi Font – Futuristic Minecraft Font Resource Pack\n\n**AQUIRE Sci-Fi Font** is a Minecraft font resource pack for **1.21.8 to 26.3** that replaces the default in-game text with the bold, futuristic **Aquire Bold** typeface.\n\nPerfect for sci-fi, tech and space-themed worlds and modpacks. It changes **only the text**. Textures, models and gameplay stay exactly the same.\n\n## ✨ Features\n\n- 🔤 Replaces the default Minecraft font with **Aquire Bold**\n- 🖥️ Clean, readable text in menus, options, chat and UI\n- 🎮 Works great with sci-fi and tech modpacks\n- 📦 Lightweight pack, no effect on gameplay\n- 🌍 Supports Latin letters, numbers and common accented characters (À, É, Ñ and more)\n\n## ✅ Compatibility\n\n- **Minecraft Java Edition:** 1.21.8 to 26.3 \n- **Mod loader:** Fabric\n\n## ⚠️ Requirements\n\nThis resource pack **requires the following mods** to render the text correctly:\n\n- **Fabric API**\n- **Sodium**\n- **Iris Shaders**\n\nMake sure these are installed in your `mods` folder, otherwise the font might not work as intended.\n\n## 📥 How to Install\n\n1. Install **Fabric API**, **Sodium** and **Iris Shaders** (Fabric loader required)\n2. Download the `.zip` file (do not extract it)\n3. Open Minecraft → **Options → Resource Packs → Open Pack Folder**\n4. Put the `.zip` file in that folder\n5. Enable **AQUIRE SciFi UI** in the resource pack list\n\n## ❓ FAQ\n\n**Does it work without mods?**\nNo. Fabric API, Sodium and Iris Shaders are required for the font to render correctly.\n\n**Does it change textures or blocks?**\nNo. It only changes the font.\n\n**Does it support Hindi or other non-Latin languages?**\nOnly Latin characters use this font. Other characters automatically fall back to the default Minecraft font.\n\n**Can I use it with other resource packs?**\nYes, as long as the other packs don't also change the font.",
+          "icon_url": "https://cdn.modrinth.com/data/QXnuWOoc/5b3a5635d40bf7ea936c609814c1efbe0c248d0a_96.webp",
+          "gallery": [
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/7887689e022791c11eb8a882d2a0a637453d9384_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/7887689e022791c11eb8a882d2a0a637453d9384.jpeg",
+              "featured": true,
+              "title": "AQUIRE SciFi FONT",
+              "description": "Main banner for the AQUIRE Sci-Fi Font Minecraft resource pack",
+              "created": "2026-10-01T10:44:30.650918Z",
+              "ordering": 0
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/cc3cb39686ce93b14c3cde571bb906da35160655_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/cc3cb39686ce93b14c3cde571bb906da35160655.jpeg",
+              "featured": false,
+              "title": "Chat Preview",
+              "description": "Minecraft chat text in the AQUIRE Sci-Fi font",
+              "created": "2026-10-01T10:50:46.485058Z",
+              "ordering": 1
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/198ac629656082c9cbd06cdf0e047ab0d2e611cd_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/198ac629656082c9cbd06cdf0e047ab0d2e611cd.jpeg",
+              "featured": false,
+              "title": "Main Menu Preview",
+              "description": "Minecraft title screen and main menu buttons in the bold Aquire font",
+              "created": "2026-10-01T10:46:38.413682Z",
+              "ordering": 2
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/81f98c54dbb095590f94656b44170c25dfebac49_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/81f98c54dbb095590f94656b44170c25dfebac49.jpeg",
+              "featured": false,
+              "title": "Options Menu Preview",
+              "description": "Minecraft options menu with the futuristic Aquire Bold font",
+              "created": "2026-10-01T10:49:09.090676Z",
+              "ordering": 3
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/851a55776996631a258466917ade8e3ef07897d3_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/851a55776996631a258466917ade8e3ef07897d3.jpeg",
+              "featured": false,
+              "title": "Pause / Game Menu",
+              "description": "In-game pause menu using the AQUIRE Sci-Fi font",
+              "created": "2026-10-01T10:50:01.780835Z",
+              "ordering": 4
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/97963b22f5a327fb698d4b01b34650f216a7ac4c_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/97963b22f5a327fb698d4b01b34650f216a7ac4c.jpeg",
+              "featured": false,
+              "title": "Survival Inventory & Armor Stats ",
+              "description": "Survival inventory and Diamond Helmet tooltip in the Aquire font",
+              "created": "2026-10-01T10:54:35.227059Z",
+              "ordering": 5
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/QXnuWOoc/images/4797b417dab46333a5b03b4cead7c74c619ee361_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/QXnuWOoc/images/4797b417dab46333a5b03b4cead7c74c619ee361.jpeg",
+              "featured": false,
+              "title": "Creative Inventory & Item Tooltips",
+              "description": "Creative inventory tabs and potion tooltip in the Aquire font",
+              "created": "2026-10-01T10:53:22.024391Z",
+              "ordering": 6
+            }
+          ],
+          "downloads": 87,
+          "updated": "2026-09-27T06:41:51.750658Z",
+          "published": "2026-09-27T05:58:41.266376Z",
+          "categories": [
+            "fonts",
+            "gui",
+            "themed"
+          ],
+          "additional_categories": [],
+          "game_versions": [
+            "1.21.10",
+            "1.21.11",
+            "1.21.8",
+            "1.21.9",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "minecraft"
+          ],
+          "project_type": "resourcepack",
+          "license": {
+            "id": "LicenseRef-All-Rights-Reserved",
+            "name": "",
+            "url": null
+          },
+          "discord_url": "https://discord.gg/VAZt7CHAHQ",
+          "source_url": null,
+          "wiki_url": null,
+          "issues_url": null,
+          "owner_id": "2as4YvSu",
+          "versions": [
+            {
+              "id": "TJ7Mf38x",
+              "name": "AQUIRE SciFi FONT 26.x",
+              "version_number": "2.0",
+              "version_type": "release",
+              "downloads": 64,
+              "date_published": "2026-09-27T06:41:51.750658Z",
+              "game_versions": [
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "AQUIRE SciFi Font changes Minecraft's default font to the AQUIRE Bold typeface.\n\nIt gives the Minecraft text a bold, futuristic and sci-fi-style appearance while keeping the rest of the game unchanged.",
+              "primary_file": {
+                "filename": "AQUIRE_SciFi_FONT_26.3.zip",
+                "size": 10625,
+                "url": "https://cdn.modrinth.com/data/QXnuWOoc/versions/TJ7Mf38x/AQUIRE_SciFi_FONT_26.3.zip"
+              },
+              "files": [
+                {
+                  "filename": "AQUIRE_SciFi_FONT_26.3.zip",
+                  "size": 10625,
+                  "url": "https://cdn.modrinth.com/data/QXnuWOoc/versions/TJ7Mf38x/AQUIRE_SciFi_FONT_26.3.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "XlIK25yk",
+              "name": "AQUIRE SciFi FONT",
+              "version_number": "1.0",
+              "version_type": "release",
+              "downloads": 23,
+              "date_published": "2026-09-27T06:24:20.773960Z",
+              "game_versions": [
+                "1.21.10",
+                "1.21.11",
+                "1.21.8",
+                "1.21.9"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "AQUIRE SciFi Font changes Minecraft's default font to the AQUIRE Bold typeface.\n\nIt gives the Minecraft text a bold, futuristic and sci-fi-style appearance while keeping the rest of the game unchanged.",
+              "primary_file": {
+                "filename": "AQUIRE_SciFi_FONT_1.21.9-1.21.11.zip",
+                "size": 10625,
+                "url": "https://cdn.modrinth.com/data/QXnuWOoc/versions/XlIK25yk/AQUIRE_SciFi_FONT_1.21.9-1.21.11.zip"
+              },
+              "files": [
+                {
+                  "filename": "AQUIRE_SciFi_FONT_1.21.9-1.21.11.zip",
+                  "size": 10625,
+                  "url": "https://cdn.modrinth.com/data/QXnuWOoc/versions/XlIK25yk/AQUIRE_SciFi_FONT_1.21.9-1.21.11.zip",
+                  "primary": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "url": "https://discord.gg/VAZt7CHAHQ",
+          "label": "Discord",
+          "kind": "discord"
+        },
+        {
+          "url": "https://discord.gg/VHMw7RskdN",
+          "label": "Discord",
+          "kind": "discord"
+        }
+      ]
     },
     {
       "id": "JwjdPKYA",
       "profile": {
         "id": "JwjdPKYA",
-        "username": "JwjdPKYA",
+        "username": "GAMEMASTER4X",
         "name": null,
-        "avatar_url": null,
-        "bio": "",
-        "followers": 0,
-        "created": null,
-        "role": ""
+        "avatar_url": "https://cdn.modrinth.com/data/JwjdPKYA/8bbcf7805a39ad392011c4d53ad0f7f479b5edfe_96.webp",
+        "bio": "Minecraft Java edition/launcher \ntexture maker.",
+        "followers": null,
+        "created": "2026-01-01T12:10:33.448722Z",
+        "role": "developer"
       },
-      "projects": [],
-      "links": []
+      "projects": [
+        {
+          "id": "HWDW2iA3",
+          "slug": "inter-glyphs-inter-font-resource-pack",
+          "title": "Inter-Glyphs - Inter Font Resource Pack",
+          "description": "Inter-Glyphs is a clean, modern Inter font resource pack for Minecraft Java Edition. HD font sheets for sharper menus, chat and tooltips. Works with OptiFine. Versions 1.14 to 26.x.",
+          "body": "\n<div align=\"center\">\n\n  <h1><span style=\"color:#38BDF8;\">✦ INTER-GLYPHS ✦</span></h1>\n\n  <p><strong><span style=\"color:#A78BFA;\">A cleaner, sharper and more readable Minecraft experience.</span></strong></p>\n\n  <p>\n    <span style=\"color:#22D3EE;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>\n  </p>\n\n</div>\n\n<p>\n  <strong>Inter-Glyphs</strong> replaces Minecraft's default pixel-style font with <strong>Inter SemiBold</strong> — a modern, clean and highly readable typeface.\n</p>\n\n<p>\n  From menus and chat to tooltips, signs and item names, enjoy a refreshed interface that feels more polished while keeping the familiar Minecraft experience.\n</p>\n\n<blockquote>\n  <strong><span style=\"color:#38BDF8;\">Not just a font replacement.</span></strong><br>\n  A carefully tuned typography upgrade for your Minecraft world.\n</blockquote>\n\n<hr>\n\n<h2><span style=\"color:#38BDF8;\">✦ WHAT MAKES INTER-GLYPHS DIFFERENT?</span></h2>\n\n<ul>\n  <li><strong><span style=\"color:#A78BFA;\">Modern Typography</span></strong> — Replaces the default pixel font with Inter SemiBold.</li>\n  <li><strong><span style=\"color:#22D3EE;\">HD Font Sheets</span></strong> — Uses high-resolution 1024px font sheets.</li>\n  <li><strong><span style=\"color:#34D399;\">Careful Letter Spacing</span></strong> — Special attention to diagonal letters such as v, w, x and y.</li>\n  <li><strong><span style=\"color:#FBBF24;\">Chat-Friendly Layout</span></strong> — Tuned line spacing helps prevent text from overlapping.</li>\n  <li><strong><span style=\"color:#FB7185;\">Clean Appearance</span></strong> — Designed to make Minecraft text easier to read.</li>\n</ul>\n\n<hr>\n\n<h2><span style=\"color:#22D3EE;\">🎨 A FONT-ONLY EXPERIENCE</span></h2>\n\n<p>\n  Inter-Glyphs focuses entirely on typography. It does not redesign Minecraft's blocks, items, models or user interface textures.\n</p>\n\n<ul>\n  <li>No block or item texture changes.</li>\n  <li>No model or gameplay changes.</li>\n  <li>No world-generation changes.</li>\n  <li>No unnecessary visual effects.</li>\n</ul>\n\n<p>\n  <strong><span style=\"color:#34D399;\">Lightweight design:</span></strong> Approximately 90 KB for most versions.\n</p>\n\n<hr>\n\n<h2><span style=\"color:#A78BFA;\">⚙️ COMPATIBILITY & SUPPORT</span></h2>\n\n<ul>\n  <li><strong>Vanilla Minecraft:</strong> Supported and tested.</li>\n  <li><strong>OptiFine:</strong> Supported and tested.</li>\n  <li><strong>Fabric / Forge / NeoForge:</strong> Expected to work as a standard resource pack, but not independently tested.</li>\n</ul>\n\n<p>\n  <strong><span style=\"color:#FBBF24;\">Important:</span></strong> Check the available files and their listed Minecraft versions before downloading.\n</p>\n\n<hr>\n\n<h2><span style=\"color:#34D399;\">🔤 CHARACTER SUPPORT</span></h2>\n\n<p>\n  Character coverage depends on the Minecraft version and the glyphs available in the font:\n</p>\n\n<ul>\n  <li>Uppercase and lowercase Latin letters.</li>\n  <li>Numbers and common punctuation.</li>\n  <li>Accented Latin characters in newer versions.</li>\n  <li>Greek and Cyrillic characters where supported by the font.</li>\n</ul>\n\n<p>\n  <strong><span style=\"color:#FB7185;\">Language note:</span></strong> Hindi and Devanagari are not currently supported. Unsupported characters fall back to Minecraft's default font.\n</p>\n\n<p>\n  Older Minecraft versions have fixed line-height limitations, so the font is kept close to the vanilla size to help prevent overlapping text.\n</p>\n\n<hr>\n\n<h2><span style=\"color:#38BDF8;\">📥 INSTALLATION GUIDE</span></h2>\n\n<ol>\n  <li>Download the correct Inter-Glyphs ZIP file for your Minecraft version.</li>\n  <li>Do <strong>not</strong> extract the ZIP file.</li>\n  <li>Open Minecraft and go to <strong>Options → Resource Packs</strong>.</li>\n  <li>Select <strong>Open Pack Folder</strong>.</li>\n  <li>Move the downloaded ZIP file into that folder.</li>\n  <li>Return to Minecraft and enable Inter-Glyphs.</li>\n</ol>\n\n<p>\n  <span style=\"color:#34D399;\"><strong>That's it!</strong></span> Your Minecraft font should now be updated.\n</p>\n\n<hr>\n\n<h2><span style=\"color:#A78BFA;\">❓ FREQUENTLY ASKED QUESTIONS</span></h2>\n\n<h3><span style=\"color:#22D3EE;\">Does Inter-Glyphs change gameplay?</span></h3>\n<p>No. It is a font-only resource pack and does not change gameplay.</p>\n\n<h3><span style=\"color:#22D3EE;\">Does it change blocks or items?</span></h3>\n<p>No. Blocks, items, models and other textures remain unchanged.</p>\n\n<h3><span style=\"color:#22D3EE;\">Does it support Hindi?</span></h3>\n<p>Not currently. Unsupported Devanagari characters use Minecraft's default font.</p>\n\n<h3><span style=\"color:#22D3EE;\">Why does the font look slightly different in older versions?</span></h3>\n<p>Older Minecraft versions have fixed text-height limitations. The font is tuned to stay close to the original size and avoid overlapping lines.</p>\n\n<hr>\n\n<h2><span style=\"color:#34D399;\">💬 FOUND A PROBLEM?</span></h2>\n\n<p>\n  If you notice a visual issue, missing character or unexpected text spacing, consider reporting it with your Minecraft version and a screenshot.\n</p>\n\n<hr>\n\n<h2><span style=\"color:#FBBF24;\">❤️ CREDITS & LICENSE</span></h2>\n\n<p>\n  <strong>Font:</strong> Inter by Rasmus Andersson<br>\n  <strong>License:</strong> SIL Open Font License 1.1\n</p>\n\n<p>\n  <a href=\"https://rsms.me/inter/\" target=\"_blank\"><strong>Visit the official Inter website →</strong></a>\n</p>\n\n<hr>\n\n<div align=\"center\">\n\n  <p><span style=\"color:#A78BFA;\"><strong>◈ CREATED BY</strong></span></p>\n\n  <h2><span style=\"color:#38BDF8;\">GAMEMASTER4X</span></h2>\n\n  <p><em><span style=\"color:#A78BFA;\">Crafting a cleaner Minecraft experience.</span></em></p>\n\n  <p><span style=\"color:#22D3EE;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span></p>\n\n  <p><small>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</small></p>\n\n</div>\n",
+          "icon_url": "https://cdn.modrinth.com/data/HWDW2iA3/32b54234c44731252c4cd5c4f98e97807a911818_96.webp",
+          "gallery": [
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/4fc11e3fcadb3b4f91510d6bef56097ac59d5fcd_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/4fc11e3fcadb3b4f91510d6bef56097ac59d5fcd.png",
+              "featured": true,
+              "title": "Inter-Glyphs Feature Overview",
+              "description": "This pack completely changes the text across the entire game—from menus to chat—giving Minecraft a high-definition text upgrade.\n",
+              "created": "2026-10-15T11:00:10.010934Z",
+              "ordering": 0
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/3b3cf57cc58f0b0ec38031475d7ceabcc0ec25d7_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/3b3cf57cc58f0b0ec38031475d7ceabcc0ec25d7.jpeg",
+              "featured": false,
+              "title": "Modern Menu Text",
+              "description": "The Main Menu gets a fresh look! The buttons and the yellow splash text are now displayed in the crisp Inter text style.\n",
+              "created": "2026-10-15T11:04:23.118046Z",
+              "ordering": 1
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/73235907742b81fc44842f2b711cbedbf77958e3_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/73235907742b81fc44842f2b711cbedbf77958e3.jpeg",
+              "featured": false,
+              "title": "Optimized Chat Text",
+              "description": "A preview of how the chat text changes. The letters are perfectly spaced, ensuring that the text in multiplayer chat looks modern and clean.",
+              "created": "2026-10-15T11:06:46.315778Z",
+              "ordering": 2
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/a3cee326d7b3c3142273b822b890617bf8d789e4_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/a3cee326d7b3c3142273b822b890617bf8d789e4.jpeg",
+              "featured": false,
+              "title": "New Clean Text Style in Settings",
+              "description": "See how the pack changes the text in the Video Settings menu. The new text style makes buttons and sliders much easier to read compared to the default pixelated text.\n",
+              "created": "2026-10-15T11:13:44.367729Z",
+              "ordering": 4
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/4d6a38b101bd1f768ececfdc568258f580fb0f86_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/4d6a38b101bd1f768ececfdc568258f580fb0f86.jpeg",
+              "featured": false,
+              "title": "Potion Tooltip > Easy-to-Read Description Text",
+              "description": "Even long descriptions with multiple colors change to a clear text style, making it easy to read complex potion effects without straining your eyes.",
+              "created": "2026-10-15T11:11:46.878404Z",
+              "ordering": 5
+            },
+            {
+              "url": "https://cdn.modrinth.com/data/HWDW2iA3/images/f5bbda10674e4ee9bc069c12750eb00156d1021a_350.webp",
+              "raw_url": "https://cdn.modrinth.com/data/HWDW2iA3/images/f5bbda10674e4ee9bc069c12750eb00156d1021a.jpeg",
+              "featured": false,
+              "title": "Sharp Text for Item Names",
+              "description": "Notice the difference in the item text. The Diamond Helmet name and stats are now displayed in a smooth, high-quality text format.\n",
+              "created": "2026-10-15T11:14:57.694459Z",
+              "ordering": 6
+            }
+          ],
+          "downloads": 203,
+          "updated": "2026-10-15T09:20:48.860289Z",
+          "published": "2026-10-15T08:57:04.794881Z",
+          "categories": [
+            "fonts",
+            "gui",
+            "themed"
+          ],
+          "additional_categories": [],
+          "game_versions": [
+            "1.14",
+            "1.14.1",
+            "1.14.2",
+            "1.14.3",
+            "1.14.4",
+            "1.15",
+            "1.15.1",
+            "1.15.2",
+            "1.16",
+            "1.16.1",
+            "1.16.2",
+            "1.16.3",
+            "1.16.4",
+            "1.16.5",
+            "1.17",
+            "1.17.1",
+            "1.18",
+            "1.18.1",
+            "1.18.2",
+            "1.19",
+            "1.19.1",
+            "1.19.2",
+            "1.19.3",
+            "1.19.4",
+            "1.20",
+            "1.20.1",
+            "1.20.2",
+            "1.20.3",
+            "1.20.4",
+            "1.20.5",
+            "1.20.6",
+            "1.21",
+            "1.21.1",
+            "1.21.10",
+            "1.21.11",
+            "1.21.2",
+            "1.21.3",
+            "1.21.4",
+            "1.21.5",
+            "1.21.6",
+            "1.21.7",
+            "1.21.8",
+            "1.21.9",
+            "26.1",
+            "26.1.1",
+            "26.1.2",
+            "26.2",
+            "26.3"
+          ],
+          "loaders": [
+            "minecraft"
+          ],
+          "project_type": "resourcepack",
+          "license": {
+            "id": "LicenseRef-All-Rights-Reserved",
+            "name": "",
+            "url": null
+          },
+          "discord_url": "https://discord.gg/VAZt7CHAHQ",
+          "source_url": null,
+          "wiki_url": null,
+          "issues_url": null,
+          "owner_id": "JwjdPKYA",
+          "versions": [
+            {
+              "id": "psw4NcjO",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.20 to 26.x",
+              "version_number": "26.x",
+              "version_type": "release",
+              "downloads": 182,
+              "date_published": "2026-10-15T09:20:48.860289Z",
+              "game_versions": [
+                "1.20",
+                "1.20.1",
+                "1.20.2",
+                "1.20.3",
+                "1.20.4",
+                "1.20.5",
+                "1.20.6",
+                "1.21",
+                "1.21.1",
+                "1.21.10",
+                "1.21.11",
+                "1.21.2",
+                "1.21.3",
+                "1.21.4",
+                "1.21.5",
+                "1.21.6",
+                "1.21.7",
+                "1.21.8",
+                "1.21.9",
+                "26.1",
+                "26.1.1",
+                "26.1.2",
+                "26.2",
+                "26.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.20 - 26.x.\n- Inter font for A-Z, a-z, numbers and punctuation\n- 1.21.11 and 26.x: full set with slightly larger text plus accented Latin, Greek and Cyrillic (where Inter has the characters)\n- HD 1024 px font sheets, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.20-26.x.zip",
+                "size": 1064381,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/psw4NcjO/Inter-Glyphs_1.20-26.x.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.20-26.x.zip",
+                  "size": 1064381,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/psw4NcjO/Inter-Glyphs_1.20-26.x.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "4VAYkfgC",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.4",
+              "version_number": "1.19.4",
+              "version_type": "release",
+              "downloads": 3,
+              "date_published": "2026-10-15T09:18:05.535535Z",
+              "game_versions": [
+                "1.19.4"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.19.4.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.19.4.zip",
+                "size": 93599,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/4VAYkfgC/Inter-Glyphs_1.19.4.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.19.4.zip",
+                  "size": 93599,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/4VAYkfgC/Inter-Glyphs_1.19.4.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "ykmFbN6J",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.3",
+              "version_number": "1.19.3",
+              "version_type": "release",
+              "downloads": 0,
+              "date_published": "2026-10-15T09:17:05.622116Z",
+              "game_versions": [
+                "1.19.3"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.19.3.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.19.3.zip",
+                "size": 93599,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/ykmFbN6J/Inter-Glyphs_1.19.3.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.19.3.zip",
+                  "size": 93599,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/ykmFbN6J/Inter-Glyphs_1.19.3.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "XOfCVqel",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.19.2",
+              "version_number": "1.19.2",
+              "version_type": "release",
+              "downloads": 4,
+              "date_published": "2026-10-15T09:16:06.251425Z",
+              "game_versions": [
+                "1.19",
+                "1.19.1",
+                "1.19.2"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.19 - 1.19.2.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.19-1.19.2.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/XOfCVqel/Inter-Glyphs_1.19-1.19.2.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.19-1.19.2.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/XOfCVqel/Inter-Glyphs_1.19-1.19.2.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "q5cjikRs",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.18",
+              "version_number": "1.18",
+              "version_type": "release",
+              "downloads": 4,
+              "date_published": "2026-10-15T09:14:57.834078Z",
+              "game_versions": [
+                "1.18",
+                "1.18.1",
+                "1.18.2"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.18.x.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.18.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/q5cjikRs/Inter-Glyphs_1.18.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.18.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/q5cjikRs/Inter-Glyphs_1.18.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "QuIjlkIJ",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.17",
+              "version_number": "1.17",
+              "version_type": "release",
+              "downloads": 2,
+              "date_published": "2026-10-15T09:13:30.197563Z",
+              "game_versions": [
+                "1.17",
+                "1.17.1"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.17.x.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.17.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/QuIjlkIJ/Inter-Glyphs_1.17.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.17.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/QuIjlkIJ/Inter-Glyphs_1.17.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "DPQ7IoNk",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.16.5",
+              "version_number": "1.16.5",
+              "version_type": "release",
+              "downloads": 2,
+              "date_published": "2026-10-15T09:12:34.143594Z",
+              "game_versions": [
+                "1.16.2",
+                "1.16.3",
+                "1.16.4",
+                "1.16.5"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.16.2 - 1.16.5.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.16.2-1.16.5.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/DPQ7IoNk/Inter-Glyphs_1.16.2-1.16.5.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.16.2-1.16.5.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/DPQ7IoNk/Inter-Glyphs_1.16.2-1.16.5.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "YrpMVsb5",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.16.1",
+              "version_number": "1.16.1",
+              "version_type": "release",
+              "downloads": 1,
+              "date_published": "2026-10-15T09:11:08.019926Z",
+              "game_versions": [
+                "1.15",
+                "1.15.1",
+                "1.15.2",
+                "1.16",
+                "1.16.1"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.15 - 1.16.1.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.15-1.16.1.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/YrpMVsb5/Inter-Glyphs_1.15-1.16.1.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.15-1.16.1.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/YrpMVsb5/Inter-Glyphs_1.15-1.16.1.zip",
+                  "primary": true
+                }
+              ]
+            },
+            {
+              "id": "SVO5NK53",
+              "name": "Inter-Glyphs - Inter Font Resource Pack 1.14",
+              "version_number": "1.14",
+              "version_type": "release",
+              "downloads": 5,
+              "date_published": "2026-10-15T09:09:14.210794Z",
+              "game_versions": [
+                "1.14",
+                "1.14.1",
+                "1.14.2",
+                "1.14.3",
+                "1.14.4"
+              ],
+              "loaders": [
+                "minecraft"
+              ],
+              "changelog": "First release for Minecraft 1.14.x.\n- Inter font for A-Z, a-z, numbers and punctuation\n- HD 1024 px font sheet, tuned letter spacing\n- Works with OptiFine",
+              "primary_file": {
+                "filename": "Inter-Glyphs_1.14.zip",
+                "size": 93598,
+                "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/SVO5NK53/Inter-Glyphs_1.14.zip"
+              },
+              "files": [
+                {
+                  "filename": "Inter-Glyphs_1.14.zip",
+                  "size": 93598,
+                  "url": "https://cdn.modrinth.com/data/HWDW2iA3/versions/SVO5NK53/Inter-Glyphs_1.14.zip",
+                  "primary": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "url": "https://discord.gg/VAZt7CHAHQ",
+          "label": "Discord",
+          "kind": "discord"
+        }
+      ]
     },
     {
       "id": "aiGzqKMW",
       "profile": {
         "id": "aiGzqKMW",
-        "username": "aiGzqKMW",
+        "username": "ZEVRAQON",
         "name": null,
-        "avatar_url": null,
-        "bio": "",
-        "followers": 0,
-        "created": null,
-        "role": ""
+        "avatar_url": "https://cdn.modrinth.com/data/aiGzqKMW/44784fc412cb01416515f0d53ee9012b6a29f4c0_96.webp",
+        "bio": "ZEVRAQON\nEngineering the Extraordinary.\n\nDriven by Innovation. Powered by Creativity. Building Next-Generation Digital Experiences.",
+        "followers": null,
+        "created": "2026-06-15T12:25:37.003699Z",
+        "role": "developer"
       },
       "projects": [],
       "links": []
     }
-  ],
-  "bootstrap": true
+  ]
 }
