@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "creators": [
+    {
+      "id": "2as4YvSu",
+      "profile": {
+        "id": "2as4YvSu",
+        "username": "GAMEMASTER4X",
+        "name": null,
+        "avatar_url": null,
+        "bio": "",
+        "followers": 0,
+        "created": null,
+        "role": ""
+      },
+      "projects": [],
+      "links": []
+    },
+    {
+      "id": "JwjdPKYA",
+      "profile": {
+        "id": "JwjdPKYA",
+        "username": "JwjdPKYA",
+        "name": null,
+        "avatar_url": null,
+        "bio": "",
+        "followers": 0,
+        "created": null,
+        "role": ""
+      },
+      "projects": [],
+      "links": []
+    },
+    {
+      "id": "aiGzqKMW",
+      "profile": {
+        "id": "aiGzqKMW",
+        "username": "aiGzqKMW",
+        "name": null,
+        "avatar_url": null,
+        "bio": "",
+        "followers": 0,
+        "created": null,
+        "role": ""
+      },
+      "projects": [],
+      "links": []
+    }
+  ],
+  "bootstrap": true
+}
