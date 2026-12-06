@@ -61,7 +61,7 @@ test("Release, Beta and Alpha dynamic channel classes all have styling", () => {
 });
 
 test("legacy orphan selectors and the unreferenced theme stylesheet are removed", async () => {
-  for (const name of ["brand-g","mobile-g","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","pack-topline-label","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","snapshot-switch","sort-select","toggle-track","stat-live-label"]) {
+  for (const name of ["brand-g","mobile-g","home-main-column","cover-fallback","creator-nav-avatar","download-brand-svg","hero-copy","hero-monogram","lightbox-open","pack-cover-shade","pack-sidebar","pack-topline-label","platform-mark","profile-avatar","profile-grid","profile-hero","profile-link","snapshot-switch","sort-select","toggle-track","stat-live-label"]) {
     assert.ok(!css.includes("." + name), "orphan CSS selector remains: ." + name);
   }
   for (const path of ["../index.html","../about/index.html","../app.js","../README.md"]) {
