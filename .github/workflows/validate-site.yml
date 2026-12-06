@@ -1,0 +1,25 @@
+name: Validate website code
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "index.html"
+      - "styles.css"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/**"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check frontend JavaScript syntax
+        run: node --check app.js
+      - name: Check sync bot syntax
+        run: node --check scripts/sync-modrinth.mjs
+      - name: Test creator profile links
+        run: node --test tests/creator-links.test.cjs
