@@ -528,3 +528,11 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
  .pack-cover-ambient,.creator-cover-glow{animation:none!important;will-change:auto}
  .creator-link-pill{transition:none}
 }
+
+.creator-modrinth-button{background:#047857;border-color:#047857}
+@media(min-width:900px) and (max-width:1100px){
+ .creator-hero-content{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:start}
+ .creator-avatar{grid-column:1;grid-row:1;width:116px;height:116px}
+ .creator-heading{grid-column:2;grid-row:1}
+ .creator-actions{grid-column:2;grid-row:2;justify-content:flex-start;flex-wrap:wrap;padding-top:12px}
+}
