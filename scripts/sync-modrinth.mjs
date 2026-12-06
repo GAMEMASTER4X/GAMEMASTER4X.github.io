@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 
 export const API = "https://api.modrinth.com/v2";
 export const USER_AGENT = "GAMEMASTER4X-Site-Sync/1.1 (+https://gamemaster4x.github.io/)";
@@ -103,7 +103,7 @@ function pick(object, keys) {
   return result;
 }
 
-function link(raw, forcedKind = null) {
+function link(raw) {
   if (typeof raw !== "string") return null;
   let url;
   try {
@@ -111,7 +111,7 @@ function link(raw, forcedKind = null) {
     if (!["http:", "https:"].includes(url.protocol) || !url.hostname || url.username || url.password) return null;
   } catch { return null; }
   const host = url.hostname.toLowerCase();
-  const kind = forcedKind || (
+  const kind = (
     host === "discord.gg" || host.endsWith(".discord.com") || host === "discord.com" ? "discord" :
     host === "github.com" || host.endsWith(".github.com") ? "github" :
     host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be" ? "youtube" :
@@ -121,7 +121,7 @@ function link(raw, forcedKind = null) {
   return { url: url.href, label: labels[kind] || "Website", kind };
 }
 
-function links(profile, projects) {
+function links(profile,projects) {
   const result = new Map();
   let hasGithub = false;
   const add = (raw, forcedKind = null) => {
