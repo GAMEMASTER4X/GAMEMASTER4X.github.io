@@ -66,6 +66,8 @@ test("all generated app classes have styling or an explicit utility exception, w
 });
 
 test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () => {
+  assert.match(css, /\.filter-pill\.active\{[^}]*color:var\(--accent-text\)/);
+  assert.doesNotMatch(css, /\.filter-pill\.active\{color:#006B39\}/i);
   const dark = css.match(/:root\s*\{([^}]+)\}/)?.[1];
   const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1];
   assert.ok(dark && light, "both theme token blocks must exist");
