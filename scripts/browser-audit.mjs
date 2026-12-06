@@ -30,7 +30,7 @@ const errors = [];
 let checks = 0;
 
 function contrastRatio(foreground, background) {
-  const channels = value => value.match(/[\\d.]+/g).slice(0, 3).map(Number).map(channel => {
+  const channels = value => value.match(/[\d.]+/g).slice(0, 3).map(Number).map(channel => {
     const normalized = channel / 255;
     return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
   });
