@@ -80,7 +80,7 @@ try {
           const brokenImages = [...document.images].filter(img => img.getAttribute("src")?.trim() && img.complete && img.naturalWidth === 0).map(img => img.currentSrc || img.src);
           const clippedHeadings = [...document.querySelectorAll("h1,h2,h3")].filter(el => {
             const r = el.getBoundingClientRect(), style = getComputedStyle(el);
-            return r.width > 0 && style.display !== "none" && el.scrollWidth > el.clientWidth + 2;
+            return r.width > 0 && style.display !== "none" && !(style.textOverflow === "ellipsis" && style.overflowX === "hidden") && el.scrollWidth > el.clientWidth + 2;
           }).map(el => el.textContent.trim().slice(0,80));
           return {
             width: innerWidth, scrollWidth: Math.max(doc.scrollWidth, document.body.scrollWidth),
