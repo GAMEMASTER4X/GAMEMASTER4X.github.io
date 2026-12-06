@@ -393,3 +393,7 @@
  .download-actions .button.primary:after,.download-actions .button.curseforge:after,.cta-ripple,.home-hero:after,.live-heading:before,.live-stat-label:before{animation:none!important}
  #tab-content.panel-enter{animation:none!important}
 }
+
+/* Keep primary CTA labels readable while retaining the emerald/orange palette */
+.button.primary{background:#047857;border-color:#047857;color:#fff;box-shadow:0 3px 0 #065f46}
+.button.curseforge{background:#c2410c;border-color:#c2410c;color:#fff;box-shadow:0 3px 0 #7c2d12}
