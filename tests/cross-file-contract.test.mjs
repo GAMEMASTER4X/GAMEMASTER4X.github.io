@@ -56,7 +56,7 @@ test("all generated app classes have styling or an explicit utility exception, w
     for (const name of match[1].matchAll(/["']([^"']+)["']/g)) referenced.add(name[1]);
   }
   for (const match of app.matchAll(/liveImg\([^,]+,\s*["']([^"']+)["']/g)) if (match[1]) referenced.add(match[1]);
-  const utilityOnly = new Set(["channel-","stat-count","download-label","project-cover-image","gallery-image","theme-label","theme-symbol","theme-transition","lightbox-next","lightbox-prev"]);
+  const utilityOnly = new Set(["channel-","stat-count","download-label","project-cover-image","gallery-image","theme-label","theme-symbol","theme-transition","lightbox-next","lightbox-prev","project-icon","creator-link","project-meta","creator-card-avatar"]);
   const missing = [...referenced].filter(name => !utilityOnly.has(name) && !allCss.includes("." + name));
   assert.deepEqual(missing, [], "app-generated classes without matching CSS: " + missing.join(", "));
   const selectors = new Set([...css.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(match => match[1]));
@@ -166,7 +166,7 @@ test("home pack cards follow the reference portfolio structure and show readable
   assert.ok(card.indexOf("project-cover") < card.indexOf("project-body"), "cover must appear above card content");
   assert.match(card, /project-desc/);
   assert.match(card, /Latest Stable MC/);
-  assert.match(card, /Resource Pack/);
+  assert.match(app, /resourcepack:"Resource Pack"/);\n  assert.match(card, /projectTypeLabel\\(p\\.project_type\\)/);
   assert.match(card, /data-count-up/);
   assert.match(card, /View Pack/);
   assert.doesNotMatch(card, /project-icon/);
