@@ -538,4 +538,4 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 @keyframes download-ripple{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1.8)}}
 
 /* Avoid showing the site-wide GitHub shortcut beside a creator-specific GitHub link. */
-.creator-profile-active [data-social-link="github"]{display:none!important}
+.creator-profile-has-github [data-social-link="github"]{display:none!important}
