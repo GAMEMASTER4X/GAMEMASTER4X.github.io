@@ -21,7 +21,8 @@ const server = createServer(async (req, res) => {
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:4173";
 const creators = new Map(snapshot.creators.map(c => [String(c.id), c]));
-const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p => [String(p.id), p])));
+const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p => [String(p.id), String(c.id) === "JwjdPKYA" && /inter-glyphs/i.test(p.title || "") ? { ...p, versions: [] } : p])));
+const secondaryPack = [...projects.values()].find(project => /inter-glyphs/i.test(project.title || ""));
 const errors = [];
 let checks = 0;
 const browser = await chromium.launch({ headless: true });
@@ -51,6 +52,11 @@ try {
           value = parts[3] === "projects" ? (creator?.projects || []) : (creator?.profile || null);
         } else if (parts[1] === "project" && parts[3] === "version") {
           value = projects.get(parts[2])?.versions || [];
+          if (String(parts[2]) === String(secondaryPack?.id) && !value.length) value = [{
+            id: "audit-live-fallback", name: "Audit live fallback", version_number: "1.0.0", version_type: "release",
+            downloads: 1, date_published: "2026-12-01T00:00:00Z", game_versions: ["1.21.1"], loaders: ["minecraft"],
+            changelog: "Browser audit fallback fixture", files: [{ filename: "audit-pack.zip", size: 1024, url: "https://cdn.example/audit-pack.zip", primary: true }]
+          }];
         }
         return route.fulfill({ status: value === null ? 404 : 200, contentType:"application/json", body:JSON.stringify(value ?? {error:"fixture missing"}) });
       }
@@ -76,7 +82,6 @@ try {
         ["#profile", ".creator-hero-card"],
         ["#creator/JwjdPKYA", ".creator-hero-card"]
       ];
-      const secondaryPack = [...projects.values()].find(project => /inter-glyphs/i.test(project.title || ""));
       if (secondaryPack) routes.push(["#pack/" + encodeURIComponent(secondaryPack.slug || secondaryPack.id), ".pack-hero"]);
       routes.push(["#pack/fresh-vanilla-plus", ".pack-hero"]);
       for (const [hash, selector] of routes) {
