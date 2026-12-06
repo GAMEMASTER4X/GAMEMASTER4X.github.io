@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: cross-file-audit-\${{ github.ref }}
+  group: cross-file-audit-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
