@@ -91,7 +91,7 @@ test("scrolling surfaces avoid backdrop blur and local logo fallback remains int
   assert.equal(blurRules.length, 1, "only the Share overlay may use backdrop blur");
   assert.match(blurRules[0][1], /\.share-modal-backdrop/);
   assert.doesNotMatch(blurRules[0][1], /sidebar|dock|scroll|panel|card/i);
-  assert.match(app, /LOGO="\/assets\/images\/site-logo-rounded\.webp"/);
+  assert.match(app, /LOGO="\/assets\/images\/gamemaster4x-logo\.webp"/);
   assert.match(app, /onerror="this\.onerror=null;this\.src=/);
   const logo = await stat(new URL("../assets/images/gamemaster4x-logo.webp", import.meta.url));
   assert.ok(logo.size >= 8192 && logo.size <= 12000, "expected local logo fallback around 9 KB; got " + logo.size);
