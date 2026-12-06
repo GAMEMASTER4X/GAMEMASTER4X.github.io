@@ -397,3 +397,8 @@
 /* Keep primary CTA labels readable while retaining the emerald/orange palette */
 .button.primary{background:#047857;border-color:#047857;color:#fff;box-shadow:0 3px 0 #065f46}
 .button.curseforge{background:#c2410c;border-color:#c2410c;color:#fff;box-shadow:0 3px 0 #7c2d12}
+
+@media(prefers-reduced-motion:reduce){
+ .button.primary:active,.button.curseforge:active,.version-download:active{transform:none!important}
+ .cta-ripple{display:none!important}
+}
