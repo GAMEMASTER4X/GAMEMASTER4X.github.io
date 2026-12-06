@@ -17,6 +17,7 @@ on:
       - '.github/workflows/sync-modrinth.yml'
 permissions:
   contents: read
+# Audit branches validate only; the data-writing job is restricted to main.
 concurrency:
   group: modrinth-sync
   cancel-in-progress: false
