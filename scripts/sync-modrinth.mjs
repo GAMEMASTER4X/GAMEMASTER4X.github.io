@@ -140,10 +140,14 @@ const payload = { schema_version: 1, creators };
 const data = JSON.stringify(payload, null, 2) + "\n";
 let old = "";
 try { old = await readFile(OUT, "utf8"); } catch {}
+const projectCount = creators.reduce((count, item) => count + item.projects.length, 0);
+const dryRun = process.argv.includes("--dry-run");
 if (old === data) {
   console.log("No Modrinth changes; skip write.");
+} else if (dryRun) {
+  console.log("Dry run complete: fetched " + projectCount + " published projects; snapshot was not changed.");
 } else {
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, data, "utf8");
-  console.log("Updated Modrinth snapshot with " + creators.reduce((count, item) => count + item.projects.length, 0) + " published projects.");
+  console.log("Updated Modrinth snapshot with " + projectCount + " published projects.");
 }
