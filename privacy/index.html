@@ -28,6 +28,10 @@ a{color:var(--mint);text-underline-offset:3px}.brand{color:var(--text);font-weig
 h1{font-size:clamp(34px,7vw,54px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}h2{font-size:20px;margin:28px 0 8px}p,li{color:var(--muted);font-size:14px}.panel{padding:clamp(20px,5vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
 .theme-toggle{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font:600 12px Inter,system-ui,sans-serif;cursor:pointer}.theme-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.theme-toggle:hover{border-color:var(--green)}
 footer{width:min(850px,calc(100% - 36px));margin:0 auto;padding:22px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+
+html.theme-transition body,html.theme-transition .top,html.theme-transition .panel,html.theme-transition footer,html.theme-transition .theme-toggle{transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease}
+@media(max-width:480px){.top{padding:14px 18px;flex-wrap:wrap;row-gap:10px}.top>div{gap:10px!important}.theme-toggle{height:34px;padding:0 9px;font-size:11px}main{margin:32px auto 48px}}
+@media(prefers-reduced-motion:reduce){html.theme-transition body,html.theme-transition .top,html.theme-transition .panel,html.theme-transition footer,html.theme-transition .theme-toggle{transition:none!important}}
 </style>
 <script src="/theme.js"></script>
 </head>
