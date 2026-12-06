@@ -75,6 +75,7 @@ test("pack detail information puts the creator header above a four-tile responsi
 test("creator profile uses avatar color sampling, animated callout and correct project singular", async () => {
   const [app, css] = await Promise.all(["../app.js", "../styles.css"].map(path => readFile(new URL(path, import.meta.url), "utf8")));
   assert.match(app, /crossorigin="anonymous"/i);
+  assert.doesNotMatch(app, /creator-cover-strip" aria-hidden="true"/);
   assert.match(app, /getImageData\(/);
   for (const label of ["Follow on Modrinth", "Live Modrinth Sync", "Support this Creator"]) assert.ok(app.includes(label), "missing callout " + label);
   assert.match(app, /3500/);
