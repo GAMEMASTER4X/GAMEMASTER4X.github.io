@@ -102,7 +102,17 @@ try {
         const contrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         if (contrast.violations.length) {
           const details = contrast.violations.map(v => v.nodes.map(n => n.target.join(" ") + " (" + n.failureSummary + ")").join("; ")).join(" || ");
-          throw new Error(theme + " " + width + " " + hash + ": color contrast violations: " + details);
+          const styles = await page.evaluate(targets => targets.map(selector => {
+            const el = document.querySelector(selector);
+            if (!el) return selector + ": element not found";
+            const chain = [];
+            for (let node = el; node && chain.length < 5; node = node.parentElement) {
+              const style = getComputedStyle(node);
+              chain.push({ tag:node.tagName, className:node.className, color:style.color, background:style.backgroundColor, opacity:style.opacity, filter:style.filter });
+            }
+            return { selector, chain };
+          }), contrast.violations.flatMap(v => v.nodes.map(n => n.target[0])));
+          throw new Error(theme + " " + width + " " + hash + ": color contrast violations: " + details + " | computed styles: " + JSON.stringify(styles));
         }
         checks++;
       }
