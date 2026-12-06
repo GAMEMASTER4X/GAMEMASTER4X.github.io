@@ -45,19 +45,19 @@ test("queried IDs exist in static HTML or app-generated markup", () => {
 
 
 test("all generated app classes have styling or an explicit utility exception, with no orphan CSS classes", () => {
-  const sources = app + "\\n" + html;
+  const sources = app + "\n" + html;
   const referenced = new Set();
-  for (const match of sources.matchAll(/class\\s*=\\s*["']([^"']+)["']/g)) {
-    for (const name of match[1].split(/\\s+/)) if (name && !name.includes("${")) referenced.add(name);
+  for (const match of sources.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
+    for (const name of match[1].split(/\s+/)) if (name && !name.includes("${")) referenced.add(name);
   }
-  for (const match of app.matchAll(/classList\\.(?:add|remove|toggle)\\(([^)]*)\\)/g)) {
+  for (const match of app.matchAll(/classList\.(?:add|remove|toggle)\(([^)]*)\)/g)) {
     for (const name of match[1].matchAll(/["']([^"']+)["']/g)) referenced.add(name[1]);
   }
-  for (const match of app.matchAll(/liveImg\\([^,]+,\\s*["']([^"']+)["']/g)) if (match[1]) referenced.add(match[1]);
+  for (const match of app.matchAll(/liveImg\([^,]+,\s*["']([^"']+)["']/g)) if (match[1]) referenced.add(match[1]);
   const utilityOnly = new Set(["channel-","stat-count","download-label","project-cover-image","gallery-image","theme-label","theme-symbol","lightbox-next","lightbox-prev"]);
   const missing = [...referenced].filter(name => !utilityOnly.has(name) && !css.includes("." + name));
   assert.deepEqual(missing, [], "app-generated classes without matching CSS: " + missing.join(", "));
-  const selectors = new Set([...css.matchAll(/\\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(match => match[1]));
+  const selectors = new Set([...css.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)].map(match => match[1]));
   const generatedChannels = new Set(["channel-release","channel-beta","channel-alpha"]);
   const orphaned = [...selectors].filter(name => !referenced.has(name) && !generatedChannels.has(name));
   assert.deepEqual(orphaned, [], "orphan CSS class selectors: " + orphaned.join(", "));
