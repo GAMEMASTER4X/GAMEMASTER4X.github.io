@@ -536,3 +536,6 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
 .download-actions .button.primary:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transform:scale(.15);background:radial-gradient(circle at var(--ripple-x,50%) var(--ripple-y,50%),rgba(255,255,255,.48),rgba(255,255,255,.12) 22%,transparent 58%)}
 @keyframes download-panel-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes download-ripple{0%{opacity:.9;transform:scale(.15)}100%{opacity:0;transform:scale(1.8)}}
+
+/* Avoid showing the site-wide GitHub shortcut beside a creator-specific GitHub link. */
+.creator-profile-active [data-social-link="github"]{display:none!important}
