@@ -640,3 +640,56 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 @media(prefers-reduced-motion:reduce){html.theme-transition body,html.theme-transition .sidebar,html.theme-transition .topbar,html.theme-transition .site-footer,html.theme-transition .glass,html.theme-transition .section-card,html.theme-transition .stat-card,html.theme-transition .version-card,html.theme-transition .project-card,html.theme-transition .theme-toggle,html.theme-transition .top-search,html.theme-transition .feed-search,html.theme-transition .platform-link,html.theme-transition .tag,html.theme-transition .stat-pill,html.theme-transition .pack-tabs,html.theme-transition .creator-link-pill,html.theme-transition .mobile-dock,html.theme-transition .button.secondary,html.theme-transition .icon-button{transition:none!important}}
 
 :root[data-theme=light] .featured-section{background:transparent;border:0;box-shadow:none}
+
+
+/* Layered emerald CTA treatment: crisp bevels and offset depth, without heavy blur. */
+:root{
+  --download-depth:#036B49;
+  --download-outline:rgba(110,231,183,.72);
+  --download-shadow:rgba(0,100,55,.20);
+}
+:root[data-theme=light]{
+  --download-depth:#008A4B;
+  --download-outline:rgba(255,255,255,.76);
+  --download-shadow:rgba(0,100,55,.16);
+}
+.download-actions .button.primary,
+.official-button,
+.creator-modrinth-button{
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.48);
+  outline:1px solid var(--download-outline);
+  outline-offset:1px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.035));
+  box-shadow:
+    0 4px 0 var(--download-depth),
+    0 8px 16px var(--download-shadow),
+    inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.download-actions .button.primary:active,
+.official-button:active,
+.creator-modrinth-button:active{
+  transform:translateY(3px) scale(.985);
+  box-shadow:
+    0 1px 0 var(--download-depth),
+    0 3px 8px var(--download-shadow),
+    inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media(hover:hover) and (pointer:fine){
+  .download-actions .button.primary:hover,
+  .official-button:hover,
+  .creator-modrinth-button:hover{
+    filter:brightness(1.035);
+    box-shadow:
+      0 5px 0 var(--download-depth),
+      0 10px 19px var(--download-shadow),
+      inset 0 1px 0 rgba(255,255,255,.32);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .download-actions .button.primary,
+  .official-button,
+  .creator-modrinth-button{transition:none}
+}
