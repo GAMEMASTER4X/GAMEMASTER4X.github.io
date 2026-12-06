@@ -120,6 +120,8 @@ test("featured pack wrapper is visually removed while project-card press feedbac
 test("featured View all has a press-and-release motion without green card hover outlines", () => {
   assert.match(css, /\.featured-section \.text-link:active\s*\{[^}]*transform:\s*scale\(\.96\)/);
   assert.match(css, /\.featured-section \.text-link\s*\{[^}]*transition:[^}]*transform/);
-  assert.match(css, /\.project-card:hover\s*\{[^}]*border-color:\s*var\(--border\)/);
-  assert.doesNotMatch(css, /\.project-card:hover\s*\{[^}]*border-color:\s*#10b981/);
+  const hoverRules = [...css.matchAll(/\.project-card:hover\s*\{([^}]*)\}/g)];
+  const effectiveHoverRule = hoverRules.at(-1)?.[1] || "";
+  assert.match(effectiveHoverRule, /border-color:\s*var\(--border\)/);
+  assert.doesNotMatch(effectiveHoverRule, /#10b981|rgba\(5,150,105/);
 });
