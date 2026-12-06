@@ -21,7 +21,7 @@
       const normalizedKind = kind || "website";
       const key = normalizedKind === "github"
         ? "github"
-        : parsed.hostname.toLowerCase() + parsed.pathname.replace(/\\/+$/, "").toLowerCase();
+        : parsed.hostname.toLowerCase() + parsed.pathname.replace(/\/+$/, "").toLowerCase();
       if (seenKinds.has(key) || seenUrls.has(href)) return;
       seenKinds.add(key);
       seenUrls.add(href);
@@ -32,7 +32,7 @@
       add(defaults.github, "GitHub", "github");
       add(defaults.youtube, "YouTube", "youtube");
     }
-    const bioUrls = String(profile?.bio || "").match(/https?:\\/\\/[^\\s<>"')\\]]+/gi) || [];
+    const bioUrls = String(profile?.bio || "").match(/https?:\/\/[^\s<>"')\]]+/gi) || [];
     for (const raw of bioUrls) {
       const parsed = safeUrl(raw);
       if (!parsed) continue;
