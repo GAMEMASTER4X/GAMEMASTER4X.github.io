@@ -311,7 +311,7 @@
 .version-download.channel-release:hover{background:#065f46}
 .version-download.channel-beta{background:#b45309}
 .version-download.channel-beta:hover{background:#92400e}
-.version-download.channel-alpha{background:#b91c1c}
+.version-download.channel-alpha{background:#dc2626}
 .version-download.channel-alpha:hover{background:#991b1b}
 :root[data-theme=light] .changelog-entry.channel-release:before,:root[data-theme=light] .changelog-entry.channel-release:after{background:#059669}
 :root[data-theme=light] .changelog-entry.channel-release:after{border-color:#059669}
