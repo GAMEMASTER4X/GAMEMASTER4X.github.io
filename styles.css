@@ -866,6 +866,8 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 :root[data-theme=light] .button.primary.version-download.channel-release{color:#062F1B}
 :root .button.primary.version-download.channel-release:hover,
 :root .button.primary.version-download.channel-release:active{color:#FFFFFF}
+:root[data-theme=light] .button.primary.version-download.channel-release:hover,
+:root[data-theme=light] .button.primary.version-download.channel-release:active{background:#065f46;border-color:#065f46;color:#FFFFFF}
 
 /* The keyboard focus ring must contrast against both light and dark card surfaces. */
 .version-download:focus-visible{outline-color:var(--accent-text)}
