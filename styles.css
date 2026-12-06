@@ -295,3 +295,6 @@
  .share-copy-row{gap:6px}
  .share-copy-row .button{min-width:76px;padding:8px}
 }
+
+@media(min-width:900px){.version-download{font-size:10px;padding:8px 9px;gap:5px}}
+@media(max-width:520px){.share-apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
