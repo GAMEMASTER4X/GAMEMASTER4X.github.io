@@ -887,3 +887,13 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 
 /* Tiny active filter labels need a little more contrast on the pale green tint. */
 
+
+
+/* Light-theme emerald actions keep dark labels for WCAG AA contrast on #00AF5C. */
+:root[data-theme=light] .official-button,
+:root[data-theme=light] .official-button:hover,
+:root[data-theme=light] .official-button:focus-visible,
+:root[data-theme=light] .share-copy-row .button.primary,
+:root[data-theme=light] .share-copy-row .button.primary:hover,
+:root[data-theme=light] .share-copy-row .button.primary:focus-visible,
+:root[data-theme=light] .share-copy-row .button.copied{color:#062F1B}

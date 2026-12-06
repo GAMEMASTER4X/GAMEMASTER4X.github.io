@@ -75,3 +75,25 @@ test("returns an empty report when axe finds no color-contrast violations", () =
   assert.deepEqual(records, []);
   assert.equal(formatContrastReport(records), "Axe color-contrast violations: 0");
 });
+
+import { readFile } from "node:fs/promises";
+
+test("light-theme Modrinth and Share actions use AA-safe labels on reference emerald", async () => {
+  const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(css, /:root\[data-theme=light\] \.official-button,[\s\S]*?color:#062F1B/);
+  assert.match(css, /:root\[data-theme=light\] \.share-copy-row \.button\.primary,[\s\S]*?\.share-copy-row \.button\.copied\{color:#062F1B\}/);
+  const luminance = hex => {
+    const values = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
+    const linear = values.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+    return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+  };
+  const foreground = luminance("#062F1B"), background = luminance("#00AF5C");
+  const ratio = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+  assert.ok(ratio >= 4.6, "dark label on reference emerald must exceed the 4.6:1 safety margin; got " + ratio.toFixed(2));
+});
+
+test("shortcuts modal audit dispatches keyboard input from a real Element target", async () => {
+  const script = await readFile(new URL("../scripts/browser-audit.mjs", import.meta.url), "utf8");
+  assert.match(script, /document\.body\.dispatchEvent\(new KeyboardEvent\("keydown", \{ key:"\?", bubbles:true \}\)\)/);
+  assert.doesNotMatch(script, /document\.dispatchEvent\(new KeyboardEvent\("keydown"/);
+});

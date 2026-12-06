@@ -84,7 +84,7 @@ async function auditOpenDropdowns(page, theme, width, view) {
 
 async function auditShortcutsModal(page, theme, width, view) {
   if (width < 900) return;
-  await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", bubbles:true })));
+  await page.evaluate(() => document.body.dispatchEvent(new KeyboardEvent("keydown", { key:"?", bubbles:true })));
   const modal = page.locator("#shortcuts-modal");
   const opened = await modal.waitFor({ state:"visible", timeout:1500 }).then(() => true).catch(() => false);
   if (!opened) {
