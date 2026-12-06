@@ -212,4 +212,5 @@ test("bright reference-green creator CTA uses a contrast-safe dark label", async
   assert.match(css, /\.button\.primary\.creator-modrinth-button\{color:#062F1B\}/);
   assert.match(css, /:root\[data-theme=light\] \.button\.primary\.creator-modrinth-button\{color:#062F1B\}/);
   assert.match(css, /\.button\.primary\.version-download\{color:#062F1B\}/);
+  assert.match(css, /:root\[data-theme=light\] \.button\.primary\.version-download\.channel-release\{color:#062F1B!important\}/);
 });
