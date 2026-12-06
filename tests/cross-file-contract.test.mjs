@@ -115,3 +115,11 @@ test("featured pack wrapper is visually removed while project-card press feedbac
   assert.match(css, /\.project-card:active\s*\{[^}]*transform:\s*scale\(\.985\)/);
   assert.match(css, /\.project-card\s*\{[^}]*box-shadow:/);
 });
+
+
+test("featured View all has a press-and-release motion without green card hover outlines", () => {
+  assert.match(css, /\.featured-section \.text-link:active\\s*\\{[^}]*transform:\\s*scale\\(\\.96\\)/);
+  assert.match(css, /\.featured-section \.text-link\\s*\\{[^}]*transition:[^}]*transform/);
+  assert.match(css, /\.project-card:hover\\s*\\{[^}]*border-color:\\s*var\\(--border\\)/);
+  assert.doesNotMatch(css, /\.project-card:hover\\s*\\{[^}]*border-color:\\s*#10b981/);
+});
