@@ -28,6 +28,73 @@ const projects = new Map(snapshot.creators.flatMap(c => (c.projects || []).map(p
 const secondaryPack = [...projects.values()].find(project => /inter-glyphs/i.test(project.title || ""));
 const errors = [];
 let checks = 0;
+
+function contrastRatio(foreground, background) {
+  const channels = value => value.match(/[\\d.]+/g).slice(0, 3).map(Number).map(channel => {
+    const normalized = channel / 255;
+    return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = value => {
+    const [r, g, b] = channels(value);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+async function auditVersionChannelButtons(page, theme, width) {
+  await page.evaluate(() => {
+    const host = document.createElement("div");
+    host.id = "__version-channel-audit-fixture";
+    host.style.cssText = "position:fixed;z-index:2147483647;top:8px;left:8px;display:flex;gap:8px;padding:8px;background:var(--card)";
+    host.innerHTML = ["release", "beta", "alpha"].map(channel => `
+      <a class="button primary version-download channel-${channel}" href="#channel-audit">${channel}</a>
+    `).join("");
+    document.body.appendChild(host);
+  });
+
+  const expected = {
+    release: { background: "rgb(0, 175, 92)", hover: "rgb(6, 95, 70)", foreground: "rgb(6, 47, 27)", hoverForeground: "rgb(255, 255, 255)" },
+    beta: { background: "rgb(180, 83, 9)", hover: "rgb(146, 64, 14)", foreground: "rgb(255, 255, 255)", hoverForeground: "rgb(255, 255, 255)" },
+    alpha: { background: "rgb(220, 38, 38)", hover: "rgb(153, 27, 27)", foreground: "rgb(255, 255, 255)", hoverForeground: "rgb(255, 255, 255)" }
+  };
+
+  try {
+    for (const channel of ["release", "beta", "alpha"]) {
+      const button = page.locator("#__version-channel-audit-fixture .channel-" + channel);
+      const base = await button.evaluate(element => {
+        const style = getComputedStyle(element);
+        return { background: style.backgroundColor, foreground: style.color };
+      });
+      const target = expected[channel];
+      if (base.background !== target.background) throw new Error(theme + " " + width + ": " + channel + " default background " + base.background + ", expected " + target.background);
+      if (base.foreground !== target.foreground) throw new Error(theme + " " + width + ": " + channel + " default foreground " + base.foreground + ", expected " + target.foreground);
+      if (contrastRatio(base.foreground, base.background) < 4.5) throw new Error(theme + " " + width + ": " + channel + " default contrast below 4.5:1");
+
+      await button.hover();
+      const hovered = await button.evaluate(element => {
+        const style = getComputedStyle(element);
+        return { background: style.backgroundColor, foreground: style.color };
+      });
+      if (hovered.background !== target.hover) throw new Error(theme + " " + width + ": " + channel + " hover background " + hovered.background + ", expected " + target.hover);
+      if (hovered.foreground !== target.hoverForeground) throw new Error(theme + " " + width + ": " + channel + " hover foreground " + hovered.foreground + ", expected " + target.hoverForeground);
+      if (contrastRatio(hovered.foreground, hovered.background) < 4.5) throw new Error(theme + " " + width + ": " + channel + " hover contrast below 4.5:1");
+
+      await button.evaluate(element => element.focus({ focusVisible: true }));
+      const focus = await button.evaluate(element => {
+        const style = getComputedStyle(element);
+        return { outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth), outlineColor: style.outlineColor,
+          surface: getComputedStyle(document.getElementById("__version-channel-audit-fixture")).backgroundColor };
+      });
+      if (focus.outlineStyle === "none" || focus.outlineWidth < 2) throw new Error(theme + " " + width + ": " + channel + " focus-visible ring is missing or too thin");
+      if (contrastRatio(focus.outlineColor, focus.surface) < 3) throw new Error(theme + " " + width + ": " + channel + " focus-visible ring contrast below 3:1");
+    }
+  } finally {
+    await page.locator("#__version-channel-audit-fixture").evaluate(element => element.remove());
+    await page.mouse.move(0, 890);
+  }
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   for (const theme of ["dark", "light"]) {
@@ -78,6 +145,7 @@ try {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(base + "/#home", { waitUntil:"domcontentloaded" });
       await page.locator(".home-hero").waitFor({ timeout:15000 });
+      await auditVersionChannelButtons(page, theme, width);
       const routes = [
         ["#home", ".home-hero"],
         ["#projects", ".project-grid"],
