@@ -97,7 +97,7 @@ async function auditVersionChannelButtons(page, theme, width) {
 
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const theme of ["dark", "light"]) {
+  for (const theme of ["light", "dark"]) {
     const context = await browser.newContext({ colorScheme: theme });
     const page = await context.newPage();
     await page.addInitScript(value => {
