@@ -133,9 +133,9 @@
  .pack-summary{font-size:11px;margin-top:11px}
  .pack-stats{gap:5px}
  .pack-stats span{padding:5px 8px;font-size:9px}
- .pack-topline-label{display:none}
+ 
  .versions-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .versions-toolbar .feed-search,.versions-toolbar .snapshot-switch{grid-column:1/-1}
+ .versions-toolbar .feed-search{grid-column:1/-1}
  .versions-toolbar .custom-dropdown{width:100%}
  .dropdown-trigger{width:100%;min-width:0}
 }
