@@ -80,10 +80,10 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
         assert.ok(ratio >= 4.5, name + " " + foreground + " on " + background + " is " + ratio.toFixed(2) + ":1");
       }
     }
+    assert.equal(values.canvas, name === "light" ? "#f0f8ff" : "#0b1117");
+    if (name === "light") assert.equal(values.card, "#ffffff");
   }
   assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on accessible emerald button");
-  assert.equal(values.canvas, name === "light" ? "#f0f8ff" : "#0b1117");
-  if (name === "light") assert.equal(values.card, "#ffffff");
 });
 
 test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {
@@ -124,7 +124,8 @@ test("legal pages expose the shared theme toggle and both theme palettes", () =>
     const page = htmlFiles[htmlFiles.indexOf(path)];
     assert.ok(page);
   }
-  assert.match(html, /id="theme-toggle"/);
+  assert.ok((html.match(/id="theme-toggle"/g) || []).length >= 2);
+  assert.ok((html.match(/src="\\/theme\\.js"/g) || []).length >= 2);
   assert.match(html, /data-theme=light/);
 });
 
