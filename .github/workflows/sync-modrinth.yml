@@ -3,16 +3,20 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/sync-modrinth.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: modrinth-sync
   cancel-in-progress: false
 jobs:
-  sync:
+  validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +27,17 @@ jobs:
           node --check app.js
           node --check scripts/sync-modrinth.mjs
           node --test tests/*.test.mjs
+  sync:
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - name: Fetch Modrinth profiles, projects and versions
         run: node scripts/sync-modrinth.mjs
       - name: Commit only actual data changes
