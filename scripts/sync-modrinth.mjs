@@ -224,3 +224,5 @@ const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";
 if (invokedPath && pathToFileURL(invokedPath).href === import.meta.url) {
   runSync().catch(error => { console.error(error); process.exitCode = 1; });
 }
+
+export { links };
