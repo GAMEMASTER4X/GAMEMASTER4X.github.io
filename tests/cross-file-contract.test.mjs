@@ -55,7 +55,7 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
       }
     }
   }
-  assert.ok(contrast("#ffffff","#047857") >= 4.5, "white text on primary green button");
+  assert.ok(contrast("#ffffff","#046c50") >= 4.5, "white text on primary green button");
 });
 
 test("responsive rules cover mobile, compact desktop and wide desktop", () => {
