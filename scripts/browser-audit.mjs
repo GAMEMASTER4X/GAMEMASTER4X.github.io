@@ -186,7 +186,7 @@ try {
       const badgeKinds = await page.locator(".channel-badge").evaluateAll(nodes => nodes.map(node => node.textContent.trim()));
       if (!badgeKinds.includes("release") || !badgeKinds.includes("beta")) throw new Error(theme + " " + width + ": Release/Beta version badges did not render");
       const versionContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-      if (versionContrast.violations.length) throw new Error(theme + " " + width + ": version badge contrast violation");
+      if (versionContrast.violations.length) throw new Error(theme + " " + width + ": version badge contrast violation: " + JSON.stringify(versionContrast.violations.flatMap(v => v.nodes.map(n => ({target:n.target,summary:n.failureSummary})))));
       await page.locator("#share").click();
       await page.locator(".share-modal-window").waitFor({ timeout:5000 });
       const shareContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
