@@ -7,8 +7,7 @@ const read = path => readFile(new URL(path, import.meta.url), "utf8");
 const app = await read("../app.js");
 const css = await read("../styles.css");
 const htmlFiles = ["../index.html","../about/index.html","../privacy/index.html","../terms/index.html"];
-const html = (await Promise.all(htmlFiles.map(read))).join("
-");
+const html = (await Promise.all(htmlFiles.map(read))).join("\n");
 
 function contrast(a, b) {
   const luminance = hex => {
@@ -46,12 +45,9 @@ test("queried IDs exist in static HTML or app-generated markup", () => {
 
 
 test("all generated app classes have styling or an explicit utility exception, with no orphan CSS classes", () => {
-  const sources = app + "
-" + html;
-  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("
-");
-  const allCss = css + "
-" + inlineCss;
+  const sources = app + "\n" + html;
+  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("\n");
+  const allCss = css + "\n" + inlineCss;
   const referenced = new Set();
   for (const match of sources.matchAll(/class\s*=\s*["']([^"']+)["']/g)) {
     for (const name of match[1].split(/\s+/)) if (name && !name.includes("${")) referenced.add(name);
