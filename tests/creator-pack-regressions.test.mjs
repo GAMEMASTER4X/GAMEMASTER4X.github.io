@@ -74,7 +74,7 @@ test("pack detail information puts the creator header above a four-tile responsi
 
 test("creator profile uses avatar color sampling, animated callout and correct project singular", async () => {
   const [app, css] = await Promise.all(["../app.js", "../styles.css"].map(path => readFile(new URL(path, import.meta.url), "utf8")));
-  assert.match(app, /crossOrigin\s*=\s*["']anonymous["']/i);
+  assert.match(app, /crossorigin="anonymous"/i);
   assert.match(app, /getImageData\(/);
   for (const label of ["Follow on Modrinth", "Live Modrinth Sync", "Support this Creator"]) assert.ok(app.includes(label), "missing callout " + label);
   assert.match(app, /3500/);
@@ -95,7 +95,8 @@ test("pack hero icon has a raised surface ring and layered floating shadow", asy
 
 test("desktop creator hub label is spaced below the cover edge", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const desktop = css.match(/@media\s*\(min-width:\s*900px\)\s*\{([^}]+creator-hero-content[^}]+)\}/);
+  const desktopStart = css.lastIndexOf("@media(min-width:900px)");
+  const desktop = css.slice(desktopStart, css.indexOf("\n}", desktopStart) + 2);
   assert.ok(desktop, "desktop creator layout rule must exist");
   assert.match(desktop[1], /margin-top:\s*-4[0-9]px/);
   assert.match(desktop[1], /creator-heading\s*\{[^}]*padding-top:\s*5[4-9]px/s);
