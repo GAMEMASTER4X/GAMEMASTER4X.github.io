@@ -142,7 +142,7 @@ test("creator links retain Discord and Wiki while deduplicating GitHub to one", 
   const { links } = await import("../scripts/sync-modrinth.mjs");
   const result = links(
     { bio: "https://github.com/example/about" },
-    [project("a"), project("b", { source_url: "https://github.com/example/other" })]
+    [project("a"), project("b", { source_url: "https://github.com/example/other", wiki_url: "https://example.org/wiki/a" })]
   );
   assert.equal(result.filter(item => item.kind === "github").length, 1);
   assert.equal(result.filter(item => item.kind === "discord").length, 1);
