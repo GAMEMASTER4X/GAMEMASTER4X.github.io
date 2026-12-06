@@ -848,3 +848,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 .filter-pill.active{color:var(--accent-text)}
 .filter-pill.active .icon,
 .mobile-dock .active .icon{color:var(--accent)}
+
+/* Match the primary button specificity so creator CTA labels retain AA contrast on bright green. */
+.button.primary.creator-modrinth-button{color:#062F1B}
+.button.primary.creator-modrinth-button:active{color:#062F1B}
