@@ -32,7 +32,7 @@ test("dynamic component classes have matching CSS selectors", () => {
     "shortcuts-modal-backdrop","shortcuts-modal-window","mobile-dock","sidebar","side-nav",
     "project-card","project-grid","project-cover","gallery-grid","gallery-item"
   ];
-  for (const name of required) assert.match(css, new RegExp("\\." + name + "(?:[\\s:#.\\[>+~,{]|$)"), "missing CSS selector for ." + name);
+  for (const name of required) assert.match(css, new RegExp("\." + name + "(?:[\s:#.\[>+~,{]|$)"), "missing CSS selector for ." + name);
   for (const channel of ["release","beta","alpha"]) assert.ok(css.includes(".channel-" + channel), "missing channel style " + channel);
 });
 
@@ -114,4 +114,14 @@ test("featured pack wrapper is visually removed while project-card press feedbac
   assert.match(css, /\.featured-section\s*\{[^}]*background:\s*transparent[^}]*border:\s*0[^}]*box-shadow:\s*none/s);
   assert.match(css, /\.project-card:active\s*\{[^}]*transform:\s*scale\(\.985\)/);
   assert.match(css, /\.project-card\s*\{[^}]*box-shadow:/);
+});
+
+
+test("featured View all has a press-and-release motion without green card hover outlines", () => {
+  assert.match(css, /\.featured-section \.text-link:active\s*\{[^}]*transform:\s*scale\(\.96\)/);
+  assert.match(css, /\.featured-section \.text-link\s*\{[^}]*transition:[^}]*transform/);
+  const hoverRules = [...css.matchAll(/\.project-card:hover\s*\{([^}]*)\}/g)];
+  const effectiveHoverRule = hoverRules.at(-1)?.[1] || "";
+  assert.match(effectiveHoverRule, /border-color:\s*var\(--border\)/);
+  assert.doesNotMatch(effectiveHoverRule, /#10b981|rgba\(5,150,105/);
 });
