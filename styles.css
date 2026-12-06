@@ -218,8 +218,8 @@
 
 /* Pack detail readability, responsive controls, and share modal */
 :root[data-theme="light"] .pack-hero .pack-identity h2{color:#0f172a}
-:root[data-theme="light"] .pack-hero .pack-byline,
-:root[data-theme="light"] .pack-hero .pack-summary{color:#334155}
+:root[data-theme="light"] .pack-hero .pack-byline{color:#334155}
+:root[data-theme="light"] .pack-hero .pack-summary{color:#475569}
 :root[data-theme="light"] .pack-hero .pack-byline a{color:#059669}
 :root[data-theme="dark"] .pack-hero .pack-identity h2{color:#f8fafc}
 :root[data-theme="dark"] .pack-hero .pack-byline{color:#cbd5e1}
