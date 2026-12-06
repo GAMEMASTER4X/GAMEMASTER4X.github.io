@@ -208,4 +208,5 @@ test("reference green is available as the primary accent in both themes", async 
 test("bright reference-green creator CTA uses a contrast-safe dark label", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
   assert.match(css, /\.button\.primary\.creator-modrinth-button\{color:#062F1B\}/);
+  assert.match(css, /\.button\.primary\.version-download\{color:#062F1B\}/);
 });
