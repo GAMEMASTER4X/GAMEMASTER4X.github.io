@@ -1,5 +1,4 @@
 import test from "node:test";
-  assert.match(css, /\\.project-card:hover\\s*\\{[^}]*border-color:\\s*rgba\\(100,116,139,\\.2\\)/);
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import { URL } from "node:url";
