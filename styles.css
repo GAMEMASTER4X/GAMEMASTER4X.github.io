@@ -864,3 +864,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Version badges use a contrast-safe emerald label against their tinted surfaces. */
 :root[data-theme=light] .channel-badge.channel-release{color:var(--accent-text)}
 :root:not([data-theme=light]) .channel-badge.channel-release{color:#A7F3D0}
+
+/* Dark channel badges use pale text against their tinted semantic surfaces for readable contrast. */
+:root:not([data-theme=light]) .channel-badge.channel-beta{color:#FDE68A}
+:root:not([data-theme=light]) .channel-badge.channel-alpha{color:#FECACA}
