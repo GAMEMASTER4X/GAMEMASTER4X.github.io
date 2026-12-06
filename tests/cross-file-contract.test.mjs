@@ -89,7 +89,7 @@ test("light theme uses Ice White canvas and white panels with an accessible emer
   assert.equal(values.canvas, "#f0f8ff");
   assert.equal(values.card, "#ffffff");
   assert.equal(values.accent, "#00af5c");
-  assert.equal(values["accent-text"], "#007a41");
+  assert.equal(values["accent-text"], "#00733d");
   assert.match(css, /--download-edge:#008D4B/);
   assert.match(css, /html\.theme-transition body/);
 });
