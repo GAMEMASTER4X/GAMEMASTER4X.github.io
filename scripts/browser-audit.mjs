@@ -6,6 +6,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 const root = resolve(process.cwd());
 const snapshot = JSON.parse(await readFile(resolve(root, "data/modrinth-sync.json"), "utf8"));
+const fallbackCreator = snapshot.creators.find(creator => String(creator.id) === "JwjdPKYA");
+const fallbackProject = fallbackCreator?.projects?.find(project => /inter-glyphs/i.test(project.title || ""));
+if (fallbackProject) fallbackProject.versions = [];
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jS9sAAAAASUVORK5CYII=", "base64");
 const mime = { ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8", ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml" };
 const server = createServer(async (req, res) => {
@@ -13,7 +16,7 @@ const server = createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
     const file = resolve(root, pathname === "/" ? "index.html" : "." + pathname);
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    const body = await readFile(file);
+    const body = pathname === "/data/modrinth-sync.json" ? Buffer.from(JSON.stringify(snapshot)) : await readFile(file);
     res.writeHead(200, { "content-type": mime[extname(file)] || "application/octet-stream", "cache-control":"no-store" });
     res.end(body);
   } catch { res.writeHead(404).end("Not found"); }
