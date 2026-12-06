@@ -361,6 +361,7 @@
 .side-nav a.active .icon,.mobile-dock a.active .icon,.mobile-dock button.active .icon{color:var(--accent)}
 .button .icon,.official-button .icon,.download-actions .icon{color:inherit}
 .glass{box-shadow:var(--shadow)}
+.home-hero>*{position:relative;z-index:1}
 .home-hero:before{content:"";position:absolute;z-index:0;inset:-35% 8% -65% 38%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(16,185,129,.25),rgba(16,185,129,.08) 38%,transparent 70%);pointer-events:none;animation:hero-breathe 8s ease-in-out infinite}
 .home-hero:after{content:"";position:absolute;z-index:0;inset:0;background-image:radial-gradient(rgba(16,185,129,.20) 1px,transparent 1px);background-size:18px 18px;opacity:.5;pointer-events:none;mask-image:linear-gradient(110deg,transparent 5%,#000 100%)}
 @keyframes hero-breathe{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
@@ -392,9 +393,9 @@
 @media(max-width:899px){.project-card:active{transform:scale(.985)}}
 .project-cover img{transition:transform 180ms cubic-bezier(.22,1,.36,1)}
 .download-actions .button.primary,.download-actions .button.curseforge{position:relative;overflow:hidden;isolation:isolate;color:#fff}
-.download-actions .button.primary{background:#059669;border-color:#059669;box-shadow:0 3px 0 #047857,0 6px 14px rgba(5,150,105,.24)}
-.download-actions .button.curseforge{background:#ea580c;border-color:#ea580c;box-shadow:0 3px 0 #9a3412,0 6px 14px rgba(234,88,12,.24)}
-.download-actions .button.primary:before,.download-actions .button.curseforge:before{content:"";position:absolute;z-index:0;top:50%;left:50%;width:175%;height:175%;pointer-events:none;transform:translate(-50%,-50%);animation:download-panel-spin 4.5s linear infinite}
+.download-actions .button.primary{background:#059669;background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));border-color:#059669;box-shadow:0 3px 0 #047857,0 6px 14px rgba(5,150,105,.24)}
+.download-actions .button.curseforge{background:#ea580c;background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));border-color:#ea580c;box-shadow:0 3px 0 #9a3412,0 6px 14px rgba(234,88,12,.24)}
+.download-actions .button.primary:before,.download-actions .button.curseforge:before{content:"";position:absolute;z-index:0;top:50%;left:50%;width:175%;height:175%;pointer-events:none;transform:translate(-50%,-50%);opacity:.42;animation:download-panel-spin 4.5s linear infinite}
 .download-actions .button.primary:before{background:linear-gradient(135deg,rgba(110,231,183,.42) 0%,rgba(16,185,129,.08) 50%,rgba(52,211,153,.32) 100%)}
 .download-actions .button.curseforge:before{background:linear-gradient(135deg,rgba(254,215,170,.44) 0%,rgba(251,146,60,.08) 50%,rgba(253,186,116,.34) 100%)}
 @keyframes download-panel-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
@@ -404,7 +405,8 @@
 .download-actions .button>*{position:relative;z-index:2}
 .download-actions .button.primary:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #047857}
 .download-actions .button.curseforge:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #9a3412}
-.official-button{box-shadow:0 3px 0 #047857,0 6px 14px rgba(5,150,105,.2)}
+.official-button{background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));box-shadow:0 3px 0 #047857,0 6px 14px rgba(5,150,105,.2)}
+.share-copy-row .button.primary{background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28))}
 .official-button:active{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #047857}
 .version-download.channel-release,.version-download.channel-beta,.version-download.channel-alpha{box-shadow:0 3px 0 #064e3b,0 6px 12px rgba(0,0,0,.16)}
 .version-download.channel-beta{box-shadow:0 3px 0 #78350f,0 6px 12px rgba(0,0,0,.16)}
