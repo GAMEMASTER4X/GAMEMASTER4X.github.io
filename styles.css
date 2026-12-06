@@ -585,3 +585,12 @@ button:active,.button:active,.side-nav a:active,.mobile-dock a:active,.mobile-do
  .creator-cover-glow{animation:none;opacity:.55}
  .creator-modrinth-callout{transition:none}
 }
+
+
+/* Featured packs: remove only the outer panel; keep the section heading and cards. */
+.featured-section{padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
+.featured-section .section-title-row{margin-bottom:16px}
+.featured-section .text-link{min-height:34px;padding:7px 12px;border:1px solid rgba(4,108,80,.18);border-radius:999px;background:rgba(16,185,129,.08);transition:background-color .18s,border-color .18s,transform .18s}
+.featured-section .text-link:hover{border-color:rgba(4,108,80,.36);background:rgba(16,185,129,.14);transform:translateY(-1px)}
+.project-card{border-color:rgba(100,116,139,.2);box-shadow:0 2px 5px rgba(15,23,42,.05),0 14px 24px -15px rgba(15,23,42,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+:root:not([data-theme=light]) .project-card{border-color:rgba(148,163,184,.16);box-shadow:0 3px 8px rgba(0,0,0,.22),0 16px 28px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.055)}
