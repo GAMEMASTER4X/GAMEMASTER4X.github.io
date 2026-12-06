@@ -862,6 +862,10 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 .button.primary.version-download{color:#062F1B}
 .button.primary.version-download:active{color:#062F1B}
 
+/* Force AA label contrast on light-theme release downloads; this selector outranks generic theme CTA colors. */
+:root[data-theme=light] .button.primary.version-download.channel-release{color:#062F1B!important}
+:root[data-theme=light] .button.primary.version-download.channel-release:active{color:#062F1B!important}
+
 /* Version badges use a contrast-safe emerald label against their tinted surfaces. */
 :root[data-theme=light] .channel-badge.channel-release{color:var(--accent-text)}
 :root:not([data-theme=light]) .channel-badge.channel-release{color:#A7F3D0}
