@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
@@ -89,6 +89,12 @@ try {
           };
         });
         if (state.scrollWidth > width + 1) throw new Error(theme + " " + width + " " + hash + ": horizontal overflow " + state.scrollWidth);
+        const shellState = await page.evaluate(() => ({
+          dock: getComputedStyle(document.querySelector(".mobile-dock")).display !== "none",
+          sidebar: getComputedStyle(document.querySelector(".sidebar")).display !== "none"
+        }));
+        if (width < 900 && !shellState.dock) throw new Error("mobile dock hidden at " + width + "px");
+        if (width >= 900 && !shellState.sidebar) throw new Error("desktop sidebar hidden at " + width + "px");
         if (state.duplicateIds.length) throw new Error(theme + " " + width + " " + hash + ": duplicate IDs " + state.duplicateIds.join(","));
         if (state.brokenImages.length) throw new Error(theme + " " + width + " " + hash + ": broken images " + state.brokenImages.join(","));
         if (state.clippedHeadings.length) throw new Error(theme + " " + width + " " + hash + ": clipped headings " + state.clippedHeadings.join(" | "));
@@ -99,6 +105,18 @@ try {
           throw new Error(theme + " " + width + " " + hash + ": color contrast violations: " + details);
         }
         checks++;
+      }
+      await page.locator("#share").click();
+      await page.locator(".share-modal-window").waitFor({ timeout:5000 });
+      const shareContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+      if (shareContrast.violations.length) throw new Error(theme + " " + width + ": Share modal contrast violation");
+      await page.locator(".share-modal-close").click();
+      if (width >= 900) {
+        await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", shiftKey:true, bubbles:true })));
+        await page.locator(".shortcuts-modal-window").waitFor({ timeout:5000 });
+        const shortcutContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+        if (shortcutContrast.violations.length) throw new Error(theme + " " + width + ": Shortcuts modal contrast violation");
+        await page.locator(".shortcuts-modal-close").click();
       }
     }
     await context.close();
