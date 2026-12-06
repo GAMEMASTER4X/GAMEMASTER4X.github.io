@@ -29,7 +29,13 @@ try {
   for (const theme of ["dark", "light"]) {
     const context = await browser.newContext({ colorScheme: theme });
     const page = await context.newPage();
-    await page.addInitScript(value => localStorage.setItem("g4x-theme", value), theme);
+    await page.addInitScript(value => {
+      localStorage.setItem("g4x-theme", value);
+      const nativeMatchMedia = window.matchMedia.bind(window);
+      window.matchMedia = query => query.includes("(hover: hover) and (pointer: fine)")
+        ? { matches:true, media:query, onchange:null, addListener(){}, removeListener(){}, addEventListener(){}, removeEventListener(){}, dispatchEvent(){ return false; } }
+        : nativeMatchMedia(query);
+    }, theme);
     page.on("pageerror", error => errors.push("pageerror: " + error.message));
     page.on("console", message => {
       if (message.type() === "warning" || message.type() === "error") errors.push("console " + message.type() + ": " + message.text());
@@ -129,11 +135,7 @@ try {
       if (shareContrast.violations.length) throw new Error(theme + " " + width + ": Share modal contrast violation");
       await page.locator(".share-modal-close").click();
       if (width >= 900) {
-        await page.evaluate(() => {
-          const nativeMatchMedia = window.matchMedia.bind(window);
-          window.matchMedia = query => query.includes("(hover: hover) and (pointer: fine)") ? { matches:true, media:query } : nativeMatchMedia(query);
-          document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", shiftKey:true, bubbles:true }));
-        });
+        await page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key:"?", shiftKey:true, bubbles:true })));
         await page.locator(".shortcuts-modal-window").waitFor({ timeout:5000 });
         const shortcutContrast = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
         if (shortcutContrast.violations.length) throw new Error(theme + " " + width + ": Shortcuts modal contrast violation");
