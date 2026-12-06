@@ -55,3 +55,7 @@ test("Modrinth sync bot emits only one GitHub link per creator", () => {
   );
   assert.equal(links.filter(link => link.kind === "github").length, 1);
 });
+
+test("empty bootstrap snapshot reports a live API failure instead of silently staying blank", () => {
+  assert.match(source, /\.catch\(e=>\{if\(gen===s\.generation&&!s\.projects\.length\)offline\(e\)\}\)/);
+});
