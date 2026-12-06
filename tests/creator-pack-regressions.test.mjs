@@ -86,18 +86,16 @@ test("creator profile uses avatar color sampling, animated callout and correct p
 
 test("pack hero icon has a raised surface ring and layered floating shadow", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const iconRule = css.match(/\.pack-icon\s*\{([^}]+)\}/);
-  assert.ok(iconRule);
-  assert.match(iconRule[1], /border:\s*[34]px/);
-  assert.match(iconRule[1], /box-shadow:[^}]*,/);
-  assert.match(iconRule[1], /translateY\(-\d+px\)/);
+  assert.match(css, /\.pack-icon\{border:4px solid var\(--card\);transform:translateY\(-40px\);margin-bottom:-40px;box-shadow:0 2px 0[^}]+,0 7px 14px[^}]+,0 16px 30px[^}]+,0 27px 46px[^}]+\}/);
 });
 
 test("desktop creator hub label is spaced below the cover edge", async () => {
   const css = await readFile(new URL("../styles.css", import.meta.url), "utf8");
-  const desktopStart = css.lastIndexOf("@media(min-width:900px)");
-  const desktop = css.slice(desktopStart, css.indexOf("\n}", desktopStart) + 2);
-  assert.ok(desktop, "desktop creator layout rule must exist");
-  assert.match(desktop[1], /margin-top:\s*-4[0-9]px/);
-  assert.match(desktop[1], /creator-heading\s*\{[^}]*padding-top:\s*5[4-9]px/s);
+  const desktopStart = css.lastIndexOf("@media(min-width:900px){");
+  const desktopEnd = css.indexOf("\n}", desktopStart);
+  const desktop = css.slice(desktopStart, desktopEnd);
+  assert.ok(desktopStart >= 0 && desktopEnd > desktopStart, "desktop creator layout rule must exist");
+  assert.match(desktop, /creator-hero-content\{margin-top:-42px\}/);
+  assert.match(desktop, /creator-heading\{padding-top:56px\}/);
 });
+
