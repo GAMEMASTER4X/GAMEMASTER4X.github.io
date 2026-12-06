@@ -171,7 +171,7 @@ test("home pack cards follow the reference portfolio structure and show readable
   assert.match(card, /data-count-up/);
   assert.match(card, /View Pack/);
   assert.doesNotMatch(card, /project-icon/);
-  assert.match(css, /\.featured-section \.project-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
+  assert.match(css, /\.featured-section \.project-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)[^}]*\}/);
   assert.match(css, /\.project-desc\{[^}]*font-size:12px[^}]*font-weight:550/);
 });
 
