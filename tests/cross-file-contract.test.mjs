@@ -87,14 +87,14 @@ test("theme tokens meet WCAG AA contrast on canvas, card and soft surfaces", () 
 });
 
 test("light theme uses Ice White canvas and white panels with an accessible emerald accent", () => {
-  const light = css.match(/:root\\[data-theme=light\\]\\s*\\{([^}]+)\\}/)?.[1];
+  const light = css.match(/:root\[data-theme=light\]\s*\{([^}]+)\}/)?.[1];
   assert.ok(light);
   const values = tokens(light);
   assert.equal(values.canvas, "#f0f8ff");
   assert.equal(values.card, "#ffffff");
   assert.equal(values.accent, "#047857");
   assert.match(css, /--download-edge:#059669/);
-  assert.match(css, /html\\.theme-transition body/);
+  assert.match(css, /html\.theme-transition body/);
 });
 
 test("responsive rules cover mobile, compact desktop and wide desktop", () => {
@@ -125,7 +125,7 @@ test("legal pages expose the shared theme toggle and both theme palettes", () =>
     assert.ok(page);
   }
   assert.ok((html.match(/id="theme-toggle"/g) || []).length >= 2);
-  assert.ok((html.match(/src="\\/theme\\.js"/g) || []).length >= 2);
+  assert.ok((html.match(/src="\/theme\.js"/g) || []).length >= 2);
   assert.match(html, /data-theme=light/);
 });
 
