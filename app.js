@@ -44,6 +44,7 @@ function creatorLinkIcon(kind){if(["modrinth","github","youtube","discord"].incl
 function creatorLinks(p,projects,own){
  let links=[],seen=new Set(),seenKinds=new Set();
  const add=(raw,label,kind)=>{let href=url(raw);if(!href)return;let u;try{u=new URL(href)}catch{return}let key=(u.hostname+" "+u.pathname.replace(/\/+$/,"")).toLowerCase();if(seen.has(key)||(kind==="github"&&seenKinds.has("github")))return;seen.add(key);if(kind==="github")seenKinds.add("github");links.push({href,label,kind})};
+ if(own)for(let k of ["modrinth","github","youtube"])add(SOCIAL_LINKS[k],({modrinth:"Modrinth",github:"GitHub",youtube:"YouTube"})[k],k);
  let bioUrls=String(p?.bio||"").match(/https?:\/\/[^\s<>"')\]]+/gi)||[];
  bioUrls.forEach(raw=>{raw=raw.replace(/[.,;!?]+$/,"");let host="";try{host=new URL(raw).hostname.toLowerCase()}catch{}let kind=host.includes("discord")?"discord":host.includes("github")?"github":host.includes("youtube")||host.includes("youtu.be")?"youtube":host.includes("modrinth")?"modrinth":"website";let label=({discord:"Discord",github:"GitHub",youtube:"YouTube",modrinth:"Modrinth",website:"Website"})[kind];add(raw,label,kind)});
  (projects||[]).forEach(project=>{add(project.discord_url,"Discord","discord");add(project.source_url,"GitHub / Source","github");add(project.wiki_url,"Wiki","wiki");add(project.issues_url,"Issues","issues")});
