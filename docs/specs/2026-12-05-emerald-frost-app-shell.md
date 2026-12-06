@@ -20,7 +20,7 @@ Dark: #0b0f14 canvas, translucent #121821 cards, subtle white borders, #10b981 a
 Theme choice is persisted in localStorage.
 
 ## Data safety
-Use browser `fetch(url)` without a custom User-Agent. Keep live user project, profile, project detail and version endpoints. Preserve real `avatar_url` and `icon_url` images. Sanitize Markdown before inserting it into the page. CurseForge project actions are only shown for IDs present in the editable mapping.
+Use browser `fetch(url)` without a custom User-Agent. Keep live Modrinth user project, profile, project detail and version endpoints as fallback sources. Prefer the generated multi-creator snapshot for immediate loading. Preserve real `avatar_url` and `icon_url` images. Sanitize Markdown before inserting it into the page.
 
 ## SEO
 Keep root Open Graph/Twitter metadata, canonical URL, existing description/keywords/robots metadata, and the existing /about/ Person JSON-LD. Keep sitemap.xml and robots.txt unchanged. The current repository scan did not find a Google Search Console verification meta tag; do not invent a verification token.

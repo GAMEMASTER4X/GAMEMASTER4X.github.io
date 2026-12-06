@@ -37,7 +37,7 @@ The **main creator account ID is `2as4YvSu`**.
 
 Browser requests use plain `fetch(url)` with no custom `User-Agent`. The site does not aggregate secondary Modrinth accounts. Project card version labels are loaded on demand, and the full version history is available only on each pack detail page.
 
-Official platforms: Modrinth, CurseForge, GitHub and YouTube. Edit the `SOCIAL_LINKS` object at the top of `app.js` to change any of the four official platform links. CurseForge project actions appear only where a verified project mapping exists in `CONFIG.curseforgeLinks`.
+Official platforms: Modrinth, GitHub and YouTube. The site syncs configured Modrinth creator profiles, projects and release versions into `data/modrinth-sync.json`.
 
 ## Main files
 
