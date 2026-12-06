@@ -872,3 +872,6 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Semantic beta/alpha download buttons keep their established white labels on dark channel colors. */
 .button.primary.version-download.channel-beta,
 .button.primary.version-download.channel-alpha{color:#FFFFFF}
+
+/* Tiny active filter labels need a little more contrast on the pale green tint. */
+.filter-pill.active{color:#006B39}
