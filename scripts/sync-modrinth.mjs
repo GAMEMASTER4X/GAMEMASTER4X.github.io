@@ -125,8 +125,13 @@ function links(profile,projects) {
   const result = new Map();
   let hasGithub = false;
   const add = (raw, forcedKind = null) => {
-    const item = link(raw, forcedKind);
-    if (!item || (item.kind === "github" && hasGithub)) return;
+    const item = link(raw);
+    if (!item) return;
+    if (forcedKind) {
+      item.kind = forcedKind;
+      item.label = ({ discord: "Discord", github: "GitHub", wiki: "Wiki" })[forcedKind] || item.label;
+    }
+    if (item.kind === "github" && hasGithub) return;
     const parsed = new URL(item.url);
     const key = (parsed.hostname.toLowerCase() + parsed.pathname.replace(/\/+$/, "")).toLowerCase();
     if (result.has(key)) return;
