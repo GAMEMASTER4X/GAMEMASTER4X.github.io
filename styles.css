@@ -860,3 +860,7 @@ html.theme-transition body,html.theme-transition .sidebar,html.theme-transition 
 /* Version download CTAs share the same readable label color as the other bright emerald buttons. */
 .button.primary.version-download{color:#062F1B}
 .button.primary.version-download:active{color:#062F1B}
+
+/* Version badges use a contrast-safe emerald label against their tinted surfaces. */
+:root[data-theme=light] .channel-badge.channel-release{color:var(--accent-text)}
+:root:not([data-theme=light]) .channel-badge.channel-release{color:#A7F3D0}
