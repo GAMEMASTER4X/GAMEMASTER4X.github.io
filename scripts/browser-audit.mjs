@@ -73,7 +73,7 @@ try {
       for (const [hash, selector] of routes) {
         await page.evaluate(value => { location.hash = value; }, hash);
         await page.locator(selector).first().waitFor({ timeout:15000 });
-        await page.waitForTimeout(80);
+        await page.waitForFunction(() => [...document.getAnimations()].filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity).every(animation => animation.playState !== "running"), { timeout:5000 });
         const state = await page.evaluate(() => {
           const doc = document.documentElement;
           const duplicateIds = [...document.querySelectorAll("[id]")].map(x => x.id).filter((id, i, all) => all.indexOf(id) !== i);
